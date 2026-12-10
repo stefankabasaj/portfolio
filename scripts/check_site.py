@@ -17,6 +17,7 @@ class Page(HTMLParser):
         self.language = None
         self.has_title = False
         self.has_viewport = False
+        self.local_assets = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -28,6 +29,10 @@ class Page(HTMLParser):
             self.has_title = True
         if tag == "meta" and attrs.get("name") == "viewport":
             self.has_viewport = True
+        if tag in ("link", "script"):
+            asset = attrs.get("href") if tag == "link" else attrs.get("src")
+            if asset and asset.startswith("./"):
+                self.local_assets.append(asset)
         if tag == "a":
             href = attrs.get("href") or ""
             self.links.append(href)
@@ -53,6 +58,12 @@ class PortfolioChecks(unittest.TestCase):
 
     def test_internal_navigation(self):
         self.assertEqual(sorted(set(self.page.fragments) - set(self.page.ids)), [])
+
+    def test_local_assets(self):
+        self.assertIn("./styles.css", self.page.local_assets)
+        self.assertIn("./site.js", self.page.local_assets)
+        for asset in self.page.local_assets:
+            self.assertTrue((ROOT / asset).is_file(), asset)
 
     def test_project_links(self):
         for name in ("Courtly", "White-Cat"):
