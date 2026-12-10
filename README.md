@@ -22,6 +22,7 @@ Open http://localhost:8000.
 | `styles.css` | Layout, visual styles and responsive rules |
 | `site.js` | Navigation, animations and interactive behavior |
 | `scripts/check_site.py` | Static document and navigation checks |
+| `scripts/browser_smoke.py` | Desktop and mobile Chromium checks |
 
 ## Checks
 
@@ -30,7 +31,7 @@ python3 scripts/check_site.py
 node --check site.js
 ```
 
-The checks verify metadata, unique IDs, internal navigation, project links and JavaScript syntax. They do not replace browser or accessibility testing. See [GitHub Actions](https://github.com/stefankabasaj/portfolio/actions) for the latest results.
+The checks verify metadata, unique IDs, internal navigation, project links and JavaScript syntax. The Chromium smoke test checks desktop navigation, mobile menu controls and project links at two viewport sizes. It runs with reduced motion enabled. These checks are not a full accessibility audit. See [GitHub Actions](https://github.com/stefankabasaj/portfolio/actions) for the latest results.
 
 ## Selected work
 
