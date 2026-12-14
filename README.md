@@ -26,15 +26,15 @@ The site brings together his career on court, coaching experience and life outsi
 - Original 3D figures, court and renders. Nothing is copied from other sites.
 - Smooth scroll, scroll-driven transitions and one continuous grid across the whole page.
 - SEO-ready: structured data (Person and WebSite), Open Graph and Twitter cards, a sitemap and robots.txt.
-- Performance-oriented: images are split out and content-hashed, the 3D scene loads near the screen, and immutable caching is configured for image assets. Actual load times depend on the device and network.
+- Performance-oriented: images are split out and content-hashed, the 3D scene loads near the screen, and immutable caching is configured for image assets, fonts and 3D textures. Fonts and renders are externalized without recompression; identical assets share content-addressed filenames. Actual load times depend on the device and network.
 
 ## Repository layout
 
 | Path | Purpose |
 |---|---|
-| `index.html`, `img/` | The published site (served by Vercel) |
+| `index.html`, `img/`, `static/` | The published site (served by Vercel) |
 | `source/kabasaj.html` | Master single-file version, with all images embedded |
-| `tools/split.py` | Builds `index.html` and `img/` from the master |
+| `tools/split.py` | Builds `index.html`, `img/` and `static/` from the master |
 | `robots.txt`, `sitemap.xml`, `site.webmanifest`, icons, `og-image.jpg` | SEO, app install and link previews |
 
 ```bash
@@ -53,7 +53,7 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. The static checks verify the published HTML, local image references, canonical URL, sitemap and manifest consistency, and the image-size naming convention. CI also checks the asset splitter on synthetic fixtures. The build check verifies generated image bytes and rejects drift between master and published HTML. A separate Chromium job exercises menu and language controls and records screenshots and JavaScript diagnostics. The browser job also records initial and post-interaction lab measurements and fails on uncaught JavaScript errors. Payload budgets prevent unexpected growth in HTML and extracted images. These measurements are diagnostic, not real-user Core Web Vitals, and do not replace a full WebGL or accessibility audit.
+Open http://localhost:8000. The static checks verify the published HTML, local image references, canonical URL, sitemap and manifest consistency, and the image-size naming convention. CI also checks the asset splitter on synthetic fixtures. The build check verifies generated image bytes and rejects drift between master and published HTML. A separate Chromium job exercises menu and language controls and records screenshots and JavaScript diagnostics. The browser job also records initial and post-interaction lab measurements and fails on uncaught JavaScript errors. Payload budgets prevent unexpected growth in HTML, extracted images, fonts and textures. These measurements are diagnostic, not real-user Core Web Vitals, and do not replace a full WebGL or accessibility audit.
 
 **Deploy:** Vercel project `stefan-kabasaj`, branch `main`, static with no build step.
 

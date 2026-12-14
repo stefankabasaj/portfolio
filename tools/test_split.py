@@ -21,6 +21,22 @@ class SplitTests(unittest.TestCase):
             build(source, out)
             self.assertEqual((out / "index.html").read_text(), generated)
 
+    def test_externalizes_and_deduplicates_inline_assets(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "master.html"
+            data = base64.b64encode(b"fixture-font").decode("ascii")
+            uri = f"data:font/woff2;base64,{data}"
+            source.write_text(f"<style>a{{src:url({uri})}} b{{src:url({uri})}}</style>")
+            out = root / "out"
+            self.assertEqual(build(source, out)[0], 1)
+            ref = (out / "files.txt").read_text()
+            self.assertTrue(ref.startswith("static/"))
+            self.assertTrue(ref.endswith(".woff2"))
+            self.assertEqual((out / ref).read_bytes(), b"fixture-font")
+            self.assertEqual((out / "index.html").read_text().count(ref), 2)
+            self.assertNotIn(uri, (out / "index.html").read_text())
+
     def test_rejects_invalid_base64(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

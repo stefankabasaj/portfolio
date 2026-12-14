@@ -5,9 +5,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LIMITS = {
-    "html_bytes": 2_800_000,
+    "html_bytes": 1_850_000,
     "image_total_bytes": 3_000_000,
     "image_max_bytes": 180_000,
+    "static_total_bytes": 700_000,
 }
 
 def measure(root):
@@ -16,12 +17,15 @@ def measure(root):
     if not images:
         raise ValueError("No image assets found")
     sizes = [path.stat().st_size for path in images]
+    static_sizes = [p.stat().st_size for p in (root / "static").rglob("*") if p.is_file()]
     return {
         "html_bytes": len(html),
         "html_gzip_bytes": len(gzip.compress(html, mtime=0)),
         "image_total_bytes": sum(sizes),
         "image_max_bytes": max(sizes),
         "image_count": len(images),
+        "static_total_bytes": sum(static_sizes),
+        "static_count": len(static_sizes),
     }
 
 def violations(metrics, limits=LIMITS):

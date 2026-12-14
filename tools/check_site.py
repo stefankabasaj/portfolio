@@ -55,6 +55,17 @@ class SiteChecks(unittest.TestCase):
             actual = hashlib.md5(path.read_bytes(), usedforsecurity=False).hexdigest()[:8]
             self.assertEqual(actual, expected, ref)
 
+    def test_externalized_assets(self):
+        refs = set(re.findall(r"static/[0-9a-f]{40}\.(?:woff2|webp|png)", self.html))
+        self.assertTrue(refs, "No externalized assets found")
+        self.assertNotRegex(self.html, r"data:(?:font/woff2|image/(?:png|webp));base64,")
+        for ref in sorted(refs):
+            path = ROOT / ref
+            self.assertTrue(path.is_file(), ref)
+            raw = path.read_bytes()
+            header = f"blob {len(raw)}".encode("ascii") + b"\x00"
+            self.assertEqual(hashlib.sha1(header + raw, usedforsecurity=False).hexdigest(), path.stem, ref)
+
     def test_manifest_and_social_image(self):
         manifest = json.loads((ROOT / "site.webmanifest").read_text(encoding="utf-8"))
         for icon in manifest["icons"]:
