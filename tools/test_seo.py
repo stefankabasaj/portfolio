@@ -5,7 +5,7 @@ import json
 import re
 import unittest
 import xml.etree.ElementTree as ET
-from seo import enhance
+from seo import enhance, TITLE, DESCRIPTION
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,6 +21,17 @@ class SeoChecks(unittest.TestCase):
         self.assertEqual(page["name"], "Stefan Kabasaj | Tennis Player")
         self.assertNotIn("Tennis Player &amp; High-Performance Coach", html)
         self.assertNotIn("Tennis Player &amp; Coach", html)
+        self.assertEqual(page["description"], DESCRIPTION)
+        self.assertEqual(person["jobTitle"], "Tennis player")
+        self.assertEqual(person["description"], "Former NCAA Division I tennis player at Sacramento State, ranked No. 2 in Serbia at U18 level, with Croatian and Serbian roots.")
+        head = html.split("</head>", 1)[0]
+        for name in ("twitter:card", "twitter:title", "twitter:description", "twitter:image", "twitter:image:alt"):
+            self.assertEqual(len(re.findall(r'<meta name="' + re.escape(name) + r'"', head)), 1, name)
+        for key in ("description", "og:description", "twitter:description"):
+            self.assertIn(f'{key}" content="{DESCRIPTION}"', head)
+        self.assertIn(f'property="og:title" content="{TITLE}"', head)
+        self.assertIn(f'name="twitter:title" content="{TITLE}"', head)
+        self.assertIn('name="twitter:image" content="https://stefan-kabasaj.vercel.app/og-image.jpg"', head)
         for name, limit in (("name", 120), ("email", 254), ("org", 160), ("msg", 2000)):
             self.assertRegex(html, rf'name="{name}"[^>]*maxlength="{limit}"')
         root = ET.parse(ROOT / "sitemap.xml")
