@@ -4,3 +4,8 @@ README.md
 .github/
 __pycache__/
 test-artifacts/
+SECURITY.md
+.gitignore
+.env*
+*.pem
+*.key
