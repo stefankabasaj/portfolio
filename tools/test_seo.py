@@ -17,7 +17,9 @@ class SeoChecks(unittest.TestCase):
         person = next(x for x in data if x.get("@type") == "Person")
         page = next(x for x in data[1]["@graph"] if x["@type"] == "ProfilePage")
         self.assertEqual(page["mainEntity"]["@id"], person["@id"])
-        self.assertIn("Stefan Kabasaj | Tennis Player", html)
+        self.assertIn("<title>Stefan Kabasaj | Tennis Player &amp; Coach</title>", html)
+        self.assertEqual(page["name"], "Stefan Kabasaj | Tennis Player & Coach")
+        self.assertNotIn("Tennis Player &amp; High-Performance Coach", html)
         for name, limit in (("name", 120), ("email", 254), ("org", 160), ("msg", 2000)):
             self.assertRegex(html, rf'name="{name}"[^>]*maxlength="{limit}"')
         root = ET.parse(ROOT / "sitemap.xml")
