@@ -10,6 +10,17 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "test-artifacts"
 
+class SecurityHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        config = json.loads((ROOT / "vercel.json").read_text())
+        for rule in config["headers"]:
+            if rule["source"] == "/(.*)":
+                for header in rule["headers"]:
+                    # HSTS is meaningful only over HTTPS; test CSP on localhost.
+                    if header["key"].lower() != "strict-transport-security":
+                        self.send_header(header["key"], header["value"])
+        super().end_headers()
+
 METRIC_OBSERVER = r'''(() => {
   const metrics = {lcp_ms: null, layout_shift_sum: 0, long_task_count: 0, long_task_ms: 0};
   window.__portfolioMetrics = metrics;
@@ -38,6 +49,7 @@ def check(browser, url, width, height):
     context = browser.new_context(viewport={"width": width, "height": height},
                                   reduced_motion="reduce")
     context.add_init_script(METRIC_OBSERVER)
+    context.add_init_script("""window.__cspViolations = []; document.addEventListener(\'securitypolicyviolation\', e => window.__cspViolations.push(e.violatedDirective));""")
     page = context.new_page()
     errors = []
     local_failures = []
@@ -86,11 +98,13 @@ def check(browser, url, width, height):
         }, indent=2), encoding="utf-8")
         print(f"{width}px: menu, language controls and gallery markup checked; {len(errors)} JS errors")
         assert not errors, f"Uncaught browser errors: {errors}"
+        violations = page.evaluate("window.__cspViolations")
+        assert not violations, f"CSP violations: {violations}"
     finally:
         context.close()
 
 def main():
-    handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT))
+    handler = partial(SecurityHandler, directory=str(ROOT))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
