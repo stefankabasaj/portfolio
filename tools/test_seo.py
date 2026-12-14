@@ -36,6 +36,14 @@ class SeoChecks(unittest.TestCase):
             self.assertRegex(html, rf'name="{name}"[^>]*maxlength="{limit}"')
         root = ET.parse(ROOT / "sitemap.xml")
         images = root.findall(".//{http://www.google.com/schemas/sitemap-image/1.1}loc")
-        self.assertGreaterEqual(len(images), 5)
+        expected = {
+            "https://stefan-kabasaj.vercel.app/" + src
+            for tag in re.findall(r'<img\b[^>]*>', html, flags=re.I)
+            if re.search(r'\balt="[^"]+"', tag)
+            for src in re.findall(r'\bsrc="(img/[A-Za-z0-9_.-]+)"', tag)
+        }
+        self.assertGreaterEqual(len(expected), 5)
+        self.assertEqual({image.text for image in images}, expected)
+        self.assertEqual(len(images), len(expected))
         for image in images:
             self.assertTrue((ROOT / image.text.split(".app/", 1)[1]).is_file())
