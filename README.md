@@ -14,7 +14,7 @@ This site tells that story the way a match unfolds, through the career on court,
 
 - **On Court:** an interactive 3D rally scene built from scratch: serve, return and forehand, with career facts pinned to the player as the point plays out.
 - **In Pictures:** a gallery from matches, indoor halls and clay courts, shown in each photo's natural format.
-- **Off Court:** photography from the road, a behind-the-lens studio with real-time rendered camera and laptop, and the work Stefan builds away from tennis.
+- **Off Court:** photography from the road, a behind-the-lens studio with photoreal rendered camera and laptop, and the work Stefan builds away from tennis.
 - **Coaching:** high-performance sessions and what players say.
 - Available in **English, Spanish and French**. Responsive from phone to wide desktop.
 
