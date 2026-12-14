@@ -2,7 +2,13 @@
 
 Personal website for my software projects, experience and education.
 
-[Visit stefankabasaj.me](https://stefankabasaj.me)
+[Engineering portfolio](https://stefankabasaj.me) · [Tennis portfolio](https://stefankabasajportfolio.com)
+
+## Tennis portfolio
+
+My separate athletic portfolio reflects my background in NCAA Division I men's tennis at Sacramento State.
+
+[Explore my tennis portfolio](https://stefankabasajportfolio.com)
 
 The site uses HTML, CSS and JavaScript without a frontend framework or build step. My GitHub profile is maintained separately in [stefankabasaj](https://github.com/stefankabasaj/stefankabasaj).
 
