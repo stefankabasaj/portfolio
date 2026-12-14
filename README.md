@@ -1,52 +1,46 @@
-# Stefan Kabasaj — Portfolio
+# Stefan Kabasaj — Tennis Portfolio
 
-Personal website for my software projects, experience and education.
+**The official tennis portfolio of Stefan Kabasaj: a 6′5″ professional tennis player and high-performance coach.**
 
-[Engineering portfolio](https://stefankabasaj.me) · [Tennis portfolio](https://stefankabasajportfolio.com)
+Stefan played four years of NCAA Division I tennis at Sacramento State, reached No. 2 in the U18 national ranking, and has Croatian and Serbian roots. He is now studying Business & Information Technology at the University of Memphis.
 
-## Tennis portfolio
+This site tells that story the way a match unfolds, through the career on court, the coaching, and the life off it.
 
-My athletic portfolio covers competitive junior tennis in Serbia, NCAA Division I tennis at Sacramento State and international coaching.
+🌐 **Live:** https://stefan-kabasaj.vercel.app
 
-| Tennis portfolio | |
-| --- | --- |
-| Existing website | [stefankabasajportfolio.com](https://stefankabasajportfolio.com) |
-| New standalone implementation | [Source and setup](tennis/README.md) · [HTML](tennis/index.html) · [CSS](tennis/styles.css) |
-| Technical direction | Responsive static page, semantic HTML, local SVG assets, no JavaScript or external dependencies |
-| Verification | [Static tests](scripts/check_tennis.py) · [CI](https://github.com/stefankabasaj/portfolio/actions) |
+---
 
-The new implementation can be previewed at `http://localhost:8000/tennis/` using the local server below. It has not been published to the existing tennis domain.
+## What's inside
 
-The site uses HTML, CSS and JavaScript without a frontend framework or build step. My GitHub profile is maintained separately in [stefankabasaj](https://github.com/stefankabasaj/stefankabasaj).
+- **On Court:** an interactive 3D rally scene built from scratch: serve, return and forehand, with career facts pinned to the player as the point plays out.
+- **In Pictures:** a gallery from matches, indoor halls and clay courts, shown in each photo's natural format.
+- **Off Court:** photography from the road, a behind-the-lens studio with photoreal rendered camera and laptop, and the work Stefan builds away from tennis.
+- **Coaching:** high-performance sessions and what players say.
+- Available in **English, Spanish and French**. Responsive from phone to wide desktop.
 
-## Local preview
+## Craft
 
-```bash
-python3 -m http.server 8000
-```
+- A single hand-written HTML file: no framework and no template.
+- Original 3D figures, court and renders. Nothing is copied from other sites.
+- Smooth scroll, scroll-driven transitions and one continuous grid across the whole page.
+- SEO-ready: structured data (Person and WebSite), Open Graph and Twitter cards, a sitemap and robots.txt.
+- Fast to load: images are split out and content-hashed, the 3D scene loads only when it's near the screen, and cache headers are set for Vercel.
 
-Open http://localhost:8000.
+## Repository layout
 
-## Structure
-
-| File | Purpose |
-| --- | --- |
-| `index.html` | Page content and markup |
-| `styles.css` | Layout, visual styles and responsive rules |
-| `site.js` | Navigation, animations and interactive behavior |
-| `scripts/check_site.py` | Static document and navigation checks |
-| `scripts/browser_smoke.py` | Desktop and mobile Chromium checks |
-
-## Checks
+| Path | Purpose |
+|---|---|
+| `index.html`, `img/` | The published site (served by Vercel) |
+| `source/kabasaj.html` | Master single-file version, with all images embedded |
+| `tools/split.py` | Builds `index.html` and `img/` from the master |
+| `robots.txt`, `sitemap.xml`, `site.webmanifest`, icons, `og-image.jpg` | SEO, app install and link previews |
 
 ```bash
-python3 scripts/check_site.py
-node --check site.js
+python3 tools/split.py source/kabasaj.html out/
 ```
 
-The checks verify metadata, unique IDs, internal navigation, project links and JavaScript syntax. The Chromium smoke test checks desktop navigation, mobile menu controls and project links at two viewport sizes. It runs with reduced motion enabled. These checks are not a full accessibility audit. See [GitHub Actions](https://github.com/stefankabasaj/portfolio/actions) for the latest results.
+**Deploy:** Vercel project `stefan-kabasaj`, branch `kabasaj-site`, static with no build step.
 
-## Selected work
+---
 
-- [Courtly](https://github.com/stefankabasaj/Courtly) — tennis booking API.
-- [White Cat OS](https://github.com/stefankabasaj/White-Cat) — business management application.
+© Stefan Kabasaj. All rights reserved. Photos and content may not be reused without permission.
