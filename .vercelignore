@@ -1,3 +1,5 @@
 source/
 tools/
 README.md
+.github/
+__pycache__/

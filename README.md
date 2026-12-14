@@ -1,10 +1,12 @@
 # Stefan Kabasaj — Tennis Portfolio
 
-**The official tennis portfolio of Stefan Kabasaj: a 6′5″ professional tennis player and high-performance coach.**
+**Competitive tennis · NCAA Division I · International coaching**
 
-Stefan played four years of NCAA Division I tennis at Sacramento State, reached No. 2 in the U18 national ranking, and has Croatian and Serbian roots. He is now studying Business & Information Technology at the University of Memphis.
+The personal tennis portfolio of Stefan Kabasaj, combining his experience as a player and travel coach with photography and creative work.
 
-This site tells that story the way a match unfolds, through the career on court, the coaching, and the life off it.
+Stefan competed in NCAA Division I men's tennis at Sacramento State, reached No. 2 in Serbia's U18 national ranking, and has Croatian and Serbian roots. He is now studying Business & Information Technology at the University of Memphis.
+
+The site brings together his career on court, coaching experience and life outside tennis.
 
 🌐 **Live:** https://stefan-kabasaj.vercel.app
 
@@ -24,7 +26,7 @@ This site tells that story the way a match unfolds, through the career on court,
 - Original 3D figures, court and renders. Nothing is copied from other sites.
 - Smooth scroll, scroll-driven transitions and one continuous grid across the whole page.
 - SEO-ready: structured data (Person and WebSite), Open Graph and Twitter cards, a sitemap and robots.txt.
-- Fast to load: images are split out and content-hashed, the 3D scene loads only when it's near the screen, and cache headers are set for Vercel.
+- Performance-oriented: images are split out and content-hashed, the 3D scene loads near the screen, and immutable caching is configured for image assets. Actual load times depend on the device and network.
 
 ## Repository layout
 
@@ -38,6 +40,16 @@ This site tells that story the way a match unfolds, through the career on court,
 ```bash
 python3 tools/split.py source/kabasaj.html out/
 ```
+
+## Local verification
+
+```bash
+python3 tools/check_site.py
+python3 -m unittest discover -s tools -p 'test_*.py'
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000. The static checks verify the published HTML, local image references, canonical URL, sitemap and manifest consistency, and the image-size naming convention. CI also checks the asset splitter on synthetic fixtures. These checks do not replace browser, WebGL or accessibility testing.
 
 **Deploy:** Vercel project `stefan-kabasaj`, branch `main`, static with no build step.
 
