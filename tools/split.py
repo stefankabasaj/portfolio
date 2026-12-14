@@ -13,6 +13,7 @@ EXTENSIONS = {"image/webp": "webp", "image/jpeg": "jpg", "image/png": "png",
               "image/gif": "gif", "image/svg+xml": "svg"}
 INLINE_EXTENSIONS = {"font/woff2": "woff2", "image/png": "png", "image/webp": "webp"}
 INLINE_PATTERN = re.compile(r"data:(font/woff2|image/(?:png|webp));base64,([A-Za-z0-9+/=]+)")
+LAZY_PATTERN = re.compile(r'<script type="text/x-kab-lazy">(.*?)</script>', re.S)
 PATTERN = re.compile(r"var ([A-Z][A-Z0-9_]*) = 'data:(image/[a-z+]+);base64,([A-Za-z0-9+/=]+)'")
 
 def build(source: Path, output: Path):
@@ -53,6 +54,17 @@ def build(source: Path, output: Path):
         return filename
 
     result = INLINE_PATTERN.sub(extract_inline, result)
+
+    def extract_lazy(match):
+        # Deferred scripts (three.js, 3D bodies) become files loaded only when the 3D scene is needed.
+        raw = match.group(1).encode("utf-8")
+        header = f"blob {len(raw)}".encode("ascii") + b"\x00"
+        digest = hashlib.sha1(header + raw, usedforsecurity=False).hexdigest()
+        filename = f"static/{digest}.js"
+        assets[filename] = raw
+        return f'<script type="text/x-kab-lazy" data-src="{filename}"></script>'
+
+    result = LAZY_PATTERN.sub(extract_lazy, result)
     for filename, raw in assets.items():
         path = output / filename
         if path.exists() and path.read_bytes() != raw:

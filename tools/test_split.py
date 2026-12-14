@@ -37,6 +37,20 @@ class SplitTests(unittest.TestCase):
             self.assertEqual((out / "index.html").read_text().count(ref), 2)
             self.assertNotIn(uri, (out / "index.html").read_text())
 
+    def test_externalizes_lazy_scripts(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "master.html"
+            source.write_text('<script type="text/x-kab-lazy">var A = 1;</script><script>var B = 2;</script>')
+            out = root / "out"
+            self.assertEqual(build(source, out)[0], 1)
+            ref = (out / "files.txt").read_text()
+            self.assertTrue(ref.endswith(".js"))
+            self.assertEqual((out / ref).read_text(), "var A = 1;")
+            html = (out / "index.html").read_text()
+            self.assertIn(f'data-src="{ref}"', html)
+            self.assertIn("var B = 2;", html)
+
     def test_rejects_invalid_base64(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
