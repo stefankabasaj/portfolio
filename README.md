@@ -6,9 +6,16 @@ Personal website for my software projects, experience and education.
 
 ## Tennis portfolio
 
-My separate athletic portfolio reflects my background in NCAA Division I men's tennis at Sacramento State.
+My athletic portfolio covers competitive junior tennis in Serbia, NCAA Division I tennis at Sacramento State and international coaching.
 
-[Explore my tennis portfolio](https://stefankabasajportfolio.com)
+| Tennis portfolio | |
+| --- | --- |
+| Existing website | [stefankabasajportfolio.com](https://stefankabasajportfolio.com) |
+| New standalone implementation | [Source and setup](tennis/README.md) · [HTML](tennis/index.html) · [CSS](tennis/styles.css) |
+| Technical direction | Responsive static page, semantic HTML, local SVG assets, no JavaScript or external dependencies |
+| Verification | [Static tests](scripts/check_tennis.py) · [CI](https://github.com/stefankabasaj/portfolio/actions) |
+
+The new implementation can be previewed at `http://localhost:8000/tennis/` using the local server below. It has not been published to the existing tennis domain.
 
 The site uses HTML, CSS and JavaScript without a frontend framework or build step. My GitHub profile is maintained separately in [stefankabasaj](https://github.com/stefankabasaj/stefankabasaj).
 
