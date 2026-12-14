@@ -8,6 +8,7 @@ import base64
 import hashlib
 import re
 from pathlib import Path
+from seo import enhance
 
 EXTENSIONS = {"image/webp": "webp", "image/jpeg": "jpg", "image/png": "png",
               "image/gif": "gif", "image/svg+xml": "svg"}
@@ -52,7 +53,7 @@ def build(source: Path, output: Path):
         assets[filename] = raw
         return filename
 
-    result = INLINE_PATTERN.sub(extract_inline, result)
+    result = enhance(INLINE_PATTERN.sub(extract_inline, result))
     for filename, raw in assets.items():
         path = output / filename
         if path.exists() and path.read_bytes() != raw:
