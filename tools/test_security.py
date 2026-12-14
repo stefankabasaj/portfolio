@@ -15,6 +15,7 @@ class Scripts(HTMLParser):
         self.blocks = []
         self.handlers = []
         self.external = []
+        self.deferred = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -24,6 +25,8 @@ class Scripts(HTMLParser):
             self.blocks.append("")
             if attrs.get("src"):
                 self.external.append(attrs["src"])
+            if attrs.get("type") == "text/x-kab-lazy":
+                self.deferred.append(attrs.get("data-src", ""))
 
     def handle_data(self, data):
         if self.active:
@@ -44,12 +47,17 @@ class SecurityChecks(unittest.TestCase):
         parser.feed((ROOT / "index.html").read_text(encoding="utf-8"))
         parser.close()
         expected = {"'sha256-" + base64.b64encode(hashlib.sha256(
-            block.encode("utf-8")).digest()).decode("ascii") + "'" for block in parser.blocks}
+            block.encode("utf-8")).digest()).decode("ascii") + "'" for block in parser.blocks if block}
         self.assertTrue(expected)
-        self.assertEqual(set(policy["script-src"]), expected,
+        self.assertEqual(set(policy["script-src"]), expected | {"'self'", "'strict-dynamic'"},
                          "Inline script changed: regenerate CSP hashes")
         self.assertFalse(parser.handlers)
         self.assertFalse(parser.external)
+        self.assertGreaterEqual(len(parser.deferred), 4)
+        for src in parser.deferred:
+            self.assertRegex(src, r"^static/[0-9a-f]{40}\.js$")
+            self.assertTrue((ROOT / src).is_file(), src)
+        self.assertEqual(len(parser.deferred), len(set(parser.deferred)))
         for directive in ("default-src", "script-src-attr", "object-src", "base-uri",
                           "frame-src", "frame-ancestors", "form-action", "worker-src"):
             self.assertEqual(policy[directive], ["'none'"])
