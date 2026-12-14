@@ -18,7 +18,7 @@ def main():
             assert (ROOT / ref).is_file(), f"Missing published asset: {ref}"
             assert (out / ref).read_bytes() == (ROOT / ref).read_bytes(), f"Asset mismatch: {ref}"
         if generated != published:
-            print("NOTICE: Published HTML differs from the generated master; review before rebuilding.")
+            raise SystemExit("Published HTML differs from generated master; rebuild and review before committing.")
         else:
             print("Published HTML matches generated master.")
         print(f"Verified {len(refs)} generated assets; generated HTML {size:,} bytes")

@@ -1,4 +1,6 @@
 """Browser smoke test for the original tennis portfolio, preserving the 3D experience."""
+import json
+import re
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -8,9 +10,34 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "test-artifacts"
 
+METRIC_OBSERVER = r'''(() => {
+  const metrics = {lcp_ms: null, layout_shift_sum: 0, long_task_count: 0, long_task_ms: 0};
+  window.__portfolioMetrics = metrics;
+  const observers = [];
+  const observe = (type, callback) => {
+    if (!PerformanceObserver.supportedEntryTypes.includes(type)) return;
+    const observer = new PerformanceObserver(list => callback(list.getEntries()));
+    observer.observe({type, buffered: true});
+    observers.push(observer);
+  };
+  observe("largest-contentful-paint", entries => {
+    for (const entry of entries) metrics.lcp_ms = Math.round(entry.startTime);
+  });
+  observe("layout-shift", entries => {
+    for (const entry of entries) if (!entry.hadRecentInput) metrics.layout_shift_sum += entry.value;
+  });
+  observe("longtask", entries => {
+    for (const entry of entries) {
+      metrics.long_task_count++;
+      metrics.long_task_ms += Math.round(entry.duration);
+    }
+  });
+})();'''
+
 def check(browser, url, width, height):
     context = browser.new_context(viewport={"width": width, "height": height},
                                   reduced_motion="reduce")
+    context.add_init_script(METRIC_OBSERVER)
     page = context.new_page()
     errors = []
     local_failures = []
@@ -22,10 +49,18 @@ def check(browser, url, width, height):
     try:
         response = page.goto(url, wait_until="domcontentloaded", timeout=30000)
         assert response and response.ok, "Page load failed"
-        expect(page).to_have_title(__import__("re").compile("Stefan Kabasaj"))
+        expect(page).to_have_title(re.compile("Stefan Kabasaj"))
         expect(page.locator("#hTitle")).to_be_attached()
         menu = page.locator("#mbtn")
         expect(menu).to_be_visible(timeout=30000)
+        initial_metrics = page.evaluate("""() => ({...window.__portfolioMetrics,
+            navigation: performance.getEntriesByType("navigation").map(e => ({
+                response_start_ms: Math.round(e.responseStart),
+                dom_content_loaded_ms: Math.round(e.domContentLoadedEventEnd),
+                transfer_bytes: e.transferSize
+            })),
+            document_width: document.documentElement.scrollWidth,
+            viewport_width: innerWidth})""")
         menu.click(timeout=30000)
         expect(menu).to_have_attribute("aria-expanded", "true")
         expect(page.locator("#nav")).to_have_attribute("aria-hidden", "false")
@@ -40,12 +75,17 @@ def check(browser, url, width, height):
         expect(page.locator("#oc-gallery")).to_be_attached()
         expect(page.locator("#oc-gallery .sl-in").first).to_be_attached()
         assert not local_failures, local_failures
-        # Capture browser errors as diagnostics; optional WebGL or third-party
-        # dependencies can differ in headless CI. They are not silently treated as passed.
+        # Record lab observations and fail on uncaught JS errors.
         ARTIFACTS.mkdir(exist_ok=True)
         (ARTIFACTS / f"errors-{width}.txt").write_text("\n".join(errors), encoding="utf-8")
         page.screenshot(path=str(ARTIFACTS / f"tennis-{width}.png"), timeout=20000)
+        (ARTIFACTS / f"metrics-{width}.json").write_text(json.dumps({
+            "viewport": width, "initial": initial_metrics,
+            "after_interaction": page.evaluate("window.__portfolioMetrics"),
+            "js_errors": errors,
+        }, indent=2), encoding="utf-8")
         print(f"{width}px: menu, language controls and gallery markup checked; {len(errors)} JS errors")
+        assert not errors, f"Uncaught browser errors: {errors}"
     finally:
         context.close()
 

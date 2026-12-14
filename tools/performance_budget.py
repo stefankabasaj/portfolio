@@ -1,0 +1,39 @@
+"""Guard against static payload regressions; not a field-performance measurement."""
+import gzip
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LIMITS = {
+    "html_bytes": 2_800_000,
+    "image_total_bytes": 3_000_000,
+    "image_max_bytes": 180_000,
+}
+
+def measure(root):
+    html = (root / "index.html").read_bytes()
+    images = [path for path in (root / "img").rglob("*") if path.is_file()]
+    if not images:
+        raise ValueError("No image assets found")
+    sizes = [path.stat().st_size for path in images]
+    return {
+        "html_bytes": len(html),
+        "html_gzip_bytes": len(gzip.compress(html, mtime=0)),
+        "image_total_bytes": sum(sizes),
+        "image_max_bytes": max(sizes),
+        "image_count": len(images),
+    }
+
+def violations(metrics, limits=LIMITS):
+    return [f"{name}: {metrics[name]:,} exceeds {limit:,}"
+            for name, limit in limits.items() if metrics[name] > limit]
+
+def main():
+    metrics = measure(ROOT)
+    print(json.dumps({"metrics": metrics, "limits": LIMITS}, indent=2))
+    failures = violations(metrics)
+    if failures:
+        raise SystemExit("\n".join(failures))
+
+if __name__ == "__main__":
+    main()

@@ -48,11 +48,12 @@ python3 tools/split.py source/kabasaj.html out/
 ```bash
 python3 tools/check_site.py
 python3 tools/check_build.py
+python3 tools/performance_budget.py
 python3 -m unittest discover -s tools -p 'test_*.py'
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. The static checks verify the published HTML, local image references, canonical URL, sitemap and manifest consistency, and the image-size naming convention. CI also checks the asset splitter on synthetic fixtures. The build check verifies generated image bytes and reports drift between master and published HTML. A separate Chromium job exercises menu and language controls and records screenshots and JavaScript diagnostics. This is smoke coverage, not a full WebGL, performance or accessibility audit.
+Open http://localhost:8000. The static checks verify the published HTML, local image references, canonical URL, sitemap and manifest consistency, and the image-size naming convention. CI also checks the asset splitter on synthetic fixtures. The build check verifies generated image bytes and rejects drift between master and published HTML. A separate Chromium job exercises menu and language controls and records screenshots and JavaScript diagnostics. The browser job also records initial and post-interaction lab measurements and fails on uncaught JavaScript errors. Payload budgets prevent unexpected growth in HTML and extracted images. These measurements are diagnostic, not real-user Core Web Vitals, and do not replace a full WebGL or accessibility audit.
 
 **Deploy:** Vercel project `stefan-kabasaj`, branch `main`, static with no build step.
 
