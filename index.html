@@ -4712,12 +4712,15 @@ var heroBall = makeBall(document.getElementById('ballCv'));
   if (window.matchMedia && matchMedia('(hover: none)').matches){
     var cards = [].slice.call(document.querySelectorAll('#collab .cb-card')), idle = 0;
     var setOn = function(c, on){ if (c._on !== on){ c._on = on; c.classList.toggle('ph-on', on); } };
+    var cbSec = document.getElementById('collab'), cbNear = !('IntersectionObserver' in window), cbQ = 0;   /* v232: radi samo kad je sekcija blizu, jednom po frejmu */
+    if (cbSec && !cbNear) new IntersectionObserver(function(es){ cbNear = es[0].isIntersecting; }, {rootMargin: '200px 0px'}).observe(cbSec);
+    var chk0 = function(){ if (!cbNear || cbQ) return; cbQ = requestAnimationFrame(function(){ cbQ = 0; chk(); }); };
     var chk = function(){
       var mid = innerHeight / 2;
       cards.forEach(function(c){ var r = c.getBoundingClientRect(); setOn(c, r.height > 0 && r.top < mid + innerHeight * .2 && r.bottom > mid - innerHeight * .2); });
       clearTimeout(idle); idle = setTimeout(function(){ cards.forEach(function(c){ setOn(c, false); }); }, 900);
     };
-    addEventListener('scroll', chk, {passive: true});
+    addEventListener('scroll', chk0, {passive: true});
   }
   // 4) siva loptica u podnozju pocetne, blago se okrece dok skrolujes
   var foot = document.querySelector('main > .cream-foot');
@@ -4761,9 +4764,11 @@ var heroBall = makeBall(document.getElementById('ballCv'));
       var on = fr.top < innerHeight * .35;
       if (fp._on !== on){ fp._on = on; fp.classList.toggle('cf-on', on); }
     }
-    addEventListener('scroll', function(){ var r = foot.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) pinsFoot(); }, {passive: true});
+    /* v232: podnozje se racuna samo kad je blizu ekrana i najvise jednom po frejmu */
+    var ftNear = !('IntersectionObserver' in window), ftQ = 0;
+    if (!ftNear) new IntersectionObserver(function(es){ ftNear = es[0].isIntersecting; if (ftNear){ pinsFoot(); upd(); } }, {rootMargin: '100px 0px'}).observe(foot);
+    addEventListener('scroll', function(){ if (!ftNear || ftQ) return; ftQ = requestAnimationFrame(function(){ ftQ = 0; pinsFoot(); upd(); }); }, {passive: true});
     addEventListener('resize', function(){ [].forEach.call(fp.children, function(el){ el._w = 0; }); pinsFoot(); });
-    addEventListener('scroll', upd, {passive: true});
     addEventListener('resize', function(){ if (fb){ fb.resize(); lastD = -1; upd(); } });
     setTimeout(upd, 600); setTimeout(pinsFoot, 700);
   }
@@ -5377,9 +5382,12 @@ document.querySelectorAll('.reel').forEach(function(reel){
 var lastY = 0;
 
 // da li je krem sekcija tacno ispod zaglavlja -> slova zaglavlja postaju tamna
+var _ccList = null, _ccW = 0, _ccQ = 0;   /* v232: lista se trazi jednom, provera najvise jednom po frejmu */
+function creamCheckQ(){ if (!_ccQ) _ccQ = requestAnimationFrame(function(){ _ccQ = 0; creamCheck(); }); }
 function creamCheck(){
   var band = 56, hit = false;
-  document.querySelectorAll(innerWidth < 900 ? '.cream, .cream-foot, .cb, .quote' : '.cream, .cream-foot, .cb').forEach(function(el){
+  if (!_ccList || _ccW !== (innerWidth < 900)){ _ccW = innerWidth < 900; _ccList = [].slice.call(document.querySelectorAll(_ccW ? '.cream, .cream-foot, .cb, .quote' : '.cream, .cream-foot, .cb')); }
+  _ccList.forEach(function(el){
     if (el.hidden || !el.offsetParent) return;
     var r = el.getBoundingClientRect();
     if (r.height && r.top <= band && r.bottom >= band) hit = true;
@@ -5392,7 +5400,7 @@ addEventListener('scroll', function(){
   document.body.classList.toggle('hide-head', y > innerHeight * .6 && y > lastY + 6);
   if (y < lastY - 6) document.body.classList.remove('hide-head');
   lastY = y;
-  creamCheck();
+  creamCheckQ();
   if (offBall && currentPage === 'off') offBall.draw(y * .16);
 }, {passive:true});
 addEventListener('resize', creamCheck);
@@ -5978,7 +5986,8 @@ addEventListener('resize', function(){ fitAll(); readScroll(); });
     if (top && meta) meta.setAttribute('content', top);
   }
   function req(){ if (busy) return; busy = true; var now = Date.now(); setTimeout(function(){ requestAnimationFrame(sync); }, Math.max(0, 90 - (now - last))); last = now; }
-  addEventListener('scroll', req, {passive:true});
+  var reqT = 0; function reqIdle(){ clearTimeout(reqT); reqT = setTimeout(req, 140); }   /* v232: boja trake pretrazivaca se racuna kad skrol stane, ne tokom skrola */
+  addEventListener('scroll', reqIdle, {passive:true});
   addEventListener('resize', req);
   addEventListener('hashchange', function(){ setTimeout(req, 400); });
   document.addEventListener('click', function(){ setTimeout(req, 700); setTimeout(req, 1600); });
@@ -8209,14 +8218,22 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
     for (var i = 0; i < all.length; i++){ var el = all[i]; if (el.closest('svg')) continue; scan(el); scan(el, '::before'); scan(el, '::after'); }
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); upd();
   }
-  var q = 0;
-  function upd(){ q = 0; var sx = scrollX, sy = scrollY, R = T.map(function(el){ return el.getBoundingClientRect(); });
-    T.forEach(function(el, i){ var x = -(((R[i].left + sx) % G) + G) % G, y = -(((R[i].top + sy) % G) + G) % G;
+  var q = 0, full = true, DYN = null;
+  /* v232: tokom skrola se pomeraju samo mreze unutar fiksnih/lepljivih elemenata; ostale se racunaju samo kad se raspored promeni */
+  function isDyn(el){ for (var e = el; e && e !== document.body; e = e.parentElement){ var p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky') return true; } return false; }
+  function upd(){ q = 0; var L = full || !DYN ? T : DYN; full = false; if (!DYN) DYN = T.filter(isDyn);
+    var sx = scrollX, sy = scrollY, R = L.map(function(el){ return el.getBoundingClientRect(); });
+    L.forEach(function(el, i){
+      /* v232: fiksna mreza preko celog ekrana se pomera transformacijom (bez ponovnog iscrtavanja), ne pozicijom pozadine */
+      if (el.classList.contains('grid') && !el.children.length){ if (el._t0 == null){ el._t0 = parseFloat(getComputedStyle(el).top) || 0; el.style.setProperty('--gx', '0px'); el.style.setProperty('--gy', '0px'); el.style.willChange = 'transform'; }
+        var ty = -(((el._t0 + sy) % G) + G) % G, tv = 'translate3d(0,' + ty.toFixed(1) + 'px,0)'; if (el._tv !== tv){ el._tv = tv; el.style.transform = tv; } return; }
+      var x = -(((R[i].left + sx) % G) + G) % G, y = -(((R[i].top + sy) % G) + G) % G;
       x = x.toFixed(1) + 'px'; y = y.toFixed(1) + 'px';
       if (el._gx !== x){ el._gx = x; el.style.setProperty('--gx', x); } if (el._gy !== y){ el._gy = y; el.style.setProperty('--gy', y); } }); }
   function req(){ if (!q) q = requestAnimationFrame(upd); }
-  addEventListener('scroll', req, {passive:true}); addEventListener('resize', req);
-  if ('ResizeObserver' in window) new ResizeObserver(req).observe(document.body);
+  function reqAll(){ full = true; T.forEach(function(el){ el._t0 = null; }); req(); }
+  addEventListener('scroll', req, {passive:true}); addEventListener('resize', reqAll); addEventListener('hashchange', function(){ setTimeout(reqAll, 50); setTimeout(reqAll, 600); });
+  if ('ResizeObserver' in window) new ResizeObserver(reqAll).observe(document.body);
   if (document.readyState === 'complete') init(); else addEventListener('load', init);
 })();
 </script>
