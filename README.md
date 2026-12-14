@@ -39,7 +39,7 @@ This site tells that story the way a match unfolds, through the career on court,
 python3 tools/split.py source/kabasaj.html out/
 ```
 
-**Deploy:** Vercel project `stefan-kabasaj`, branch `kabasaj-site`, static with no build step.
+**Deploy:** Vercel project `stefan-kabasaj`, branch `main`, static with no build step.
 
 ---
 
