@@ -43,13 +43,16 @@ python3 tools/split.py source/kabasaj.html out/
 
 ## Local verification
 
+[![Tennis portfolio checks](https://github.com/stefankabasaj/portfolio/actions/workflows/tennis-ci.yml/badge.svg)](https://github.com/stefankabasaj/portfolio/actions/workflows/tennis-ci.yml)
+
 ```bash
 python3 tools/check_site.py
+python3 tools/check_build.py
 python3 -m unittest discover -s tools -p 'test_*.py'
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. The static checks verify the published HTML, local image references, canonical URL, sitemap and manifest consistency, and the image-size naming convention. CI also checks the asset splitter on synthetic fixtures. These checks do not replace browser, WebGL or accessibility testing.
+Open http://localhost:8000. The static checks verify the published HTML, local image references, canonical URL, sitemap and manifest consistency, and the image-size naming convention. CI also checks the asset splitter on synthetic fixtures. The build check verifies generated image bytes and reports drift between master and published HTML. A separate Chromium job exercises menu and language controls and records screenshots and JavaScript diagnostics. This is smoke coverage, not a full WebGL, performance or accessibility audit.
 
 **Deploy:** Vercel project `stefan-kabasaj`, branch `main`, static with no build step.
 

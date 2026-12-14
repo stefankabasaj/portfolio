@@ -1,6 +1,7 @@
 """Validate published tennis portfolio assets and metadata."""
 from html.parser import HTMLParser
 import json
+import hashlib
 from pathlib import Path
 import re
 import unittest
@@ -50,6 +51,9 @@ class SiteChecks(unittest.TestCase):
             path = ROOT / ref
             self.assertTrue(path.is_file(), ref)
             self.assertGreater(path.stat().st_size, 0, ref)
+            expected = path.stem.rsplit("-", 1)[1]
+            actual = hashlib.md5(path.read_bytes(), usedforsecurity=False).hexdigest()[:8]
+            self.assertEqual(actual, expected, ref)
 
     def test_manifest_and_social_image(self):
         manifest = json.loads((ROOT / "site.webmanifest").read_text(encoding="utf-8"))
