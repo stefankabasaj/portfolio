@@ -4847,6 +4847,14 @@ spinBall(0);
 var ringB = document.getElementById('ringB'), ringF = document.getElementById('ringF');
 var ORBIT_ALT = ['Stefan Kabasaj during a match','Stefan Kabasaj serving','Stefan Kabasaj after a point'];
 // samo najjaci kadrovi - ostali su u galeriji na strani NA TERENU
+/* v240: manje verzije istih fotografija za sličice u krugu (prikazuju se najviše oko 600 px) -- isti izgled, manje podataka */
+var PR1_S = 'img/PR1_S-3d308156.webp';
+var VA2_S = 'img/VA2_S-51558583.webp';
+var G13_S = 'img/G13_S-6370f341.webp';
+var G17_S = 'img/G17_S-51ff0e3c.webp';
+var G14_S = 'img/G14_S-f81f3182.webp';
+var G16_S = 'img/G16_S-48bc2b2d.webp';
+var SM = {PR1:PR1_S, VA2:VA2_S, G13:G13_S, G17:G17_S, G14:G14_S, G16:G16_S};
 var SHOTS = [
   {src:SV1, place:''},
   {src:PR1, place:'Prague, Czechia'},
@@ -4861,7 +4869,7 @@ var SHOTS = [
 ];
 var cards = SHOTS.map(function(o, i){
   var f = document.createElement('figure');
-  f.innerHTML = '<img src="' + o.src + '" data-face="' + NAME_OF[o.src] + '" alt="' +
+  f.innerHTML = '<img src="' + (SM[NAME_OF[o.src]] || o.src) + '" data-face="' + NAME_OF[o.src] + '" alt="' +
                 ORBIT_ALT[i % 3] + '">' +
                 (o.place ? '<figcaption>' + o.place + '</figcaption>' : '');
   ringB.appendChild(f);
