@@ -9,16 +9,20 @@ def main():
     with TemporaryDirectory() as directory:
         out = Path(directory)
         count, size = build(ROOT / "source/kabasaj.html", out)
-        assert count > 0, "No assets extracted"
+        if count <= 0:
+            raise SystemExit("No assets extracted")
         published = (ROOT / "index.html").read_text(encoding="utf-8")
         generated = (out / "index.html").read_text(encoding="utf-8")
         refs = set((out / "files.txt").read_text(encoding="utf-8").splitlines())
-        assert len(refs) == count
-        for ref in refs:
-            assert ref in generated, f"Unused generated asset: {ref}"
-        for ref in refs:
-            assert (ROOT / ref).is_file(), f"Missing published asset: {ref}"
-            assert (out / ref).read_bytes() == (ROOT / ref).read_bytes(), f"Asset mismatch: {ref}"
+        if len(refs) != count:
+            raise SystemExit(f"Asset manifest count mismatch: expected {count}, found {len(refs)}")
+        for ref in sorted(refs):
+            if ref not in generated:
+                raise SystemExit(f"Unused generated asset: {ref}")
+            if not (ROOT / ref).is_file():
+                raise SystemExit(f"Missing published asset: {ref}")
+            if (out / ref).read_bytes() != (ROOT / ref).read_bytes():
+                raise SystemExit(f"Asset mismatch: {ref}")
         if generated != published:
             raise SystemExit("Published HTML differs from generated master; rebuild and review before committing.")
         else:
