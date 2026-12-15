@@ -2,9 +2,9 @@
 
 **Tennis player · NCAA Division I · Photography**
 
-The official website of Stefan Kabasaj, documenting his competitive tennis background, NCAA Division I experience at Sacramento State, and photography.
+The official website of Stefan Kabasaj, documenting his competitive tennis background, membership of Sacramento State’s NCAA Division I men's tennis team in 2022, and photography.
 
-Stefan competed in NCAA Division I men's tennis at Sacramento State, reached No. 2 in Serbia's U18 national ranking, and has Croatian and Serbian roots. He is now studying Business & Information Technology at the University of Memphis.
+Stefan was a member of Sacramento State's NCAA Division I men's tennis team, reached No. 2 in Serbia's U18 national ranking, and has Croatian and Serbian roots. He is now studying Business & Information Technology at the University of Memphis.
 
 The site brings together his career on court and creative work beyond tennis.
 

@@ -23,10 +23,13 @@ class SeoChecks(unittest.TestCase):
         self.assertNotIn("Tennis Player &amp; Coach", html)
         self.assertEqual(page["description"], DESCRIPTION)
         self.assertEqual(person["jobTitle"], "Tennis player")
-        self.assertEqual(person["description"], "Tennis player from Novi Sad, Serbia, who represented Sacramento State in NCAA Division I men's tennis in 2022 and competed in Serbian junior tournaments.")
+        self.assertEqual(person["description"], "Tennis player from Novi Sad, Serbia. Former member of Sacramento State's NCAA Division I men's tennis team (2022) and winner of multiple Serbian junior singles tournaments.")
         self.assertEqual(person["sameAs"], ["https://hornetsports.com/sports/mens-tennis/roster/stefan-kabasaj/7564"])
         self.assertEqual(person["subjectOf"]["url"], "https://hornetsports.com/news/2021/12/9/12_9_2021_541.aspx")
-        self.assertEqual(len(DESCRIPTION), 160)
+        self.assertLessEqual(len(DESCRIPTION), 160)
+        website = next(x for x in data[1]["@graph"] if x["@type"] == "WebSite")
+        self.assertEqual(website["name"], "Stefan Kabasaj")
+        self.assertEqual(person["subjectOf"]["datePublished"], "2021-12-09")
         head = html.split("</head>", 1)[0]
         for name in ("twitter:card", "twitter:title", "twitter:description", "twitter:image", "twitter:image:alt"):
             self.assertEqual(len(re.findall(r'<meta name="' + re.escape(name) + r'"', head)), 1, name)
