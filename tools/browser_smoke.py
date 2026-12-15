@@ -53,7 +53,10 @@ def check(browser, url, width, height):
     page = context.new_page()
     errors = []
     local_failures = []
+    loaded_scripts = set()
     def on_response(response):
+        if response.url.startswith(url) and response.ok and re.search(r"/static/[0-9a-f]{40}\.js$", response.url):
+            loaded_scripts.add(response.url.rsplit("/", 1)[-1])
         if response.url.startswith(url) and response.status >= 400:
             local_failures.append(f"{response.status} {response.url}")
     page.on("response", on_response)
@@ -86,6 +89,13 @@ def check(browser, url, width, height):
         page.locator("#nav a[href='#on']").click()
         expect(page.locator("#oc-gallery")).to_be_attached()
         expect(page.locator("#oc-gallery .sl-in").first).to_be_attached()
+        # Exercise the actual lazy-loader, including CSP and script execution.
+        expected_scripts = set(re.findall(r'type="text/x-kab-lazy" data-src="static/([0-9a-f]{40}\.js)"',
+                                         (ROOT / "index.html").read_text(encoding="utf-8")))
+        page.wait_for_function("typeof window.__lazy3D === 'function'", timeout=30000)
+        page.evaluate("() => window.__lazy3D()")
+        page.wait_for_function("typeof window.THREE === 'object' && typeof window.KabRig !== 'undefined' && typeof window.ANIM !== 'undefined' && !!window.__KAB_BODY && !!window.__KAB_BODY2", timeout=30000)
+        assert expected_scripts <= loaded_scripts, f"Missing deferred scripts: {expected_scripts - loaded_scripts}"
         assert not local_failures, local_failures
         # Record lab observations and fail on uncaught JS errors.
         ARTIFACTS.mkdir(exist_ok=True)
@@ -95,6 +105,7 @@ def check(browser, url, width, height):
             "viewport": width, "initial": initial_metrics,
             "after_interaction": page.evaluate("window.__portfolioMetrics"),
             "js_errors": errors,
+            "deferred_scripts_loaded": sorted(loaded_scripts),
         }, indent=2), encoding="utf-8")
         print(f"{width}px: menu, language controls and gallery markup checked; {len(errors)} JS errors")
         assert not errors, f"Uncaught browser errors: {errors}"

@@ -5,10 +5,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LIMITS = {
-    "html_bytes": 1_850_000,
+    "html_bytes": 650_000,
     "image_total_bytes": 3_000_000,
     "image_max_bytes": 180_000,
-    "static_total_bytes": 700_000,
+    "static_non_script_bytes": 700_000,
+    "deferred_script_bytes": 1_250_000,
 }
 
 def measure(root):
@@ -17,7 +18,8 @@ def measure(root):
     if not images:
         raise ValueError("No image assets found")
     sizes = [path.stat().st_size for path in images]
-    static_sizes = [p.stat().st_size for p in (root / "static").rglob("*") if p.is_file()]
+    static_files = [p for p in (root / "static").rglob("*") if p.is_file()]
+    static_sizes = [p.stat().st_size for p in static_files]
     return {
         "html_bytes": len(html),
         "html_gzip_bytes": len(gzip.compress(html, mtime=0)),
@@ -25,6 +27,8 @@ def measure(root):
         "image_max_bytes": max(sizes),
         "image_count": len(images),
         "static_total_bytes": sum(static_sizes),
+        "static_non_script_bytes": sum(p.stat().st_size for p in static_files if p.suffix != ".js"),
+        "deferred_script_bytes": sum(p.stat().st_size for p in static_files if p.suffix == ".js"),
         "static_count": len(static_sizes),
     }
 
