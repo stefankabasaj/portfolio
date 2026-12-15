@@ -13,7 +13,10 @@ def main():
             raise SystemExit("No assets extracted")
         published = (ROOT / "index.html").read_text(encoding="utf-8")
         generated = (out / "index.html").read_text(encoding="utf-8")
-        refs = set((out / "files.txt").read_text(encoding="utf-8").splitlines())
+        manifest = (out / "files.txt").read_text(encoding="utf-8").splitlines()
+        refs = set(manifest)
+        if len(refs) != len(manifest):
+            raise SystemExit("Duplicate asset references in generated manifest")
         if len(refs) != count:
             raise SystemExit(f"Asset manifest count mismatch: expected {count}, found {len(refs)}")
         for ref in sorted(refs):
