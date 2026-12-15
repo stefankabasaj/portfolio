@@ -3218,7 +3218,9 @@ body #legacy::after{background-size:var(--lgS,22px) var(--lgS,22px),var(--lgS,22
 body.scrolled.hd-hide header .logo{opacity:0!important;transform:translateY(-10px)!important;pointer-events:none!important}
 </style>
 <style id="v242">/* v242: nove fotografije -- kadar na prednjem delu automobila */
-#off-photo img[data-img="FR1"]{object-position:38% 80%!important}
+/* v243: polozene fotografije (kazino, automobil) dobijaju polozen okvir umesto uspravnog -- cela slika, bez jakog isecanja */
+#off-photo .pair.land img{aspect-ratio:4/3!important;height:auto!important;object-position:50% 55%}
+#off-photo .pair.land img[data-img="FR1"]{object-position:45% 60%}
 </style>
 </head>
 <body class="lock">
@@ -4057,7 +4059,7 @@ body.scrolled.hd-hide header .logo{opacity:0!important;transform:translateY(-10p
     <div class="pair offset">
       <figure><img loading="lazy" decoding="async" data-img="TR3" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="A rocky islet seen from above, photographed by Stefan Kabasaj"></figure>
       <figure><img loading="lazy" decoding="async" data-img="PL1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Dark green leaves in low light, photographed by Stefan Kabasaj"></figure>
-    </div> <div class="pair"> <figure><img loading="lazy" decoding="async" data-img="MC1" width="1191" height="832" alt="The Monte-Carlo Casino under low clouds, photographed by Stefan Kabasaj"></figure> <figure><img loading="lazy" decoding="async" data-img="FR1" width="1273" height="1019" alt="A red Ferrari parked on the street, photographed by Stefan Kabasaj"></figure> </div>
+    </div> <div class="pair land"> <figure><img loading="lazy" decoding="async" data-img="MC1" alt="The Monte-Carlo Casino under low clouds, photographed by Stefan Kabasaj"></figure> <figure><img loading="lazy" decoding="async" data-img="FR1" alt="A red Ferrari parked on the street, photographed by Stefan Kabasaj"></figure> </div>
   </section>
 
   <!-- 02 TEHNOLOGIJA -->
