@@ -4391,13 +4391,23 @@ document.querySelectorAll('[data-logo]').forEach(function(el){
   if (src) el.src = src;
 });
 
-document.querySelectorAll('[data-img]').forEach(function(el){
-  var name = el.getAttribute('data-img'), src = IMGS[name];
-  if (!src) return;
-  el.src = src;
-  if (el.complete) focusOne(el, name);
-  el.addEventListener('load', function(){ focusOne(el, name); });
+/* v239: slike sa skrivenih strana (On court, Off court, Contact) ne skidaju se dok se naslovna ucitava --
+   dobijaju se cim se strana otvori, ili same u pozadini par sekundi posle ucitavanja (pre nego sto obicno zatrebaju) */
+var _dfr = [];
+function _imgSet(el){ var name = el.getAttribute('data-img'), src = IMGS[name] || el.getAttribute('data-dsrc'); if (!src) return; el.removeAttribute('data-dsrc');
+  if (el.getAttribute('src') !== src) el.src = src; if (el.complete) focusOne(el, name); el.addEventListener('load', function(){ focusOne(el, name); }); }
+document.querySelectorAll('[data-img],img[data-dsrc]').forEach(function(el){
+  var pg = el.closest('#page-on,#page-off,#page-contact');
+  if (pg && pg.hidden){ _dfr.push(el); return; }
+  _imgSet(el);
 });
+function _release(pg){ _dfr = _dfr.filter(function(el){ if (pg && !pg.contains(el)) return true; _imgSet(el); return false; });
+  /* i kopije slika koje su skripte napravile pre otvaranja strane (klizac galerije) */
+  [].forEach.call((pg || document).querySelectorAll('img[data-dsrc],img[data-img]:not([src])'), function(el){ var q = el.closest('#page-on,#page-off,#page-contact'); if (!pg && q && q.hidden && _dfr.length) return; _imgSet(el); }); }
+['page-on', 'page-off', 'page-contact'].forEach(function(id){ var pg = document.getElementById(id); if (!pg) return;
+  new MutationObserver(function(){ if (!pg.hidden) _release(pg); }).observe(pg, {attributes: true, attributeFilter: ['hidden']}); });
+(function(){ function later(){ (window.requestIdleCallback || function(f){ setTimeout(f, 200); })(function(){ _release(document.getElementById('page-on')); setTimeout(function(){ _release(null); }, 1200); }, {timeout: 3000}); }
+  if (document.readyState === 'complete') setTimeout(later, 2500); else addEventListener('load', function(){ setTimeout(later, 2500); }); })();
 
 var _rfT;
 addEventListener('resize', function(){
@@ -4996,7 +5006,11 @@ if ('IntersectionObserver' in window){
 
 var hTitle = document.getElementById('hTitle'), hStats = document.getElementById('hStats');
 function heroWrapTop(){ var w = document.getElementById('herowrap'); return w ? w.offsetTop : 0; }
+var _preEl = document.getElementById('pre');
+function preCovers(){ if (!_preEl) return false; if (!_preEl.isConnected || _preEl.classList.contains('shrink')){ _preEl = null; return false; } return true; }
 function frame(){
+  /* v239: dok kremasti ekran za ucitavanje potpuno pokriva stranu, heroj se ne racuna ni ne crta (nevidljiv je) -- brze ucitavanje */
+  if (preCovers()){ requestAnimationFrame(frame); return; }
   // kad si daleko ispod heroja, nema potrebe ništa da se računa
   if (!heroVisible && Math.abs(rawP - smoothP) < .001){
     frame._idle = 1;   /* v191: petlja stoji dok heroj nije na ekranu; IntersectionObserver je ponovo pokrece */
@@ -5950,10 +5964,15 @@ addEventListener('resize', function(){ fitAll(); readScroll(); });
   P.forEach(function(p){ if (p) p.classList.add('m-on'); });
   var pOn = true, pIdle = false;   /* v191: petlja stoji dok heroj nije blizu ekrana */
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ pOn = es[0].isIntersecting; if (pOn && pIdle){ pIdle = false; requestAnimationFrame(loop); } }, {rootMargin: '200px 0px'}).observe(wrap);
+  /* v239: polozaj heroja se meri samo kad se raspored promeni (ne u svakom kadru) -- nema prisilnog preracunavanja rasporeda dok se skroluje */
+  var gV = false, gT = 0, gH = 0;
+  function geo(){ gV = !!wrap.offsetParent; gT = wrap.offsetTop; gH = wrap.offsetHeight; }
+  geo(); addEventListener('resize', geo); addEventListener('load', geo); addEventListener('hashchange', function(){ setTimeout(geo, 60); setTimeout(geo, 600); });
+  if ('ResizeObserver' in window) new ResizeObserver(function(){ geo(); }).observe(document.body);
   function loop(){
-    if (!pOn && (loop._off || !wrap.offsetParent)){ pIdle = true; return; }
-    if (wrap.offsetParent){
-      var p = (scrollY - wrap.offsetTop) / Math.max(1, wrap.offsetHeight - innerHeight);
+    if (!pOn && (loop._off || !gV)){ pIdle = true; return; }
+    if (gV){
+      var p = (scrollY - gT) / Math.max(1, gH - innerHeight);
       if (p > .7 || p < -.3){
         if (!loop._off){ loop._off = 1; for (var q = 0; q < P.length; q++){ if (P[q]){ P[q].style.opacity = 0; P[q]._o = 0; } } }
         requestAnimationFrame(loop); return;
@@ -5962,6 +5981,8 @@ addEventListener('resize', function(){ fitAll(); readScroll(); });
       var o = Math.max(0, Math.min(1, (p - .5) / .035, (.655 - p) / .035));
       var hero = innerWidth >= 900 && p < .2;
       if (hero) o = document.body.classList.contains('ready') ? Math.max(0, Math.min(1, (.05 - p) / .03)) : 0;
+      /* v239: kad su pinovi nevidljivi i vec ugaseni, nema merenja ni pomeranja (isti izgled, bez prisilnog racunanja rasporeda) */
+      if (o === 0 && (!row || row._h === hero) && P.every(function(el){ return !el || el._o === 0; })){ requestAnimationFrame(loop); return; }
       var AA = hero ? H : A;
       if (row && row._h !== hero){ row._h = hero; row.classList.toggle('on-ball', hero); }
       var r = ball.getBoundingClientRect();

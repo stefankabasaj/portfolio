@@ -53,7 +53,7 @@ def enhance(html):
     def image(match):
         tag = match[0]
         key = re.search(r'\bdata-img="([A-Z0-9_]+)"', tag)
-        if not key or key[1] not in assets or 'loading="lazy"' not in tag or re.search(r'\bsrc=', tag) or not re.search(r'\balt="[^"]+"', tag):
+        if not key or key[1] not in assets or 'loading="lazy"' not in tag or re.search(r'\bsrc=', tag) or 'data-dsrc=' in tag or not re.search(r'\balt="[^"]+"', tag):
             return tag
         return tag[:-1] + ' src="' + assets[key[1]] + '">'
     return re.sub(r'<img\b[^>]*>', image, html, flags=re.I)

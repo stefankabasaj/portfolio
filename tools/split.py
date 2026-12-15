@@ -9,6 +9,7 @@ import hashlib
 import re
 from pathlib import Path
 from seo import enhance
+from finish_build import finalize
 
 EXTENSIONS = {"image/webp": "webp", "image/jpeg": "jpg", "image/png": "png",
               "image/gif": "gif", "image/svg+xml": "svg"}
@@ -65,7 +66,7 @@ def build(source: Path, output: Path):
         assets[filename] = raw
         return f'<script type="text/x-kab-lazy" data-src="{filename}"></script>'
 
-    result = enhance(LAZY_PATTERN.sub(extract_lazy, result))
+    result = finalize(enhance(LAZY_PATTERN.sub(extract_lazy, result)))
     for filename, raw in assets.items():
         path = output / filename
         if path.exists() and path.read_bytes() != raw:

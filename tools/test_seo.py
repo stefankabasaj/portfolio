@@ -46,7 +46,7 @@ class SeoChecks(unittest.TestCase):
             "https://stefan-kabasaj.vercel.app/" + src
             for tag in re.findall(r'<img\b[^>]*>', html, flags=re.I)
             if re.search(r'\balt="[^"]+"', tag)
-            for src in re.findall(r'\bsrc="(img/[A-Za-z0-9_.-]+)"', tag)
+            for src in re.findall(r'(?:\bsrc|\bdata-dsrc)="(img/[A-Za-z0-9_.-]+)"', tag)
         }
         self.assertGreaterEqual(len(expected), 5)
         self.assertEqual({image.text for image in images}, expected)
