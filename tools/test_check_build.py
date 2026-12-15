@@ -45,6 +45,22 @@ class BuildCheckTests(unittest.TestCase):
                 with self.assertRaisesRegex(SystemExit, "Asset manifest count mismatch"):
                     check_build.main()
 
+    def test_duplicate_manifest_entry_fails(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            ref = "img/photo.png"
+            html = f'<img src="{ref}">'
+            (root / "index.html").write_text(html, encoding="utf-8")
+
+            def generate(source, out):
+                (out / "index.html").write_text(html, encoding="utf-8")
+                (out / "files.txt").write_text(f"{ref}\n{ref}\n", encoding="utf-8")
+                return 1, len(html)
+
+            with patch.object(check_build, "ROOT", root), patch.object(check_build, "build", generate):
+                with self.assertRaisesRegex(SystemExit, "Duplicate asset references"):
+                    check_build.main()
+
     def test_missing_published_asset_fails(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
