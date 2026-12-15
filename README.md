@@ -2,11 +2,7 @@
 
 **Tennis player · NCAA Division I · Photography**
 
-The official website of Stefan Kabasaj, documenting his competitive tennis background, membership of Sacramento State’s NCAA Division I men's tennis team in 2022, and photography.
-
-Stefan was a member of Sacramento State's NCAA Division I men's tennis team, reached No. 2 in Serbia's U18 national ranking, and has Croatian and Serbian roots. He is now studying Business & Information Technology at the University of Memphis.
-
-The site brings together his career on court and creative work beyond tennis.
+My personal website brings together competitive tennis and photography. I played NCAA Division I tennis at Sacramento State in 2022, reached No. 2 in Serbia's U18 national ranking and now study Business & Information Technology at the University of Memphis.
 
 **Verified athletic records:** [Sacramento State athlete profile](https://hornetsports.com/sports/mens-tennis/roster/stefan-kabasaj/7564) · [University recruitment announcement](https://hornetsports.com/news/2021/12/9/12_9_2021_541.aspx).
 
@@ -19,13 +15,13 @@ The site brings together his career on court and creative work beyond tennis.
 - **On Court:** an interactive 3D rally scene built from scratch: serve, return and forehand, with career facts pinned to the player as the point plays out.
 - **In Pictures:** a gallery from matches, indoor halls and clay courts, shown in each photo's natural format.
 - **Off Court:** photography from the road, a behind-the-lens studio with photoreal rendered camera and laptop, and the work Stefan builds away from tennis.
-- **Coaching:** high-performance sessions and what players say.
+- **Player stories:** training information and player testimonials.
 - Available in **English, Spanish and French**. Responsive from phone to wide desktop.
 
-## Craft
+## Implementation
 
-- A single hand-written HTML file: no framework and no template.
-- Original 3D figures, court and renders. Nothing is copied from other sites.
+- A single HTML source file, published as a static site without a frontend framework.
+- Custom 3D figures, court scenes and renders.
 - Smooth scroll, scroll-driven transitions and one continuous grid across the whole page.
 - Search discoverability: consistent page and social metadata, linked Person, WebSite and ProfilePage structured data, crawlable lazy-loaded photo URLs, an image sitemap and robots.txt. The SEO transform in tools/seo.py keeps the master design unchanged.
 - Performance-oriented: images are split out and content-hashed, the 3D scene and its external scripts load near the screen, and immutable caching is configured for image assets, fonts and 3D textures. Fonts and renders are externalized without recompression; identical assets share content-addressed filenames. Actual load times depend on the device and network.
