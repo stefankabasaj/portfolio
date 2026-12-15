@@ -2749,7 +2749,7 @@ main > .cream-foot > .cf-pins{display:none}
   body #hStats{z-index:4!important;background:rgba(2,34,76,.22);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 }
 /* ===================== ON COURT: RALI NA SLJACI (scroll scena) ===================== */
-.rl{position:relative;height:460svh;background:transparent}
+.rl{position:relative;height:510svh;background:transparent}
 .rl-stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;
   background:transparent}
 .rl-stage::before{content:"";position:absolute;inset:0;background-image:var(--gridimg);background-size:var(--gridsize);pointer-events:none}
@@ -2795,7 +2795,7 @@ main > .cream-foot > .cf-pins{display:none}
 .rl-steps li.on{color:#FFFDF0}
 .rl-steps li.done{color:#D0ECFF}
 @media (max-width:899px){
-  .rl{height:420svh}
+  .rl{height:470svh}
   .rl-lab{width:150px}
   .rl-steps{left:16px;right:16px;transform:none;bottom:20px}
   .rl-steps li{flex:1;padding:12px 6px;font-size:10px;text-align:center}
@@ -3614,8 +3614,7 @@ body.scrolled.hd-hide header .logo{opacity:0!important;transform:translateY(-10p
       <span class="sh1" data-es="En" data-fr="Sur le">On</span><i class="sp-line" aria-hidden="true"></i>
       <span class="sh2" data-es="pista" data-fr="court">Court</span>
     </h1>
-    <p class="page-lede" data-es="Exjugador de División I de la NCAA y entrenador de alto rendimiento: resultados júnior en Serbia, tenis universitario en EE.&#160;UU. y los jugadores con los que trabajo en el circuito." data-fr="Ancien joueur de Division I NCAA et entraîneur de haut niveau&#160;: résultats juniors en Serbie, tennis universitaire aux États-Unis et les joueurs que j&#39;accompagne sur le circuit.">Former NCAA Division I player and high-performance coach &#8212; junior results in Serbia, college tennis in the US, and the players I work with on tour.</p>
-  <div class="ofl" aria-hidden="true"><figure class="ofl-a"><img loading="lazy" decoding="async" data-img="G10" alt=""></figure><figure class="ofl-b"><img loading="lazy" decoding="async" data-img="P5" alt=""></figure><figure class="ofl-c"><img loading="lazy" decoding="async" data-img="G7" alt=""></figure><figure class="ofl-d"><img loading="lazy" decoding="async" data-img="G13" alt=""></figure><figure class="ofl-e"><img loading="lazy" decoding="async" data-img="CL1" alt=""></figure><figure class="ofl-f"><img loading="lazy" decoding="async" data-img="P2" alt=""></figure></div> </section>
+    <p class="page-lede" data-es="Exjugador de División I de la NCAA y entrenador de alto rendimiento: resultados júnior en Serbia, tenis universitario en EE.&#160;UU. y los jugadores con los que trabajo en el circuito." data-fr="Ancien joueur de Division I NCAA et entraîneur de haut niveau&#160;: résultats juniors en Serbie, tennis universitaire aux États-Unis et les joueurs que j&#39;accompagne sur le circuit.">Former NCAA Division I player and high-performance coach &#8212; junior results in Serbia, college tennis in the US, and the players I work with on tour.</p> </section>
 
   <section class="oc-hero">
     <div class="oc-clay" aria-hidden="true">
@@ -3888,8 +3887,7 @@ body.scrolled.hd-hide header .logo{opacity:0!important;transform:translateY(-10p
       <span class="sh1" data-es="Fuera de" data-fr="Hors du">Off</span><i class="sp-line" aria-hidden="true"></i>
       <span class="sh2" data-es="pista" data-fr="court">Court</span>
     </h1>
-    <p class="page-lede" data-es="Una mirada más allá de los resultados: lo que construyo, fotografío y persigo cuando la raqueta vuelve a la bolsa." data-fr="Un regard au-delà des résultats&#160;: ce que je construis, ce que je photographie et ce que je poursuis quand la raquette retourne dans le sac.">A look beyond the results — the things I build, shoot and chase when the racket is back in the bag.</p>
-  <div class="ofl" aria-hidden="true"><figure class="ofl-a"><img loading="lazy" decoding="async" data-img="SK1" alt=""></figure><figure class="ofl-b"><img loading="lazy" decoding="async" data-img="TR1" alt=""></figure><figure class="ofl-c"><img loading="lazy" decoding="async" data-img="TR2" alt=""></figure><figure class="ofl-d"><img loading="lazy" decoding="async" data-img="HB1" alt=""></figure><figure class="ofl-e"><img loading="lazy" decoding="async" data-img="GU1" alt=""></figure><figure class="ofl-f"><img loading="lazy" decoding="async" data-img="TR3" alt=""></figure></div> </section>
+    <p class="page-lede" data-es="Una mirada más allá de los resultados: lo que construyo, fotografío y persigo cuando la raqueta vuelve a la bolsa." data-fr="Un regard au-delà des résultats&#160;: ce que je construis, ce que je photographie et ce que je poursuis quand la raquette retourne dans le sac.">A look beyond the results — the things I build, shoot and chase when the racket is back in the bag.</p> </section>
 
   <!-- 00 STUDIO: aparat -> laptop (vezano za skrol) -->
   <section class="st-run black" id="off-studio" aria-label="From camera to screen">
@@ -7990,7 +7988,8 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
   function target(){
     if (RM) return 1;
     var r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
-    return span > 0 ? clamp(-r.top / span, 0, 1) : 1;
+    var sk = span > 0 ? clamp(-r.top / span, 0, 1) : 1, SA = .27, PA = .22;   /* servis (do odskoka) dobija vise skrola, pa pocinje sporije */
+    return sk < SA ? sk * PA / SA : PA + (sk - SA) * (1 - PA) / (1 - SA);
   }
   function visible(){ if (!sec.offsetParent) return false; var r = sec.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
   var ps = -1, raf = 0, last = 0, drawn = -1;
