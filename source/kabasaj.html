@@ -3221,6 +3221,10 @@ body.scrolled.hd-hide header .logo{opacity:0!important;transform:translateY(-10p
 /* v243: polozene fotografije (kazino, automobil) dobijaju polozen okvir umesto uspravnog -- cela slika, bez jakog isecanja */
 #off-photo .pair.land img{aspect-ratio:4/3!important;height:auto!important;object-position:50% 55%}
 #off-photo .pair.land img[data-img="FR1"]{object-position:45% 60%}
+/* v244: galeb je polozena fotografija -- okvir prati njen oblik, pa se vidi cela ptica sa repom */
+#off-photo .op-fig{aspect-ratio:1320/822!important;height:auto!important}
+#off-photo .op-fig img{object-position:50% 50%}
+@media(min-width:1024px){#off-photo .op-lead{grid-template-columns:1.35fr 1fr}}
 </style>
 </head>
 <body class="lock">
