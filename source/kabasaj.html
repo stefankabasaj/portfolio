@@ -3213,10 +3213,6 @@ body #legacy::after{background-size:var(--lgS,22px) var(--lgS,22px),var(--lgS,22
 }
 @media(prefers-reduced-motion:reduce){.ofl figure{transition:none;opacity:1;transform:none}}
 </style>
-<style id="v241">
-/* v241: ime u zaglavlju se skloni dok skroluješ nadole (da ne prelazi preko teksta), a vrati se čim kreneš nagore */
-body.scrolled.hd-hide header .logo{opacity:0!important;transform:translateY(-10px)!important;pointer-events:none!important}
-</style>
 <style id="v242">/* v242: nove fotografije -- kadar na prednjem delu automobila */
 /* v243: polozene fotografije (kazino, automobil) dobijaju polozen okvir umesto uspravnog -- cela slika, bez jakog isecanja */
 #off-photo .pair.land img{aspect-ratio:4/3!important;height:auto!important;object-position:50% 55%}
@@ -3225,6 +3221,28 @@ body.scrolled.hd-hide header .logo{opacity:0!important;transform:translateY(-10p
 #off-photo .op-fig{aspect-ratio:1320/822!important;height:auto!important}
 #off-photo .op-fig img{object-position:50% 50%}
 @media(min-width:1024px){#off-photo .op-lead{grid-template-columns:1.35fr 1fr}}
+</style>
+<style id="v245">
+/* v245: kao kod njega -- ime gore levo stoji i na vrhu podstranica */
+body.subpg header .logo{opacity:1!important;transform:none!important;pointer-events:auto!important}
+@media (min-width:900px){body.subpg #mbtn,body.subpg #nav .menu-card{top:112px}}
+/* moto na ekranu za ucitavanje, plavi mono kao kod njega */
+#pre .pre-tag{position:absolute;left:0;right:0;margin:0;text-align:center;top:calc(18vh + clamp(50px,13vh,140px) + 28px);
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#056BEB;opacity:0;animation:fadeIn .7s .25s forwards}
+/* citat u podnozju podstranica: isti kao na pocetnoj */
+@media (max-width:899px){
+  /* donja traka podnozja na telefonu: poziv u svom redu, ostalo uredno ispod */
+  body .cream-foot .cf-bar{flex-wrap:wrap!important;row-gap:12px!important}
+  body .cream-foot .cf-bar>*:first-child{flex:1 0 100%!important;width:auto!important;border-left:0!important;padding-bottom:12px!important;border-bottom:1px solid rgba(255,253,240,.25)}
+  body .cream-foot .cf-bar>*:nth-child(2){width:auto!important}
+  body .cream-foot .cf-bar>*:nth-child(2),body .cream-foot .cf-bar>*:nth-child(3){flex:1 1 40%!important}
+  body .cream-foot .cf-bar>*:nth-child(2){border-left:0!important;padding-left:9px!important}
+  body .cream-foot .cf-bar>*:nth-child(4),body .cream-foot .cf-bar>*:nth-child(5){flex:1 1 40%!important}
+  body .cream-foot .cf-bar>*:nth-child(4){border-left:0!important}
+  /* Contact na telefonu: fotografija iz igre na vrhu, kao kod njega */
+  #page-contact .ct-visual{display:block;height:56svh;overflow:hidden;position:relative;width:100vw;margin-left:calc(50% - 50vw)}
+  #page-contact .ct-visual img{width:100%;height:100%;object-fit:cover;object-position:42% 45%;display:block}
+}
 </style>
 </head>
 <body class="lock">
@@ -3239,7 +3257,7 @@ body.scrolled.hd-hide header .logo{opacity:0!important;transform:translateY(-10p
 
 <!-- ===================== PRELOADER ===================== -->
 <div id="pre">
-  <p class="pre-name">Stefan Kabasaj</p>
+  <p class="pre-name">Stefan Kabasaj</p><p class="pre-tag" data-es="Juega con propósito" data-fr="Joue avec un but">Play with purpose</p>
   <svg class="pre-art" viewBox="0 0 340 200" role="img" aria-label="Loading">
     <defs>
       <clipPath id="fc"><rect id="fillRect" x="0" y="0" width="0" height="200"/></clipPath>
@@ -3870,7 +3888,7 @@ body.scrolled.hd-hide header .logo{opacity:0!important;transform:translateY(-10p
     <blockquote><span class="qm">&ldquo;</span><span data-es="Fundamentos, preparación física y dureza en partido." data-fr="Fondamentaux, préparation physique et solidité en match.">Fundamentals, physical readiness and match toughness.</span><span class="qm">&rdquo;</span></blockquote>
     <p class="sig">Stefan Kabasaj</p>
   </section>
-  <footer class="cream-foot">
+  <footer class="cream-foot"> 
     <nav class="cf-nav">
       <a href="#top" data-es="Inicio" data-fr="Accueil">Home</a>
       <a href="#on" class="on" data-es="En pista" data-fr="Sur le court">On court</a>
@@ -4168,7 +4186,7 @@ body.scrolled.hd-hide header .logo{opacity:0!important;transform:translateY(-10p
   <section class="quote wrap">
     <blockquote><span class="qm">&ldquo;</span><span data-es="Fundamentos, preparación física y dureza en partido." data-fr="Fondamentaux, préparation physique et solidité en match.">Fundamentals, physical readiness and match toughness.</span><span class="qm">&rdquo;</span></blockquote>
   </section>
-  <footer class="cream-foot">
+  <footer class="cream-foot"> 
     <nav class="cf-nav">
       <a href="#top" data-es="Inicio" data-fr="Accueil">Home</a>
       <a href="#on" data-es="En pista" data-fr="Sur le court">On court</a>
@@ -4215,7 +4233,7 @@ body.scrolled.hd-hide header .logo{opacity:0!important;transform:translateY(-10p
     </form>
   </div>
 </section>
-  <footer class="cream-foot ct-foot">
+  <section class="quote wrap"> <blockquote><span class="qm">&ldquo;</span><span data-es="Juega con propósito y sigue mejorando." data-fr="Joue avec un but et continue de progresser.">Play with purpose and keep getting better.</span><span class="qm">&rdquo;</span></blockquote> <p class="sig">Stefan Kabasaj</p> </section> <footer class="cream-foot ct-foot">
     <nav class="cf-nav">
       <a href="#top" data-es="Inicio" data-fr="Accueil">Home</a>
       <a href="#on" data-es="En pista" data-fr="Sur le court">On court</a>
@@ -8417,17 +8435,9 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
   new MutationObserver(function(){ setTimeout(show, 80); }).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden']});
 })();
 </script>
-<script id="v241js">
-(function(){
-  var b = document.body, last = scrollY, acc = 0, raf = 0;
-  function upd(){ raf = 0; var y = scrollY, d = y - last; last = y;
-    if (b.classList.contains('menu-open') || document.documentElement.classList.contains('glb-lock')) return;
-    if (y < 140){ acc = 0; b.classList.remove('hd-hide'); return; }
-    if ((d > 0) !== (acc > 0)) acc = 0; acc += d;
-    if (acc > 24) b.classList.add('hd-hide'); else if (acc < -24) b.classList.remove('hd-hide'); }
-  addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(upd); }, {passive: true});
-  addEventListener('hashchange', function(){ b.classList.remove('hd-hide'); acc = 0; last = scrollY; });
-})();
+<script id="v245js">
+(function(){ function u(){ document.body.classList.toggle('subpg', /^#(on|off|contact)\b/.test(location.hash)); }
+  u(); addEventListener('hashchange', u); })();
 </script>
 </body>
 </html>
