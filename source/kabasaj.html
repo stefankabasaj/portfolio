@@ -85,8 +85,8 @@ html.glb-lock,html.glb-lock body{overflow:hidden!important}
 </style>
 <style>
 :root{
-  --royal:#1C3764;
-  --royal-2:#264681;
+  --royal:#2B5399;
+  --royal-2:#3260AD;
   --cream:#FFFDF0;
   --ink:#02224C;
   --yellow:#EFFF44;
@@ -776,10 +776,10 @@ main{position:relative;z-index:3;background-color:transparent;
 /* vrh glavnog dela krece od sive iz naslovnog ekrana i lagano prelazi u plavo */
 .blue-wash{position:absolute;left:0;right:0;top:0;z-index:0;pointer-events:none;
   background-image:linear-gradient(to bottom,
-      rgba(28,55,100,0) 0,
-      rgba(28,55,100,.5) 26vh,
-      #1C3764 58vh,
-      #20407A 100%),
+      rgba(43,83,153,0) 0,
+      rgba(43,83,153,.5) 26vh,
+      #2B5399 58vh,
+      #2E58A0 100%),
     var(--gridimg);
   background-size:auto, var(--gridsize)}
 main > section{position:relative;z-index:1}
@@ -2113,7 +2113,7 @@ header{padding-top:calc(var(--pad) + var(--st));padding-left:calc(var(--pad) + v
 
   /* ---------- nasledje (Family Legacy) ---------- */
   body #legacy{padding-top:92px!important;padding-bottom:70px!important;position:relative;z-index:2;
-    background-color:#20407A!important;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)!important;background-size:22px 22px!important}
+    background-color:#2E58A0!important;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)!important;background-size:22px 22px!important}
   body #legacy .wrap{padding-left:25px!important;padding-right:25px!important}
   body #legacy .lg-head{margin-bottom:46px!important}
   body #legacy .brack:not(.glass){border:0!important;border-top:1px solid #99B5CB!important;border-left:1px solid #99B5CB!important;
@@ -2317,7 +2317,7 @@ body .ring img{object-fit:cover}
 
   /* --- nasledje: plava, naslov u jednom redu sa zutom linijom, uvod u zagradi @ kolona 7, kartice 560x385 dijagonalno --- */
   body #legacy{position:relative;z-index:2;height:calc(1425 * var(--ru));min-height:900px;padding:calc(120 * var(--ru)) 0 0!important;overflow:hidden;box-sizing:border-box;
-    background-color:#20407A!important;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)!important;
+    background-color:#2E58A0!important;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)!important;
     background-size:calc(44 * var(--ru)) calc(44 * var(--ru))!important}
   body #legacy .wrap{padding:0 32px!important;max-width:none!important;margin:0!important}
   body #legacy .lg-head{display:flex!important;flex-direction:row!important;align-items:center;gap:calc(36 * var(--ru));margin:0!important}
@@ -2713,7 +2713,7 @@ body .cream .kh-row > span,body .kh-row.dark > span{color:#02224C!important}
 /* REFERENCA 4 — Off Court naslovna je tamna kao kod njega (#353535 levo .. #0B0B0B desno), tekst #E0E0E0 */
 body #page-off .page-hero{position:relative;isolation:isolate}
 body #page-off .page-hero::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;
-  background:radial-gradient(130% 120% at 0% 45%,#353535 0%,#1F1F1F 50%,#0B0B0B 100%)}
+  background:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px),radial-gradient(130% 120% at 0% 45%,#353535 0%,#1F1F1F 50%,#0B0B0B 100%)}
 body #page-off .page-hero .page-lede{color:#E0E0E0!important}
 /* telefon: uvodni tekst u staklenoj kartici pri dnu, kao kod njega */
 @media (max-width:899px){
@@ -3158,12 +3158,12 @@ body #legacy::after{background-size:var(--lgS,22px) var(--lgS,22px),var(--lgS,22
 #dkShrink{position:fixed;inset:0;z-index:0;pointer-events:none;display:none;will-change:clip-path;
   background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),radial-gradient(130% 120% at 0% 45%,#353535 0%,#1F1F1F 50%,#0B0B0B 100%);background-size:22px 22px,22px 22px,auto}
 @media (min-width:1024px){
-  body.page-home .blue-wash{background-image:linear-gradient(to bottom,rgba(33,71,131,0) 0,#21447F 45vh,#20407A 100%),var(--gridimg)!important}
+  body.page-home .blue-wash{background-image:linear-gradient(to bottom,rgba(48,96,168,0) 0,#3060A8 45vh,#2E58A0 100%),var(--gridimg)!important}
   body #legacy::after{display:none!important}
 }
 /* v224: i na telefonu/tabletu kao kod njega -- plava sekcija nailazi preko tamne sa cistom ivicom, krem preko plave sa cistom ivicom */
 @media (max-width:1023px){
-  body.page-home .blue-wash{background-image:linear-gradient(to bottom,#21447F 0,#20407A 100%),var(--gridimg)!important}
+  body.page-home .blue-wash{background-image:linear-gradient(to bottom,#3060A8 0,#2E58A0 100%),var(--gridimg)!important}
   body #legacy::after{display:none!important}
 }
 
@@ -8357,16 +8357,21 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
 <script>
 /* v212: jedna mreza sitnih kvadratica (22px) preko celog sajta, poravnata na stranicu, da prelazi izmedju sekcija budu neprimetni */
 (function(){
-  var G = 22, RX = /linear-gradient\((?:90deg, )?rgba?\([^)]*\) 1px, (?:transparent|rgba\(0, 0, 0, 0\)) 1px\)/;
+  /* v247: velicina kvadratica kao kod njega -- 16px na 1440 i na 375, raste i pada sa sirinom ekrana; linije njegovih boja */
+  function gsz(){ var w = innerWidth; return w >= 992 ? Math.min(Math.max(w, 992), 2560) / 90 : (w < 480 ? Math.min(Math.max(w, 320), 479) / 23.4375 : w / 48); }
+  var G = gsz(), RX = /linear-gradient\((?:90deg, )?rgba?\([^)]*\) 1px, (?:transparent|rgba\(0, 0, 0, 0\)) 1px\)/;
+  function his(l){ var m = /rgba?\((\d+), (\d+), (\d+)/.exec(l), light = m && (+m[1] + +m[2] + +m[3]) > 380, c = light ? 'rgba(255, 253, 240, 0.05)' : 'rgba(91, 90, 90, 0.1)';
+    return 'linear-gradient(' + (l.indexOf('90deg') > 0 ? '90deg, ' : '') + c + ' 1px, rgba(0, 0, 0, 0) 1px)'; }
+  document.documentElement.style.setProperty('--G', G.toFixed(3) + 'px');
   function layers(v){ var out = [], d = 0, cur = ''; for (var i = 0; i < v.length; i++){ var c = v[i]; if (c === '(') d++; else if (c === ')') d--; if (c === ',' && !d){ out.push(cur.trim()); cur = ''; } else cur += c; } if (cur.trim()) out.push(cur.trim()); return out; }
   var T = [], css = '', n = 0;
   function scan(el, pse){
     var cs = getComputedStyle(el, pse), bi = cs.backgroundImage; if (!bi || bi === 'none' || bi.indexOf('1px') < 0) return;
     var L = layers(bi), hit = false, sz = layers(cs.backgroundSize), ps = layers(cs.backgroundPosition), S = [], P = [];
-    L.forEach(function(l, i){ if (RX.test(l)){ hit = true; S.push(G + 'px ' + G + 'px'); P.push('var(--gx,0px) var(--gy,0px)'); } else { S.push(sz[i % sz.length]); P.push(ps[i % ps.length]); } });
+    var I = []; L.forEach(function(l, i){ if (RX.test(l)){ hit = true; I.push(his(l)); S.push('var(--G) var(--G)'); P.push('var(--gx,0px) var(--gy,0px)'); } else { I.push(l); S.push(sz[i % sz.length]); P.push(ps[i % ps.length]); } });
     if (!hit) return;
     var id = el.getAttribute('data-gg'); if (!id){ id = String(++n); el.setAttribute('data-gg', id); T.push(el); }
-    var a = '[data-gg="' + id + '"]'; css += 'html body ' + (el.id ? '#' + CSS.escape(el.id) : '') + a + a + a + (pse || '') + '{background-size:' + S.join(',') + '!important;background-position:' + P.join(',') + '!important}\n';
+    var a = '[data-gg="' + id + '"]'; css += 'html body ' + (el.id ? '#' + CSS.escape(el.id) : '') + a + a + a + (pse || '') + '{background-image:' + I.join(',') + '!important;background-size:' + S.join(',') + '!important;background-position:' + P.join(',') + '!important}\n';
   }
   function init(){
     var all = document.querySelectorAll('body *');
@@ -8386,7 +8391,7 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
       x = x.toFixed(1) + 'px'; y = y.toFixed(1) + 'px';
       if (el._gx !== x){ el._gx = x; el.style.setProperty('--gx', x); } if (el._gy !== y){ el._gy = y; el.style.setProperty('--gy', y); } }); }
   function req(){ if (!q) q = requestAnimationFrame(upd); }
-  function reqAll(){ full = true; T.forEach(function(el){ el._t0 = null; }); req(); }
+  function reqAll(){ var g = gsz(); if (Math.abs(g - G) > .01){ G = g; document.documentElement.style.setProperty('--G', G.toFixed(3) + 'px'); } full = true; T.forEach(function(el){ el._t0 = null; }); req(); }
   addEventListener('scroll', req, {passive:true}); addEventListener('resize', reqAll); addEventListener('hashchange', function(){ setTimeout(reqAll, 50); setTimeout(reqAll, 600); });
   if ('ResizeObserver' in window) new ResizeObserver(reqAll).observe(document.body);
   if (document.readyState === 'complete') init(); else addEventListener('load', init);
