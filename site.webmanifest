@@ -1,9 +1,9 @@
 {
-  "name": "Stefan Kabasaj — Tennis Portfolio",
+  "name": "Stefan Kabasaj | Official Tennis Website",
   "short_name": "Kabasaj",
-  "description": "Official website of Stefan Kabasaj, former NCAA Division I tennis player at Sacramento State. Discover his tennis career, results and photography.",
-  "start_url": "./",
-  "scope": "./",
+  "description": "Official website of Stefan Kabasaj, former NCAA Division I tennis player at Sacramento State. Explore his tennis career, player profile, results and photography.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0B1834",
   "theme_color": "#19315D",
@@ -19,6 +19,13 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
-  ]
+  ],
+  "id": "/"
 }
