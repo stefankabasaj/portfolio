@@ -74,5 +74,40 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "stefankabasaj\\.me"
+        }
+      ],
+      "destination": "https://www.stefkabasaj.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.stefankabasaj\\.me"
+        }
+      ],
+      "destination": "https://www.stefkabasaj.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "stefan-kabasaj\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://www.stefkabasaj.com/:path*",
+      "permanent": true
+    }
   ]
 }
