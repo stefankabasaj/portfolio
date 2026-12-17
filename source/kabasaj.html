@@ -3251,6 +3251,13 @@ body #page-on #oc-status, body #page-on #oc-words, body #page-on #oc-gallery, bo
   background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(180deg,#3260AE 0%,#2B5398 100%)!important;
   background-size:16px 16px,16px 16px,auto!important}
 </style>
+<style id="v250">
+/* v250: jedna ista svetlija plava svuda -- i na pocetnim ekranima (umesto tamnoplave) */
+#bgLayer,#bgDark{background:linear-gradient(to bottom,#3260AE 0%,#2E5AA3 50%,#2B5398 100%)!important}
+#bgLayer::after{background:none!important}
+body{background:#2E5AA3!important}
+.oc-hero{background:linear-gradient(to bottom,#3260AE 0%,#2E5AA3 58%,#2B5398 100%)!important}
+</style>
 </head>
 <body class="lock">
 <a class="skip" href="#profile" data-es="Saltar al contenido" data-fr="Aller au contenu">Skip to content</a>
