@@ -36,9 +36,17 @@ def violations(metrics, limits=LIMITS):
     return [f"{name}: {metrics[name]:,} exceeds {limit:,}"
             for name, limit in limits.items() if metrics[name] > limit]
 
+def largest_images(root, limit=10):
+    files = [path for path in (root / "img").rglob("*") if path.is_file()]
+    ranked = sorted(files, key=lambda path: (-path.stat().st_size, path.as_posix()))
+    return [{"path": path.relative_to(root).as_posix(), "bytes": path.stat().st_size}
+            for path in ranked[:limit]]
+
+
 def main():
     metrics = measure(ROOT)
-    print(json.dumps({"metrics": metrics, "limits": LIMITS}, indent=2))
+    print(json.dumps({"metrics": metrics, "limits": LIMITS,
+                      "largest_images": largest_images(ROOT)}, indent=2))
     failures = violations(metrics)
     if failures:
         raise SystemExit("\n".join(failures))
