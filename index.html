@@ -3328,6 +3328,13 @@ html.gxl-lock,html.gxl-lock body{overflow:hidden!important}
 @media (hover:hover){.gxa-f:hover img.ld{transform:scale(1.03)}}
 .gxa button:focus{outline:none}.gxa button:focus-visible{outline:1px solid rgba(239,255,68,.8);outline-offset:2px}
 </style>
+<style id="v254">
+/* v254: fotografija se "razvije" iz svoje boje umesto da iskoci */
+img.iq{filter:blur(16px) saturate(.75)}
+img.iqd{animation:iqIn .75s cubic-bezier(.2,.7,.2,1) both}
+@keyframes iqIn{from{filter:blur(16px) saturate(.75)}to{filter:blur(0) saturate(1)}}
+@media (prefers-reduced-motion:reduce){img.iq{filter:none}img.iqd{animation:none}}
+</style>
 <style id="v253">
 /* v253: "Behind the lens" prirodnije -- bez linije stola koja je delovala kao greska, meko studijsko svetlo odozgo, senke ispod uredjaja, uredjaji malo veci i blizi na telefonu */
 #off-studio .st-stage::before{background:radial-gradient(70% 55% at 50% 30%,rgba(235,238,245,.07),transparent 72%),radial-gradient(120% 60% at 50% 110%,rgba(0,0,0,.32),transparent 70%)!important}
@@ -4444,7 +4451,13 @@ var FACE = {
   ST1:[.37,.13],      NT1:[.55,.18]     , NY1:[.55,.22,1.20],
   NY2:[.55,.15],      TQ1:[.52,.12],      CL1:[.53,.14],
        CL3:[.45,.14],      BW1:[.52,.13],
-  SK1:[.50,.55],      HB1:[.50,.48],      GU1:[.60,.40], FH2:[.17,.20], SH1:[.41,.16], SH3:[.61,.24]
+  SK1:[.50,.55],      HB1:[.50,.48],      GU1:[.60,.40], FH2:[.17,.20], SH1:[.41,.16], SH3:[.61,.24],
+  /* v254: i ostale fotografije sa likom, da glava nikad ne ispadne iz kadra */
+  G1:[.33,.10], G2:[.33,.23], G3:[.47,.08], G4:[.40,.15], G5:[.42,.08], G6:[.48,.13], G7:[.70,.50], G8:[.39,.19],
+  G9:[.40,.23], G10:[.50,.13], G11:[.55,.15], G12:[.55,.08], G13:[.38,.25], G14:[.50,.12], G15:[.48,.12], G16:[.40,.12], G17:[.47,.12],
+  P1:[.42,.14], P2:[.40,.12], P3:[.50,.26], P5:[.53,.18], P6:[.50,.12], P7:[.46,.32], P8:[.25,.18], P9:[.48,.15], P10:[.42,.30],
+  N1:[.62,.45], N2:[.40,.10], N3:[.50,.70], N4:[.68,.08], N5:[.38,.08], NF1:[.30,.17], NB1:[.50,.08],
+  PP_OT:[.58,.10], PP_IK:[.38,.12], PP_CG:[.48,.12], PP_NS:[.40,.12]
 };
 var NAME_OF = {};
 Object.keys(IMGS).forEach(function(k){ NAME_OF[IMGS[k]] = k; });
@@ -4501,8 +4514,19 @@ document.querySelectorAll('[data-logo]').forEach(function(el){
 /* v239: slike sa skrivenih strana (On court, Off court, Contact) ne skidaju se dok se naslovna ucitava --
    dobijaju se cim se strana otvori, ili same u pozadini par sekundi posle ucitavanja (pre nego sto obicno zatrebaju) */
 var _dfr = [];
+/* v254: prioritet za ono sto je na ekranu, i meko pojavljivanje preko boje same fotografije */
+var PHC = {"BL1": "#1d2e48", "BW1": "#283a5d", "CL1": "#38342c", "CL3": "#2f3e38", "FH2": "#1f2421", "FR1": "#5c4941", "G1": "#3c433b", "G10": "#5c4f45", "G11": "#594334", "G12": "#385070", "G13": "#382b2c", "G14": "#6d7769", "G15": "#18283e", "G16": "#3c3839", "G17": "#253959", "G2": "#433c38", "G3": "#2f3a4f", "G4": "#41483a", "G5": "#3c3532", "G6": "#748f85", "G7": "#1e2423", "G8": "#374744", "G9": "#384533", "GU1": "#5e6060", "HB1": "#696d6c", "MC1": "#5e5c56", "N1": "#313835", "N2": "#243044", "N3": "#60606b", "N4": "#675d58", "N5": "#545140", "NB1": "#384e6f", "NF1": "#2c3d54", "NT1": "#2c352c", "NY1": "#342724", "NY2": "#393531", "P1": "#31382b", "P10": "#282a23", "P2": "#433d34", "P3": "#69544c", "P4": "#48535c", "P5": "#38372d", "P6": "#20314d", "P7": "#3c2c25", "P8": "#1f2421", "P9": "#392826", "PH3": "#19191c", "PL1": "#171b13", "PP_CG": "#4e526c", "PP_IK": "#35443d", "PP_NS": "#565859", "PP_OT": "#5f5d54", "PR1": "#242c41", "PR2": "#233048", "PR3": "#283a5d", "SH1": "#5b4634", "SH2": "#4d2b20", "SH3": "#342622", "SK1": "#856a56", "ST1": "#1c304e", "SV1": "#21231e", "TQ1": "#414b43", "TR1": "#637c89", "TR2": "#383436", "TR3": "#56584e", "VA1": "#464641", "VA2": "#40383a"};
+var _RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function _soft(el, name){ if (el.complete && el.naturalWidth) return;
+  if (PHC[name] && !el.style.backgroundColor) el.style.backgroundColor = PHC[name];
+  if (_RM || el.closest('.st-stage,.gxl,.gxa')) return;
+  var cs = getComputedStyle(el); if (cs.animationName !== 'none' || cs.filter !== 'none') return;
+  el.classList.add('iq');
+  el.addEventListener('load', function(){ var go = function(){ el.classList.remove('iq'); el.classList.add('iqd'); setTimeout(function(){ el.classList.remove('iqd'); }, 900); };
+    if (el.decode) el.decode().then(go, go); else go(); }, {once: true}); }
 function _imgSet(el){ var name = el.getAttribute('data-img'), src = IMGS[name] || el.getAttribute('data-dsrc'); if (!src) return; el.removeAttribute('data-dsrc');
-  if (el.getAttribute('src') !== src) el.src = src; if (el.complete) focusOne(el, name); el.addEventListener('load', function(){ focusOne(el, name); }); }
+  if (el.offsetParent){ var r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight * 1.15 && r.right > 0 && r.left < innerWidth){ el.loading = 'eager'; try { el.fetchPriority = 'high'; } catch(e){} } }
+  if (el.getAttribute('src') !== src) el.src = src; _soft(el, name); if (el.complete) focusOne(el, name); el.addEventListener('load', function(){ focusOne(el, name); }); }
 document.querySelectorAll('[data-img],img[data-dsrc]').forEach(function(el){
   var pg = el.closest('#page-on,#page-off,#page-contact');
   if (pg && pg.hidden){ _dfr.push(el); return; }
