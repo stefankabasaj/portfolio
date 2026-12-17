@@ -3287,7 +3287,7 @@ body{background:#2E5AA3!important}
   #oc-gallery .gx-foot .gal-mode{margin-left:auto}
 }
 /* uvecani prikaz */
-.gxl{position:fixed;inset:0;z-index:10000;background:#101010;opacity:0;visibility:hidden;transition:opacity .45s cubic-bezier(.4,0,0,1),visibility 0s .45s;color:#FFFDF0}
+.gxl{position:fixed;inset:0;z-index:10001;background:#101010;opacity:0;visibility:hidden;transition:opacity .45s cubic-bezier(.4,0,0,1),visibility 0s .45s;color:#FFFDF0}
 .gxl.on{opacity:1;visibility:visible;transition:opacity .45s cubic-bezier(.4,0,0,1)}
 .gxl::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px);background-size:16px 16px}
 .gxl-vp{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -3311,6 +3311,27 @@ body{background:#2E5AA3!important}
 .gxl-arr button:hover{background:rgba(255,253,240,.22)}
 @media (max-width:899px){.gxl-arr{display:none}.gxl-s{padding:76px 12px 92px}.gxl-cap{flex-basis:60%}}
 html.gxl-lock,html.gxl-lock body{overflow:hidden!important}
+</style>
+<style id="v252">
+/* v252: niz fotografija lagano klizi sam; "sve fotografije" je sada pregled preko celog ekrana (mreza), bez razvlacenja strane */
+.gxa{position:fixed;inset:0;z-index:9990;background:#101010;color:#FFFDF0;opacity:0;visibility:hidden;transition:opacity .45s cubic-bezier(.4,0,0,1),visibility 0s .45s}
+.gxa.on{opacity:1;visibility:visible;transition:opacity .45s cubic-bezier(.4,0,0,1)}
+.gxa::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px);background-size:16px 16px}
+.gxa-top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,3vw,40px);
+  background:linear-gradient(#101010 55%,rgba(16,16,16,0))}
+.gxa-h{font-family:var(--display,inherit);font-weight:600;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.01em;text-transform:uppercase;line-height:1}
+.gxa-sc{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:96px clamp(16px,3vw,40px) 48px}
+.gxa-cols{columns:2;column-gap:10px}
+@media (min-width:700px){.gxa-cols{columns:3;column-gap:14px}}
+@media (min-width:1100px){.gxa-cols{columns:4;column-gap:16px}}
+.gxa-f{break-inside:avoid;margin:0 0 10px;cursor:zoom-in;border-radius:4px;overflow:hidden;background:rgba(255,253,240,.06);opacity:0;transform:translateY(14px);
+  transition:opacity .6s cubic-bezier(.4,0,0,1),transform .7s cubic-bezier(.4,0,0,1)}
+@media (min-width:700px){.gxa-f{margin-bottom:14px}}
+.gxa.on .gxa-f{opacity:1;transform:none;transition-delay:calc(var(--k,0) * 30ms)}
+.gxa-f img{display:block;width:100%;height:auto;opacity:0;transition:opacity .5s,transform .8s cubic-bezier(.4,0,0,1)}
+.gxa-f img.ld{opacity:1}
+@media (hover:hover){.gxa-f:hover img.ld{transform:scale(1.03)}}
+.gxa button:focus{outline:none}.gxa button:focus-visible{outline:1px solid rgba(239,255,68,.8);outline-offset:2px}
 </style>
 </head>
 <body class="lock">
@@ -3870,7 +3891,6 @@ html.gxl-lock,html.gxl-lock body{overflow:hidden!important}
       <figure><img loading="lazy" decoding="async" width="767" height="1100" data-img="P1" alt="Stefan Kabasaj preparing a backhand indoors"></figure>
       <figure><img loading="lazy" decoding="async" width="1100" height="969" data-img="P5" alt="Stefan Kabasaj stretching for a forehand on clay"></figure>
       <figure><img loading="lazy" decoding="async" width="781" height="1100" data-img="P7" alt="Stefan Kabasaj hitting a forehand on clay"></figure>
-      <figure><img loading="lazy" decoding="async" width="1010" height="1100" data-img="P8" alt="Stefan Kabasaj hitting a forehand, close-up"></figure>
       <figure><img loading="lazy" decoding="async" width="709" height="1100" data-img="P9" alt="Stefan Kabasaj between points on clay"></figure>
       <figure><img loading="lazy" decoding="async" width="1052" height="1100" data-img="P4" alt="Close-up of Stefan Kabasaj holding his racket indoors"></figure>
       <figure><img loading="lazy" decoding="async" width="780" height="1100" data-img="P3" alt="Stefan Kabasaj at the net on a clay court"></figure>
@@ -8549,7 +8569,7 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
   function lock(on){ var Ln = window.lenis; if (Ln && Ln.stop) on ? Ln.stop() : Ln.start(); document.documentElement.classList.toggle('gxl-lock', on); }
   function open(i){ last = document.activeElement; setCur(i); box.classList.add('on'); lock(true);
     lv.style.scrollSnapType = 'none'; lv.scrollLeft = i * lv.clientWidth; requestAnimationFrame(function(){ lv.scrollLeft = i * lv.clientWidth; lv.style.scrollSnapType = ''; });
-    setTimeout(function(){ box.querySelector('.gxl-x').focus({preventScroll: true}); }, 60); }
+    if (matchMedia('(hover:hover)').matches) setTimeout(function(){ box.querySelector('.gxl-x').focus({preventScroll: true}); }, 60); }
   function close(){ box.classList.remove('on'); lock(false); if (last && last.focus) last.focus({preventScroll: true}); }
   function go(d){ var i = Math.max(0, Math.min(L.length - 1, cur + d)); lv.scrollTo({left: i * lv.clientWidth, behavior: 'smooth'}); }
   box.querySelector('.gxl-x').addEventListener('click', close);
@@ -8562,6 +8582,56 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
   if (grid) [].forEach.call(grid.querySelectorAll('figure'), function(f){ var im = f.querySelector('img'); if (!im) return; f.setAttribute('tabindex', '0'); f.style.cursor = 'zoom-in';
     f.addEventListener('click', function(){ open(idxOf(im.getAttribute('data-img'))); });
     f.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(idxOf(im.getAttribute('data-img'))); } }); });
+})();
+</script>
+<script id="v252js">
+(function(){
+  var sec = document.getElementById('oc-gallery'); if (!sec) return;
+  var gx = sec.querySelector('.gx'), vp = gx && gx.querySelector('.gx-vp'), grid = sec.querySelector('.gal-grid'); if (!vp) return;
+  var IM = window.__IMGS || {}, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---- lagano samostalno klizanje niza; staje cim ga dotaknes, nastavlja posle par sekundi ---- */
+  var vis = false, hold = 0, dir = 1, acc = vp.scrollLeft, lastT = 0, mine = false, SPEED = innerWidth < 900 ? 16 : 22;
+  function pause(ms){ hold = performance.now() + (ms || 2600); vp.style.scrollSnapType = ''; }
+  ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin'].forEach(function(ev){ vp.addEventListener(ev, function(){ pause(3200); }, {passive: true}); });
+  gx.addEventListener('click', function(e){ if (e.target.closest('.gx-prev,.gx-next')) pause(3600); });
+  if (matchMedia('(hover:hover)').matches){ vp.addEventListener('mouseenter', function(){ hold = 1e15; vp.style.scrollSnapType = ''; }); vp.addEventListener('mouseleave', function(){ pause(1200); }); }
+  vp.addEventListener('scroll', function(){ if (!mine) acc = vp.scrollLeft; mine = false; }, {passive: true});
+  function tick(t){ requestAnimationFrame(tick); var dt = lastT ? Math.min(64, t - lastT) : 16; lastT = t;
+    if (!vis || RM || t < hold || document.hidden || document.documentElement.classList.contains('gxl-lock') || document.documentElement.classList.contains('gxa-lock')) return;
+    var max = vp.scrollWidth - vp.clientWidth; if (max < 4) return;
+    if (vp.style.scrollSnapType !== 'none') vp.style.scrollSnapType = 'none';
+    acc += dir * SPEED * dt / 1000; if (acc >= max){ acc = max; dir = -1; hold = t + 1800; } else if (acc <= 0){ acc = 0; dir = 1; hold = t + 1800; }
+    var r = Math.round(acc); if (r !== vp.scrollLeft){ mine = true; vp.scrollLeft = r; } }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis){ acc = vp.scrollLeft; } }, {threshold: .2}).observe(vp);
+  hold = performance.now() + 1500; requestAnimationFrame(tick);
+
+  /* ---- "sve fotografije": pregled preko celog ekrana umesto razvlacenja strane ---- */
+  var old = sec.querySelector('.gal-mode'); if (!old || !grid) return;
+  var btn = old.cloneNode(true); old.parentNode.replaceChild(btn, old); grid.hidden = true;
+  var L = {en: 'View all photos', es: 'Ver todas las fotos', fr: 'Voir toutes les photos'};
+  function lbl(){ btn.textContent = L[(document.documentElement.lang || 'en').slice(0, 2)] || L.en; btn.classList.remove('open'); }
+  lbl(); new MutationObserver(lbl).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+  var box = document.createElement('div'); box.className = 'gxa'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'All photos');
+  box.innerHTML = '<div class="gxa-sc" data-lenis-prevent><div class="gxa-cols"></div></div><div class="gxa-top"><span class="gxa-h">All photos</span><button type="button" class="gxl-x gxa-x">Close <span aria-hidden="true">&#10005;</span></button></div>';
+  document.body.appendChild(box);
+  var cols = box.querySelector('.gxa-cols'), built = false;
+  function build(){ if (built) return; built = true;
+    [].forEach.call(grid.querySelectorAll('figure img'), function(im, k){ var f = document.createElement('figure'); f.className = 'gxa-f'; f.style.setProperty('--k', Math.min(k, 24));
+      var w = +im.getAttribute('width') || 4, h = +im.getAttribute('height') || 5, i2 = document.createElement('img'); i2.alt = im.alt || ''; i2.loading = 'lazy'; i2.decoding = 'async'; i2.width = w; i2.height = h; i2.style.aspectRatio = w + '/' + h;
+      i2.addEventListener('load', function(){ i2.classList.add('ld'); }); i2.src = IM[im.getAttribute('data-img')] || im.getAttribute('src') || im.getAttribute('data-dsrc') || '';
+      if (i2.complete && i2.naturalWidth) i2.classList.add('ld');
+      f.appendChild(i2); f.tabIndex = 0; var fig = im.closest('figure');
+      f.addEventListener('click', function(){ fig && fig.click(); });
+      f.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fig && fig.click(); } });
+      cols.appendChild(f); }); }
+  function lock(on){ var Ln = window.lenis; if (Ln && Ln.stop) on ? Ln.stop() : Ln.start(); document.documentElement.classList.toggle('gxa-lock', on); document.documentElement.style.overflow = on ? 'hidden' : ''; }
+  function open(){ build(); box.querySelector('.gxa-sc').scrollTop = 0; box.classList.add('on'); lock(true); if (matchMedia('(hover:hover)').matches) setTimeout(function(){ box.querySelector('.gxa-x').focus({preventScroll: true}); }, 60); }
+  function close(){ box.classList.remove('on'); lock(false); btn.focus({preventScroll: true}); }
+  btn.addEventListener('click', open); box.querySelector('.gxa-x').addEventListener('click', close);
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && box.classList.contains('on') && !document.documentElement.classList.contains('gxl-lock')) close(); }, true);
+  /* kad se zatvori uvecani prikaz otvoren iz mreze, mreza ostaje zakljucana */
+  new MutationObserver(function(){ if (box.classList.contains('on') && !document.documentElement.classList.contains('gxl-lock')){ var Ln = window.lenis; if (Ln && Ln.stop) Ln.stop(); document.documentElement.style.overflow = 'hidden'; } })
+    .observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
 })();
 </script>
 </body>
