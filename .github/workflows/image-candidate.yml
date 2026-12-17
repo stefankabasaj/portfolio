@@ -1,0 +1,52 @@
+name: WebP optimization candidate
+
+on:
+  push:
+    branches: [perf/webp-budget-candidate]
+    paths:
+      - 'tools/optimize_images.py'
+      - '.github/workflows/image-candidate.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install image and browser tools
+        run: |
+          python3 -m pip install Pillow playwright==1.65.3
+          python3 -m pip show Pillow
+          python3 -m playwright install --with-deps chromium
+      - name: Prepare candidate without publishing
+        run: |
+          python3 tools/check_build.py
+          python3 tools/optimize_images.py --quality 80
+      - name: Verify candidate and budget
+        run: |
+          python3 tools/check_site.py
+          python3 tools/check_build.py
+          python3 tools/performance_budget.py
+          python3 -m unittest discover -s tools -p 'test_*.py'
+          python3 tools/browser_smoke.py
+      - name: Export reviewable binary patch
+        run: |
+          mkdir -p candidate-output
+          git add -- source/kabasaj.html index.html img sitemap.xml site.webmanifest vercel.json
+          git diff --cached --binary > candidate-output/optimized-images.patch
+          git diff --cached --stat > candidate-output/change-summary.txt
+          test -s candidate-output/optimized-images.patch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: image-optimization-review
+          path: |
+            candidate-output/
+            test-artifacts/
+          if-no-files-found: warn
+          retention-days: 7
