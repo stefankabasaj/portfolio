@@ -3258,6 +3258,60 @@ body #page-on #oc-status, body #page-on #oc-words, body #page-on #oc-gallery, bo
 body{background:#2E5AA3!important}
 .oc-hero{background:linear-gradient(to bottom,#3260AE 0%,#2E5AA3 58%,#2B5398 100%)!important}
 </style>
+<style id="v251">
+/* v251: nova galerija -- prirodno klizanje prstom/misem (bez kopija slika), slike se nikad ne gube; uvecani prikaz preko celog ekrana */
+#oc-gallery .gx{position:relative;margin-top:clamp(36px,5vw,64px)}
+#oc-gallery .gx-vp{width:100vw;margin-left:calc(50% - 50vw);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:var(--gxl,24px);
+  scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;outline:none;cursor:grab}
+#oc-gallery .gx-vp::-webkit-scrollbar{display:none}
+#oc-gallery .gx-vp.drag{cursor:grabbing;scroll-snap-type:none}
+#oc-gallery .gx-vp.drag .gx-in{pointer-events:none}
+#oc-gallery .gx-track{display:flex;gap:clamp(12px,1.5vw,22px);padding:0 var(--gxl,24px);width:max-content}
+#oc-gallery .gx-s{flex:none;margin:0;scroll-snap-align:start;display:flex;flex-direction:column}
+#oc-gallery .gx-in{display:block;height:clamp(360px,36vw,560px);aspect-ratio:var(--ar);padding:0;border:0;margin:0;border-radius:4px;overflow:hidden;cursor:zoom-in;
+  background:rgba(255,253,240,.07);position:relative}
+#oc-gallery .gx-in img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.02);transition:opacity .6s cubic-bezier(.4,0,0,1),transform .9s cubic-bezier(.4,0,0,1)}
+#oc-gallery .gx-in img.ld{opacity:1;transform:none}
+@media (hover:hover){#oc-gallery .gx-in:hover img.ld{transform:scale(1.035)}}
+#oc-gallery .gx-s figcaption{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,253,240,.72);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#oc-gallery .gx-foot{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);margin-top:clamp(22px,3vw,36px)}
+#oc-gallery .gx-foot .arrows{display:flex;gap:8px}
+#oc-gallery .gx-foot .arrows button{width:46px;height:46px;border-radius:6.3px;background:rgba(255,253,240,.15);border:1px solid rgba(255,253,240,.25);color:#FFFDF0;font-size:16px;cursor:pointer;
+  transition:background .3s,opacity .3s}
+#oc-gallery .gx-foot .arrows button:hover{background:rgba(255,253,240,.25)}
+#oc-gallery .gx-foot .arrows button[disabled]{opacity:.35;cursor:default}
+#oc-gallery .gx-bar{flex:1;height:1px;background:rgba(255,253,240,.22);position:relative;overflow:hidden}
+#oc-gallery .gx-bar i{position:absolute;left:0;top:0;bottom:0;width:100%;background:#EFFF44;transform-origin:0 50%;transform:scaleX(var(--p,.1));transition:transform .25s linear}
+@media (max-width:899px){
+  #oc-gallery .gx-in{height:auto;width:78vw;aspect-ratio:4/5}
+  #oc-gallery .gx-foot .gal-mode{margin-left:auto}
+}
+/* uvecani prikaz */
+.gxl{position:fixed;inset:0;z-index:10000;background:#101010;opacity:0;visibility:hidden;transition:opacity .45s cubic-bezier(.4,0,0,1),visibility 0s .45s;color:#FFFDF0}
+.gxl.on{opacity:1;visibility:visible;transition:opacity .45s cubic-bezier(.4,0,0,1)}
+.gxl::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px);background-size:16px 16px}
+.gxl-vp{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.gxl-vp::-webkit-scrollbar{display:none}
+.gxl-s{flex:none;width:100vw;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:84px clamp(16px,6vw,120px) 110px}
+.gxl-s img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:4px;opacity:0;transform:scale(.985);transition:opacity .5s cubic-bezier(.4,0,0,1),transform .7s cubic-bezier(.4,0,0,1);
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.7);user-select:none;-webkit-user-drag:none}
+.gxl-s img.ld{opacity:1;transform:none}
+.gxl-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:24px clamp(16px,3vw,40px);z-index:2;pointer-events:none}
+.gxl-k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,253,240,.6)}
+.gxl-x{pointer-events:auto;display:flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:6.3px;background:rgba(255,253,240,.12);border:1px solid rgba(255,253,240,.22);color:#FFFDF0;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.gxl-x:hover{background:rgba(255,253,240,.22)}
+.gxl button:focus{outline:none}.gxl button:focus-visible{outline:1px solid rgba(239,255,68,.8);outline-offset:2px}
+.gxl-bot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:24px;padding:24px clamp(16px,3vw,40px) 30px;z-index:2}
+.gxl-cap{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,253,240,.8);min-width:0;flex:0 1 38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
+.gxl-bar{flex:1;height:1px;background:rgba(255,253,240,.2);position:relative;overflow:hidden}
+.gxl-bar i{position:absolute;inset:0;background:#EFFF44;transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .35s cubic-bezier(.4,0,0,1)}
+.gxl-arr{display:flex;gap:8px}
+.gxl-arr button{width:44px;height:44px;border-radius:6.3px;background:rgba(255,253,240,.12);border:1px solid rgba(255,253,240,.22);color:#FFFDF0;font-size:15px;cursor:pointer}
+.gxl-arr button:hover{background:rgba(255,253,240,.22)}
+@media (max-width:899px){.gxl-arr{display:none}.gxl-s{padding:76px 12px 92px}.gxl-cap{flex-basis:60%}}
+html.gxl-lock,html.gxl-lock body{overflow:hidden!important}
+</style>
 </head>
 <body class="lock">
 <a class="skip" href="#profile" data-es="Saltar al contenido" data-fr="Aller au contenu">Skip to content</a>
@@ -3803,27 +3857,11 @@ body{background:#2E5AA3!important}
     <div class="brack">
       <p data-es="Partidos, pabellones y pistas de tierra de las últimas temporadas, fotografiados por quienes estuvieron allí." data-fr="Des matchs, des salles et des courts en terre battue de ces dernières saisons, photographiés par ceux qui étaient là.">Matches, halls and clay courts from the last few seasons - shot by the people who were there.</p>
     </div>
-    <div class="gal-sl rv" role="region" aria-roledescription="carousel" aria-label="Photos">
-      <div class="sl-vp">
-        <div class="sl-track">
-          <div class="sl-s" data-key="SV1"><button type="button" class="sl-in" aria-label="Stefan Kabasaj serving"><img decoding="async" width="860" height="1233" data-img="SV1" alt="Stefan Kabasaj serving" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">serving</p></div> <div class="sl-s" data-key="FH2"><button type="button" class="sl-in" aria-label="Stefan Kabasaj hitting a forehand"><img decoding="async" width="1320" height="1438" data-img="FH2" alt="Stefan Kabasaj hitting a forehand" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">hitting a forehand</p></div> <div class="sl-s" data-key="SH3"><button type="button" class="sl-in" aria-label="Stefan Kabasaj following through on a forehand on clay"><img decoding="async" width="1556" height="1600" data-img="SH3" alt="Stefan Kabasaj following through on a forehand on clay" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">following through on a forehand on clay</p></div> <div class="sl-s" data-key="SH1"><button type="button" class="sl-in" aria-label="Stefan Kabasaj walking back between points"><img decoding="async" width="1319" height="1600" data-img="SH1" alt="Stefan Kabasaj walking back between points" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">walking back between points</p></div> <div class="sl-s" data-key="SH2"><button type="button" class="sl-in" aria-label="Stefan Kabasaj trapping the ball under the racket"><img decoding="async" width="1187" height="1600" data-img="SH2" alt="Stefan Kabasaj trapping the ball under the racket" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">trapping the ball under the racket</p></div>
-          <div class="sl-s" data-key="NF1"><button type="button" class="sl-in" aria-label="Stefan Kabasaj hitting a forehand in the air indoors"><img decoding="async" width="1032" height="1400" data-img="NF1" alt="Stefan Kabasaj hitting a forehand in the air indoors" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">hitting a forehand in the air indoors</p></div>
-          <div class="sl-s" data-key="P10"><button type="button" class="sl-in" aria-label="Stefan Kabasaj hitting a two-handed backhand"><img decoding="async" width="1116" height="1300" data-img="P10" alt="Stefan Kabasaj hitting a two-handed backhand" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">hitting a two-handed backhand</p></div>
-          <div class="sl-s" data-key="NB1"><button type="button" class="sl-in" aria-label="Stefan Kabasaj bouncing the ball before a serve"><img decoding="async" width="972" height="1400" data-img="NB1" alt="Stefan Kabasaj bouncing the ball before a serve" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">bouncing the ball before a serve</p></div>
-          <div class="sl-s" data-key="G3"><button type="button" class="sl-in" aria-label="Stefan Kabasaj jumping into a forehand indoors"><img decoding="async" width="914" height="1100" data-img="G3" alt="Stefan Kabasaj jumping into a forehand indoors" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">jumping into a forehand indoors</p></div>
-          <div class="sl-s" data-key="P2"><button type="button" class="sl-in" aria-label="Stefan Kabasaj loading a forehand on clay"><img decoding="async" width="1068" height="1300" data-img="P2" alt="Stefan Kabasaj loading a forehand on clay" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">loading a forehand on clay</p></div>
-          <div class="sl-s" data-key="N1"><button type="button" class="sl-in" aria-label="Stefan Kabasaj hitting a forehand at Sacramento State"><img decoding="async" width="1284" height="1400" data-img="N1" alt="Stefan Kabasaj hitting a forehand at Sacramento State" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">hitting a forehand at Sacramento State</p></div>
-          <div class="sl-s" data-key="G9"><button type="button" class="sl-in" aria-label="Stefan Kabasaj clenching his fist after a point"><img decoding="async" width="621" height="1100" data-img="G9" alt="Stefan Kabasaj clenching his fist after a point" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">clenching his fist after a point</p></div>
-          <div class="sl-s" data-key="PH3"><button type="button" class="sl-in" aria-label="Stefan Kabasaj hitting a backhand"><img decoding="async" width="1200" height="1667" data-img="PH3" alt="Stefan Kabasaj hitting a backhand" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">hitting a backhand</p></div>
-          <div class="sl-s" data-key="G5"><button type="button" class="sl-in" aria-label="Stefan Kabasaj in the air after a forehand on clay"><img decoding="async" width="790" height="1100" data-img="G5" alt="Stefan Kabasaj in the air after a forehand on clay" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">in the air after a forehand on clay</p></div>
-          <div class="sl-s" data-key="N4"><button type="button" class="sl-in" aria-label="Stefan Kabasaj running into a forehand on clay"><img decoding="async" width="1272" height="1400" data-img="N4" alt="Stefan Kabasaj running into a forehand on clay" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">running into a forehand on clay</p></div>
-          <div class="sl-s" data-key="G11"><button type="button" class="sl-in" aria-label="Stefan Kabasaj celebrating a point on clay"><img decoding="async" width="619" height="1100" data-img="G11" alt="Stefan Kabasaj celebrating a point on clay" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">celebrating a point on clay</p></div>
-          <div class="sl-s" data-key="G17"><button type="button" class="sl-in" aria-label="Stefan Kabasaj hitting a jumping forehand indoors"><img decoding="async" width="1061" height="1100" data-img="G17" alt="Stefan Kabasaj hitting a jumping forehand indoors" draggable="false"><span class="sl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></span></button><p class="sl-cap">hitting a jumping forehand indoors</p></div>
-        </div>
-      </div>
-      <div class="sl-foot"><div class="arrows"><button type="button" class="sl-prev" aria-label="Previous photo">&larr;</button><button type="button" class="sl-next" aria-label="Next photo">&rarr;</button></div><span class="sl-bar" aria-hidden="true"><i></i></span><button type="button" class="disc gal-mode" data-es="Ver todas las fotos" data-fr="Voir toutes les photos">View all photos</button></div>
-    </div>
-    <div class="gal-grid" hidden>
+    <div class="gx rv"><div class="gx-vp" data-lenis-prevent tabindex="0" role="region" aria-label="Photos"><div class="gx-track"><figure class="gx-s" data-key="SV1" style="--ar:860/1233"><button type="button" class="gx-in" aria-label="Stefan Kabasaj serving"><img decoding="async" loading="eager" width="860" height="1233" data-img="SV1" alt="Stefan Kabasaj serving" draggable="false"></button><figcaption>serving</figcaption></figure><figure class="gx-s" data-key="FH2" style="--ar:1320/1438"><button type="button" class="gx-in" aria-label="Stefan Kabasaj hitting a forehand"><img decoding="async" loading="eager" width="1320" height="1438" data-img="FH2" alt="Stefan Kabasaj hitting a forehand" draggable="false"></button><figcaption>hitting a forehand</figcaption></figure><figure class="gx-s" data-key="SH3" style="--ar:1556/1600"><button type="button" class="gx-in" aria-label="Stefan Kabasaj following through on a forehand on clay"><img decoding="async" loading="eager" width="1556" height="1600" data-img="SH3" alt="Stefan Kabasaj following through on a forehand on clay" draggable="false"></button><figcaption>following through on a forehand on clay</figcaption></figure><figure class="gx-s" data-key="SH1" style="--ar:1319/1600"><button type="button" class="gx-in" aria-label="Stefan Kabasaj walking back between points"><img decoding="async" loading="lazy" width="1319" height="1600" data-img="SH1" alt="Stefan Kabasaj walking back between points" draggable="false"></button><figcaption>walking back between points</figcaption></figure><figure class="gx-s" data-key="SH2" style="--ar:1187/1600"><button type="button" class="gx-in" aria-label="Stefan Kabasaj trapping the ball under the racket"><img decoding="async" loading="lazy" width="1187" height="1600" data-img="SH2" alt="Stefan Kabasaj trapping the ball under the racket" draggable="false"></button><figcaption>trapping the ball under the racket</figcaption></figure><figure class="gx-s" data-key="NF1" style="--ar:1032/1400"><button type="button" class="gx-in" aria-label="Stefan Kabasaj hitting a forehand in the air indoors"><img decoding="async" loading="lazy" width="1032" height="1400" data-img="NF1" alt="Stefan Kabasaj hitting a forehand in the air indoors" draggable="false"></button><figcaption>hitting a forehand in the air indoors</figcaption></figure><figure class="gx-s" data-key="P10" style="--ar:1116/1300"><button type="button" class="gx-in" aria-label="Stefan Kabasaj hitting a two-handed backhand"><img decoding="async" loading="lazy" width="1116" height="1300" data-img="P10" alt="Stefan Kabasaj hitting a two-handed backhand" draggable="false"></button><figcaption>hitting a two-handed backhand</figcaption></figure><figure class="gx-s" data-key="NB1" style="--ar:972/1400"><button type="button" class="gx-in" aria-label="Stefan Kabasaj bouncing the ball before a serve"><img decoding="async" loading="lazy" width="972" height="1400" data-img="NB1" alt="Stefan Kabasaj bouncing the ball before a serve" draggable="false"></button><figcaption>bouncing the ball before a serve</figcaption></figure><figure class="gx-s" data-key="G3" style="--ar:914/1100"><button type="button" class="gx-in" aria-label="Stefan Kabasaj jumping into a forehand indoors"><img decoding="async" loading="lazy" width="914" height="1100" data-img="G3" alt="Stefan Kabasaj jumping into a forehand indoors" draggable="false"></button><figcaption>jumping into a forehand indoors</figcaption></figure><figure class="gx-s" data-key="P2" style="--ar:1068/1300"><button type="button" class="gx-in" aria-label="Stefan Kabasaj loading a forehand on clay"><img decoding="async" loading="lazy" width="1068" height="1300" data-img="P2" alt="Stefan Kabasaj loading a forehand on clay" draggable="false"></button><figcaption>loading a forehand on clay</figcaption></figure><figure class="gx-s" data-key="N1" style="--ar:1284/1400"><button type="button" class="gx-in" aria-label="Stefan Kabasaj hitting a forehand at Sacramento State"><img decoding="async" loading="lazy" width="1284" height="1400" data-img="N1" alt="Stefan Kabasaj hitting a forehand at Sacramento State" draggable="false"></button><figcaption>hitting a forehand at Sacramento State</figcaption></figure><figure class="gx-s" data-key="G9" style="--ar:621/1100"><button type="button" class="gx-in" aria-label="Stefan Kabasaj clenching his fist after a point"><img decoding="async" loading="lazy" width="621" height="1100" data-img="G9" alt="Stefan Kabasaj clenching his fist after a point" draggable="false"></button><figcaption>clenching his fist after a point</figcaption></figure><figure class="gx-s" data-key="PH3" style="--ar:1200/1667"><button type="button" class="gx-in" aria-label="Stefan Kabasaj hitting a backhand"><img decoding="async" loading="lazy" width="1200" height="1667" data-img="PH3" alt="Stefan Kabasaj hitting a backhand" draggable="false"></button><figcaption>hitting a backhand</figcaption></figure><figure class="gx-s" data-key="G5" style="--ar:790/1100"><button type="button" class="gx-in" aria-label="Stefan Kabasaj in the air after a forehand on clay"><img decoding="async" loading="lazy" width="790" height="1100" data-img="G5" alt="Stefan Kabasaj in the air after a forehand on clay" draggable="false"></button><figcaption>in the air after a forehand on clay</figcaption></figure><figure class="gx-s" data-key="N4" style="--ar:1272/1400"><button type="button" class="gx-in" aria-label="Stefan Kabasaj running into a forehand on clay"><img decoding="async" loading="lazy" width="1272" height="1400" data-img="N4" alt="Stefan Kabasaj running into a forehand on clay" draggable="false"></button><figcaption>running into a forehand on clay</figcaption></figure><figure class="gx-s" data-key="G11" style="--ar:619/1100"><button type="button" class="gx-in" aria-label="Stefan Kabasaj celebrating a point on clay"><img decoding="async" loading="lazy" width="619" height="1100" data-img="G11" alt="Stefan Kabasaj celebrating a point on clay" draggable="false"></button><figcaption>celebrating a point on clay</figcaption></figure><figure class="gx-s" data-key="G17" style="--ar:1061/1100"><button type="button" class="gx-in" aria-label="Stefan Kabasaj hitting a jumping forehand indoors"><img decoding="async" loading="lazy" width="1061" height="1100" data-img="G17" alt="Stefan Kabasaj hitting a jumping forehand indoors" draggable="false"></button><figcaption>hitting a jumping forehand indoors</figcaption></figure></div></div><div class="gx-foot"><div class="arrows"><button type="button" class="gx-prev" aria-label="Previous photo">&larr;</button><button type="button" class="gx-next" aria-label="Next photo">&rarr;</button></div><span class="gx-bar" aria-hidden="true"><i></i></span><button type="button" class="disc gal-mode" data-es="Ver todas las fotos" data-fr="Voir toutes les photos">View all photos</button></div></div> <div class="gal-grid" hidden>
+      <figure><img loading="lazy" decoding="async" width="1320" height="1438" data-img="FH2" alt="Stefan Kabasaj hitting a forehand"></figure>
+      <figure><img loading="lazy" decoding="async" width="1556" height="1600" data-img="SH3" alt="Stefan Kabasaj following through on a forehand on clay"></figure>
+      <figure><img loading="lazy" decoding="async" width="1319" height="1600" data-img="SH1" alt="Stefan Kabasaj walking back between points"></figure>
+      <figure><img loading="lazy" decoding="async" width="1187" height="1600" data-img="SH2" alt="Stefan Kabasaj trapping the ball under the racket"></figure>
       <figure><img loading="lazy" decoding="async" width="860" height="1233" data-img="SV1" alt="Stefan Kabasaj serving"></figure>
       <figure><img loading="lazy" decoding="async" width="1032" height="1400" data-img="NF1" alt="Stefan Kabasaj hitting a forehand in the air indoors"></figure>
       <figure><img loading="lazy" decoding="async" width="972" height="1400" data-img="NB1" alt="Stefan Kabasaj bouncing the ball before a serve"></figure>
@@ -8085,7 +8123,7 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
   addEventListener('scroll', par, {passive: true}); addEventListener('resize', par); setTimeout(par, 300);
 
   // v235: uvecani prikaz -- ceo ekran, velika fotografija, pretapanje i klizanje u smeru, prevlacenje prstom koje prati ruku, tanka traka napretka (bez brojeva)
-  var figs = [].slice.call(document.querySelectorAll('#oc-gallery .gal-grid figure'));
+  var figs = []; /* v251: zamenjen novim pregledom ispod */
   if (!figs.length) return;
   var N = figs.length, cur = 0, last = null, busy = false, pend = 0;
   var box = document.createElement('div'); box.className = 'glb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Photo');
@@ -8460,6 +8498,71 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
 <script id="v245js">
 (function(){ function u(){ document.body.classList.toggle('subpg', /^#(on|off|contact)\b/.test(location.hash)); }
   u(); addEventListener('hashchange', u); })();
+</script>
+<script id="v251js">
+/* v251: galerija i uvecani prikaz -- prirodno klizanje (bez kopija), slike se ucitavaju unapred i nikad ne nestaju */
+(function(){
+  var sec = document.getElementById('oc-gallery'); if (!sec) return;
+  var gx = sec.querySelector('.gx'), vp = gx && gx.querySelector('.gx-vp'); if (!vp) return;
+  var IM = window.__IMGS || {}, slides = [].slice.call(gx.querySelectorAll('.gx-s')), grid = sec.querySelector('.gal-grid');
+  var prev = gx.querySelector('.gx-prev'), next = gx.querySelector('.gx-next'), bar = gx.querySelector('.gx-bar i'), head = sec.querySelector('.dbl-head');
+  function srcFor(img){ var k = img.getAttribute('data-img'); return IM[k] || img.getAttribute('src') || img.getAttribute('data-dsrc') || ''; }
+  function capFor(img){ var t = (img.alt || '').replace(/^Stefan Kabasaj\s*/i, ''); return t; }
+  function mark(img){ if (img.complete && img.naturalWidth) img.classList.add('ld'); else img.addEventListener('load', function(){ img.classList.add('ld'); }, {once: true}); }
+  function ensure(img){ var u = srcFor(img); if (u && img.getAttribute('src') !== u) img.src = u; mark(img); }
+  /* spisak za uvecani prikaz: najpre fotografije iz niza, pa ostale iz "sve fotografije" */
+  var items = [], seen = {};
+  slides.forEach(function(f){ var im = f.querySelector('img'), k = im.getAttribute('data-img'); seen[k] = 1; items.push({k: k, img: im, cap: (f.querySelector('figcaption') || {}).textContent || capFor(im)}); });
+  if (grid) [].forEach.call(grid.querySelectorAll('figure img'), function(im){ var k = im.getAttribute('data-img'); if (!k || seen[k]) return; seen[k] = 1; items.push({k: k, img: im, cap: capFor(im)}); });
+  /* niz: slike stizu cim se strana otvori; unapred i one malo dalje */
+  function warm(){ if (!sec.offsetParent) return; slides.forEach(function(f){ ensure(f.querySelector('img')); }); }
+  var pg = sec.closest('[hidden]') ? sec.closest('#page-on') : null;
+  if (pg) new MutationObserver(function(){ if (!pg.hidden) setTimeout(warm, 60); }).observe(pg, {attributes: true, attributeFilter: ['hidden']});
+  warm(); addEventListener('load', function(){ setTimeout(warm, 3000); });
+  function gutter(){ var r = (head || sec).getBoundingClientRect(); gx.style.setProperty('--gxl', Math.max(16, Math.round(r.left)) + 'px'); upd(); }
+  function upd(){ var max = vp.scrollWidth - vp.clientWidth, p = max > 0 ? vp.scrollLeft / max : 0;
+    bar.style.setProperty('--p', (.08 + .92 * p).toFixed(3)); prev.disabled = vp.scrollLeft < 4; next.disabled = vp.scrollLeft > max - 4; }
+  vp.addEventListener('scroll', function(){ if (!upd._r) upd._r = requestAnimationFrame(function(){ upd._r = 0; upd(); }); }, {passive: true});
+  function step(d){ var x = vp.scrollLeft, L = parseFloat(getComputedStyle(gx).getPropertyValue('--gxl')) || 24, tgt = null;
+    for (var i = 0; i < slides.length; i++){ var o = slides[i].offsetLeft - L; if (d > 0 && o > x + 8){ tgt = o; break; } if (d < 0 && o < x - 8) tgt = o; }
+    vp.scrollTo({left: tgt === null ? (d > 0 ? vp.scrollWidth : 0) : tgt, behavior: 'smooth'}); }
+  prev.addEventListener('click', function(){ step(-1); }); next.addEventListener('click', function(){ step(1); });
+  vp.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight'){ e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); } });
+  /* prevlacenje misem na racunaru (prst koristi prirodno klizanje) */
+  var dn = false, sx = 0, sl = 0, mv = false;
+  vp.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse' || e.button) return; dn = true; mv = false; sx = e.clientX; sl = vp.scrollLeft; });
+  addEventListener('pointermove', function(e){ if (!dn) return; var dx = e.clientX - sx; if (!mv && Math.abs(dx) > 6){ mv = true; vp.classList.add('drag'); } if (mv) vp.scrollLeft = sl - dx; });
+  addEventListener('pointerup', function(){ if (!dn) return; dn = false; if (mv){ var x = vp.scrollLeft; vp.classList.remove('drag'); vp.scrollLeft = x; var L = parseFloat(getComputedStyle(gx).getPropertyValue('--gxl')) || 24, best = 0, bd = 1e9;
+      slides.forEach(function(f){ var o = f.offsetLeft - L, d = Math.abs(o - x); if (d < bd){ bd = d; best = o; } }); vp.scrollTo({left: best, behavior: 'smooth'}); setTimeout(function(){ mv = false; }, 0); } });
+  addEventListener('resize', gutter); if ('ResizeObserver' in window) new ResizeObserver(gutter).observe(sec); setTimeout(gutter, 0);
+
+  /* ---------- uvecani prikaz ---------- */
+  var box = document.createElement('div'); box.className = 'gxl'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Photos');
+  box.innerHTML = '<div class="gxl-vp"></div><div class="gxl-top"><span class="gxl-k">In pictures</span><button type="button" class="gxl-x">Close <span aria-hidden="true">&#10005;</span></button></div>' +
+    '<div class="gxl-bot"><span class="gxl-cap"></span><span class="gxl-bar" aria-hidden="true"><i></i></span><div class="gxl-arr"><button type="button" class="gxl-p" aria-label="Previous photo">&larr;</button><button type="button" class="gxl-n" aria-label="Next photo">&rarr;</button></div></div>';
+  document.body.appendChild(box);
+  var lv = box.querySelector('.gxl-vp'), cap = box.querySelector('.gxl-cap'), lb = box.querySelector('.gxl-bar i'), cur = 0, last = null;
+  var L = items.map(function(it){ var f = document.createElement('figure'); f.className = 'gxl-s'; f.style.margin = '0'; var im = document.createElement('img'); im.alt = it.img.alt || ''; im.decoding = 'async'; im.draggable = false; f.appendChild(im); lv.appendChild(f); return im; });
+  function load(i){ if (i < 0 || i >= L.length) return; var im = L[i]; if (!im.getAttribute('src')){ im.src = srcFor(items[i].img); } mark(im); }
+  function setCur(i){ cur = i; cap.textContent = items[i] ? items[i].cap : ''; lb.style.setProperty('--p', ((i + 1) / L.length).toFixed(3)); for (var d = -2; d <= 3; d++) load(i + d); }
+  lv.addEventListener('scroll', function(){ if (setCur._r) return; setCur._r = requestAnimationFrame(function(){ setCur._r = 0; var i = Math.round(lv.scrollLeft / Math.max(1, lv.clientWidth)); if (i !== cur) setCur(Math.max(0, Math.min(L.length - 1, i))); }); }, {passive: true});
+  function lock(on){ var Ln = window.lenis; if (Ln && Ln.stop) on ? Ln.stop() : Ln.start(); document.documentElement.classList.toggle('gxl-lock', on); }
+  function open(i){ last = document.activeElement; setCur(i); box.classList.add('on'); lock(true);
+    lv.style.scrollSnapType = 'none'; lv.scrollLeft = i * lv.clientWidth; requestAnimationFrame(function(){ lv.scrollLeft = i * lv.clientWidth; lv.style.scrollSnapType = ''; });
+    setTimeout(function(){ box.querySelector('.gxl-x').focus({preventScroll: true}); }, 60); }
+  function close(){ box.classList.remove('on'); lock(false); if (last && last.focus) last.focus({preventScroll: true}); }
+  function go(d){ var i = Math.max(0, Math.min(L.length - 1, cur + d)); lv.scrollTo({left: i * lv.clientWidth, behavior: 'smooth'}); }
+  box.querySelector('.gxl-x').addEventListener('click', close);
+  box.querySelector('.gxl-p').addEventListener('click', function(){ go(-1); }); box.querySelector('.gxl-n').addEventListener('click', function(){ go(1); });
+  lv.addEventListener('click', function(e){ if (e.target.classList.contains('gxl-s')) close(); });
+  addEventListener('keydown', function(e){ if (!box.classList.contains('on')) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); });
+  addEventListener('resize', function(){ if (box.classList.contains('on')) lv.scrollLeft = cur * lv.clientWidth; });
+  function idxOf(k){ for (var i = 0; i < items.length; i++) if (items[i].k === k) return i; return 0; }
+  slides.forEach(function(f){ var b = f.querySelector('.gx-in'), k = f.getAttribute('data-key'); b.addEventListener('click', function(e){ if (mv){ e.preventDefault(); return; } open(idxOf(k)); }); });
+  if (grid) [].forEach.call(grid.querySelectorAll('figure'), function(f){ var im = f.querySelector('img'); if (!im) return; f.setAttribute('tabindex', '0'); f.style.cursor = 'zoom-in';
+    f.addEventListener('click', function(){ open(idxOf(im.getAttribute('data-img'))); });
+    f.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(idxOf(im.getAttribute('data-img'))); } }); });
+})();
 </script>
 </body>
 </html>
