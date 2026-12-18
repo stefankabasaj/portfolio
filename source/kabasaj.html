@@ -7496,6 +7496,8 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
     else if (p > PS - .004 && p < PS + .04) k = .45 * Math.exp(-(p - PS + .004) / .01);
     SX = 0; SY = 0;   // bez drmanja kamere
     Fv = norm(sub(T, C)); Rv = norm(cross(Fv, UP)); Uv = cross(Rv, Fv);
+    /* v268: telefon (uspravan ekran) -- kad kamera gleda vodoravno, slika se podigne, pa je manje praznog neba a vise terena; odozgo ostaje isto */
+    if (W < H) SY = -H * .15 * (1 - sstep(.25, .6, Math.abs(Fv[1])));
     var fr = f * Math.PI / 180;
     FL = Math.min((H / 2) / Math.tan(fr / 2), (W / 2) / Math.tan(fr * .55));
   }
@@ -8210,7 +8212,14 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
     }
     function side(z){ return z >= 0 ? 1 : -1; }
     // iza mreze (gledano iz kamere)
-    arc(.03, PC, 'rgba(255,253,240,.28)', 1.2); arc(PH, PE, 'rgba(239,255,68,.5)', 1.5);
+    /* v268: prirodnije -- umesto cele linije putanje, loptica ima samo kratak trag koji bledi (kao na TV prenosu); cela linija udarca tek na kraju, odozgo */
+    function tail(a, b, rgb, w, len){ if (p <= a) return; var e = Math.min(p, b), s0 = Math.max(a, e - len), N = 14, prev = null;
+      ctx.lineCap = 'round';
+      for (var i = 0; i <= N; i++){ var q = s0 + (e - s0) * i / N, s = proj(ball(q)); if (!s){ prev = null; continue; }
+        if (prev){ var k = i / N; ctx.strokeStyle = 'rgba(' + rgb + ',' + (k * k * .55).toFixed(3) + ')'; ctx.lineWidth = w * (.35 + .65 * k); ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(s[0], s[1]); ctx.stroke(); }
+        prev = s; } }
+    if (p < PE + .01){ tail(.03, PC, '255,253,240', 1.6, .018); tail(PH, PE, '239,255,68', 2, .03); }
+    var sumA = sstep(PE, PE + .05, p); if (sumA > 0){ ctx.save(); ctx.globalAlpha = sumA; arc(PH, PE, 'rgba(239,255,68,.5)', 1.5); ctx.restore(); }
     if (side(SF[2]) !== camSide) stef(); if (side(GB[2]) !== camSide) gim(); if (side(bp[2]) !== camSide) balls();
     if (F3 && F3.env){ var nearK = camSide > 0 ? 'pos' : 'neg', farK = camSide > 0 ? 'neg' : 'pos'; renderEnv([farK], p, bp); net(); renderEnv(['mid', nearK], p, bp); }
     else { benches(false); net(); chair(); benches(true); }   // 2D rezerva dok se 3D ne ucita
