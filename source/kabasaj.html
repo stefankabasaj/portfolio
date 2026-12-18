@@ -3345,6 +3345,15 @@ html.gxl-lock,html.gxl-lock body{overflow:hidden!important}
 #oc-gallery .gx-s figcaption{transition:color .3s}
 @media (hover:hover){#oc-gallery .gx-s:hover figcaption{color:#FFFDF0}}
 </style>
+<style id="v261">
+/* v261: Contact i na telefonu bez fotografije (kao ranije); siva loptica i ovde, skroz u dnu podnozja, lagano se okrece */
+@media (max-width:899px){ #page-contact .ct-visual{display:none!important} #page-contact .lt{padding-top:calc(clamp(130px,30vw,170px) + var(--st,0px))!important} }
+#page-contact .ct-foot{position:relative;isolation:isolate;overflow:hidden}
+#page-contact .ct-foot > *{position:relative;z-index:1}
+#page-contact .ct-foot > .cf-ball{position:absolute!important;z-index:0;left:50%;bottom:0;width:min(32vw,460px);aspect-ratio:1;transform:translate(-50%,60%);pointer-events:none;margin:0!important}
+#page-contact .ct-foot > .cf-ball canvas{width:100%;height:100%;display:block}
+@media (max-width:899px){ #page-contact .ct-foot > .cf-ball{width:78vw;transform:translate(-50%,52%)} #page-contact .ct-foot{padding-bottom:calc(var(--u,16px)*4 + 30vw)!important} }
+</style>
 <style id="v260">
 /* v260: Contact na racunaru -- bez fotografije, jedna siroka kolona kao kod njega: ogromno LET'S / TALK, velika polja jedno ispod drugog; podnozje centrirano */
 @media (min-width:900px){
@@ -5027,6 +5036,7 @@ var heroBall = makeBall(document.getElementById('ballCv'));
     addEventListener('scroll', chk0, {passive: true});
   }
   // 4) siva loptica u podnozju pocetne, blago se okrece dok skrolujes
+  window.makeBall = makeBall;   /* v261: ista loptica i u podnozju strane Contact */
   var foot = document.querySelector('main > .cream-foot');
   if (foot && typeof makeBall === 'function'){
     var wrapB = document.createElement('div'); wrapB.className = 'cf-ball'; wrapB.setAttribute('aria-hidden', 'true');
@@ -8856,6 +8866,20 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
     addEventListener('resize', q);
     if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ if (es[0].isIntersecting) q(); }).observe(rl); else q();
   });
+})();
+</script>
+<script id="v261js">
+(function(){
+  var foot = document.querySelector('#page-contact .ct-foot'); if (!foot) return;
+  var wrap = document.createElement('div'); wrap.className = 'cf-ball'; wrap.setAttribute('aria-hidden', 'true');
+  var cv = document.createElement('canvas'); wrap.appendChild(cv); foot.insertBefore(wrap, foot.firstChild);
+  var fb = null, on = false, raf = 0, t0 = performance.now(), RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function loop(now){ raf = 0; if (!on) return; raf = requestAnimationFrame(loop);
+    var r = foot.getBoundingClientRect(); if (!r.height || r.top > innerHeight || r.bottom < 0) return;
+    if (!fb){ if (typeof window.makeBall !== 'function') return; fb = window.makeBall(cv); if (!fb) return; }
+    var deg = (1 - r.top / innerHeight) * 60 + 20 + (RM ? 0 : (now - t0) / 1000 * 7); fb.draw(deg); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }, {rootMargin: '100px 0px'}).observe(foot);
+  else { on = true; raf = requestAnimationFrame(loop); }
 })();
 </script>
 </body>
