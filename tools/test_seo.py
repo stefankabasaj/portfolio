@@ -37,13 +37,13 @@ class SeoChecks(unittest.TestCase):
             self.assertIn(f'{key}" content="{DESCRIPTION}"', head)
         self.assertIn(f'property="og:title" content="{TITLE}"', head)
         self.assertIn(f'name="twitter:title" content="{TITLE}"', head)
-        self.assertIn('name="twitter:image" content="https://stefan-kabasaj.vercel.app/og-image.jpg"', head)
+        self.assertIn('name="twitter:image" content="https://www.stefkabasaj.com/og-image.jpg"', head)
         for name, limit in (("name", 120), ("email", 254), ("org", 160), ("msg", 2000)):
             self.assertRegex(html, rf'name="{name}"[^>]*maxlength="{limit}"')
         root = ET.parse(ROOT / "sitemap.xml")
         images = root.findall(".//{http://www.google.com/schemas/sitemap-image/1.1}loc")
         expected = {
-            "https://stefan-kabasaj.vercel.app/" + src
+            "https://www.stefkabasaj.com/" + src
             for tag in re.findall(r'<img\b[^>]*>', html, flags=re.I)
             if re.search(r'\balt="[^"]+"', tag)
             for src in re.findall(r'(?:\bsrc|\bdata-dsrc)="(img/[A-Za-z0-9_.-]+)"', tag)
@@ -52,4 +52,4 @@ class SeoChecks(unittest.TestCase):
         self.assertEqual({image.text for image in images}, expected)
         self.assertEqual(len(images), len(expected))
         for image in images:
-            self.assertTrue((ROOT / image.text.split(".app/", 1)[1]).is_file())
+            self.assertTrue((ROOT / image.text.split(".com/", 1)[1]).is_file())

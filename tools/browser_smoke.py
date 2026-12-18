@@ -88,7 +88,7 @@ def check(browser, url, width, height):
             menu.click()
         page.locator("#nav a[href='#on']").click()
         expect(page.locator("#oc-gallery")).to_be_attached()
-        expect(page.locator("#oc-gallery .sl-in").first).to_be_attached()
+        expect(page.locator("#oc-gallery .gx-in").first).to_be_attached()
         # Exercise the actual lazy-loader, including CSP and script execution.
         expected_scripts = set(re.findall(r'type="text/x-kab-lazy" data-src="static/([0-9a-f]{40}\.js)"',
                                          (ROOT / "index.html").read_text(encoding="utf-8")))

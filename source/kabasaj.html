@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* v255: /on-court, /off-court i /contact su prave adrese za Google; u pregledacu postaju #on, #off, #contact */
+(function(){ var p = {'/on-court':'#on', '/off-court':'#off', '/contact':'#contact'}[location.pathname.replace(/\.html$/, '').replace(/\/+$/, '')];
+  if (p && !location.hash){ try { history.replaceState(null, '', '/' + p); } catch(e){} } })();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stefan Kabasaj — Professional Tennis Player &amp; High-Performance Coach</title>
 <meta name="description" content="Official site of Stefan Kabasaj — 6′5″ professional tennis player and high-performance coach. NCAA Division I at Sacramento State, No. 2 in the U18 national ranking.">
@@ -5507,10 +5510,10 @@ document.querySelectorAll('a[href^="#"]:not(.menu-list a)').forEach(function(a){
 
 /* ============ JEZIK ============ */
 var TITLES = {
-  home: 'Stefan Kabasaj',
-  on:   'On court \u2014 Stefan Kabasaj',
-  off:  'Off court \u2014 Stefan Kabasaj',
-  contact: 'Contact \u2014 Stefan Kabasaj'
+  home: 'Stefan Kabasaj | Tennis Player',
+  on:   'On Court \u2014 Results, College Tennis & Coaching | Stefan Kabasaj',
+  off:  'Off Court \u2014 Photography & Projects | Stefan Kabasaj',
+  contact: 'Contact | Stefan Kabasaj \u2014 Coaching & Hitting Partner'
 };
 // engleski je osnovni jezik (stoji u samom HTML-u), spanski i francuski su u data-es / data-fr
 var LANG = 'en';
@@ -5540,8 +5543,9 @@ function setLang(l){
   var u = UI[l];
   mlbl.textContent = open ? u.close : u.menu;
   document.getElementById('mclose').textContent = u.close;
-  TITLES.on  = u.on  + ' — Stefan Kabasaj';
-  TITLES.off = u.off + ' — Stefan Kabasaj';
+  if (!TITLES._en) TITLES._en = {on: TITLES.on, off: TITLES.off};
+  TITLES.on  = l === 'en' ? TITLES._en.on  : u.on  + ' — Stefan Kabasaj';
+  TITLES.off = l === 'en' ? TITLES._en.off : u.off + ' — Stefan Kabasaj';
   if (typeof syncHistory === 'function') syncHistory(currentPage, false);
   try { localStorage.setItem('kb-lang', l); } catch(e){}
 }

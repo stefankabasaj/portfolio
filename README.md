@@ -6,7 +6,7 @@ My personal website brings together competitive tennis and photography. I played
 
 **Verified athletic records:** [Sacramento State athlete profile](https://hornetsports.com/sports/mens-tennis/roster/stefan-kabasaj/7564) · [University recruitment announcement](https://hornetsports.com/news/2021/12/9/12_9_2021_541.aspx).
 
-[Visit the website](https://stefan-kabasaj.vercel.app)
+[Visit the website](https://www.stefkabasaj.com)
 
 ---
 
