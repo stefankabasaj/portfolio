@@ -3336,6 +3336,15 @@ html.gxl-lock,html.gxl-lock body{overflow:hidden!important}
 @media (hover:hover){.gxa-f:hover img.ld{transform:scale(1.03)}}
 .gxa button:focus{outline:none}.gxa button:focus-visible{outline:1px solid rgba(239,255,68,.8);outline-offset:2px}
 </style>
+<style id="v256">
+/* v256: galerija tece slobodno (bez skakanja na sliku), meki rubovi koji pokazuju da ima jos */
+#oc-gallery .gx-vp{scroll-snap-type:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 7vw),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 7vw),transparent)}
+@media (max-width:899px){#oc-gallery .gx-vp{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 10vw),rgba(0,0,0,.25));mask-image:linear-gradient(90deg,#000 calc(100% - 10vw),rgba(0,0,0,.25))}}
+#oc-gallery .gx-in{transition:transform .5s cubic-bezier(.4,0,0,1)}
+#oc-gallery .gx-in:active{transform:scale(.985)}
+#oc-gallery .gx-s figcaption{transition:color .3s}
+@media (hover:hover){#oc-gallery .gx-s:hover figcaption{color:#FFFDF0}}
+</style>
 <style id="v254">
 /* v254: fotografija se "razvije" iz svoje boje umesto da iskoci */
 img.iq{filter:blur(16px) saturate(.75)}
@@ -8632,20 +8641,27 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
   var gx = sec.querySelector('.gx'), vp = gx && gx.querySelector('.gx-vp'), grid = sec.querySelector('.gal-grid'); if (!vp) return;
   var IM = window.__IMGS || {}, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* ---- lagano samostalno klizanje niza; staje cim ga dotaknes, nastavlja posle par sekundi ---- */
-  var vis = false, hold = 0, dir = 1, acc = vp.scrollLeft, lastT = 0, mine = false, SPEED = innerWidth < 900 ? 16 : 22;
-  function pause(ms){ hold = performance.now() + (ms || 2600); vp.style.scrollSnapType = ''; }
+  /* v256: brze (30/42 px/s), glatko i ispod piksela, bez trzanja kad se dotakne -- niz vise ne 'skace' na najblizu sliku */
+  var vis = false, hold = 0, dir = 1, acc = vp.scrollLeft, lastT = 0, mine = false, SPEED = innerWidth < 900 ? 30 : 42, v = 0;
+  vp.style.scrollSnapType = 'none';
+  var trk = vp.querySelector('.gx-track');
+  function pause(ms){ hold = Math.max(hold, performance.now() + (ms || 2600)); v = 0; if (trk.style.transform) trk.style.transform = ''; }
   ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin'].forEach(function(ev){ vp.addEventListener(ev, function(){ pause(3200); }, {passive: true}); });
   gx.addEventListener('click', function(e){ if (e.target.closest('.gx-prev,.gx-next')) pause(3600); });
   if (matchMedia('(hover:hover)').matches){ vp.addEventListener('mouseenter', function(){ hold = 1e15; vp.style.scrollSnapType = ''; }); vp.addEventListener('mouseleave', function(){ pause(1200); }); }
-  vp.addEventListener('scroll', function(){ if (!mine) acc = vp.scrollLeft; mine = false; }, {passive: true});
+  /* svako klizanje koje nije nase (prst, tockic, strelice, inercija) produzava pauzu, pa se nikad ne 'bore' */
+  vp.addEventListener('scroll', function(){ if (!(mine && Math.abs(vp.scrollLeft - acc) < 2)){ acc = vp.scrollLeft; pause(2200); } mine = false; }, {passive: true});
   function tick(t){ requestAnimationFrame(tick); var dt = lastT ? Math.min(64, t - lastT) : 16; lastT = t;
+    if (trk.style.transform && (t < hold || !vis)) trk.style.transform = '';
     if (!vis || RM || t < hold || document.hidden || document.documentElement.classList.contains('gxl-lock') || document.documentElement.classList.contains('gxa-lock')) return;
     var max = vp.scrollWidth - vp.clientWidth; if (max < 4) return;
-    if (vp.style.scrollSnapType !== 'none') vp.style.scrollSnapType = 'none';
-    acc += dir * SPEED * dt / 1000; if (acc >= max){ acc = max; dir = -1; hold = t + 1800; } else if (acc <= 0){ acc = 0; dir = 1; hold = t + 1800; }
-    var r = Math.round(acc); if (r !== vp.scrollLeft){ mine = true; vp.scrollLeft = r; } }
+    v = Math.min(1, v + dt / 900); /* meko kretanje iz mesta, bez trzaja */
+    acc += dir * SPEED * v * dt / 1000; if (acc >= max){ acc = max; dir = -1; hold = t + 1400; v = 0; } else if (acc <= 0){ acc = 0; dir = 1; hold = t + 1400; v = 0; }
+    var want = Math.floor(acc); if (want !== vp.scrollLeft){ mine = true; vp.scrollLeft = want; }
+    /* ostatak ispod piksela ide preko transform-a, pa kretanje nema 'stepenice' */
+    var rest = acc - vp.scrollLeft; trk.style.transform = (rest > 0 && rest < 1.5) ? 'translate3d(' + (-rest).toFixed(3) + 'px,0,0)' : ''; }
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis){ acc = vp.scrollLeft; } }, {threshold: .2}).observe(vp);
-  hold = performance.now() + 1500; requestAnimationFrame(tick);
+  hold = performance.now() + 1200; requestAnimationFrame(tick);
 
   /* ---- "sve fotografije": pregled preko celog ekrana umesto razvlacenja strane ---- */
   var old = sec.querySelector('.gal-mode'); if (!old || !grid) return;
