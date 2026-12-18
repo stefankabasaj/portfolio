@@ -7890,9 +7890,11 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; lastX = null; }, {rootMargin: '100px'}).observe(vp); else vis = true;
   requestAnimationFrame(par);
   /* staklo iza imena na telefonu, tek kad se krene niz stranu */
-  (function(){ var r = document.documentElement, t = 0; function f(){ t = 0; var home = !document.body.classList.contains('subpg'), hw = home && document.getElementById('herowrap');
-      /* v262: na pocetnoj staklo tek kad se izadje iz hero dela -- preko hero-a gore ostaje providno, vide se kvadratici */
-      r.classList.toggle('hdr-sc', home ? !!(hw && hw.getBoundingClientRect().bottom < 220) : (window.scrollY || r.scrollTop) > 40); }
+  (function(){ var r = document.documentElement, t = 0; function f(){ t = 0; var home = !document.body.classList.contains('subpg'), hw = home ? document.getElementById('herowrap') : null;
+      /* v262/v264: na svakoj strani staklo tek kad se izadje iz njenog hero dela -- preko hero-a gore ostaje providno, vide se kvadratici */
+      if (!home){ var pg = document.querySelector('#page-on:not([hidden]),#page-off:not([hidden]),#page-contact:not([hidden])');
+        hw = pg && (pg.querySelector('.oc-hero') || pg.querySelector('.lt-head') || pg.querySelector('section')); }
+      r.classList.toggle('hdr-sc', !!(hw && hw.getBoundingClientRect().bottom < 220)); }
     addEventListener('scroll', function(){ if (!t) t = requestAnimationFrame(f); }, {passive: true}); addEventListener('hashchange', function(){ setTimeout(f, 60); }); f(); })();
   /* uvecani prikaz: ambijentalno svetlo i meka promena natpisa */
   var box = document.querySelector('.gxl'); if (!box || RM) return;
