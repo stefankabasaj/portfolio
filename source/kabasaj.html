@@ -4902,7 +4902,8 @@ function makeBall(cv){
     if (!base) return;
     roll = roll || 0;
     /* v233: ako se loptica pomerila manje od 0,3 stepena, ne crta se ponovo -- isti izgled, mnogo manje rada */
-    if (!force && _dD !== null && Math.abs(deg - _dD) < .3 && Math.abs(roll - _dR) < .004) return;
+    /* v267: prag spusten (.3 -> .03 stepena) -- loptica se crta u svakom kadru dok se vrti, bez 'stepenica' pri sporom okretanju */
+    if (!force && _dD !== null && Math.abs(deg - _dD) < .03 && Math.abs(roll - _dR) < .0004) return;
     _dD = deg; _dR = roll;
     lastDeg = deg;
     var yaw = deg * Math.PI/180,
@@ -5260,7 +5261,9 @@ var hTitle = document.getElementById('hTitle'), hStats = document.getElementById
 function heroWrapTop(){ var w = document.getElementById('herowrap'); return w ? w.offsetTop : 0; }
 var _preEl = document.getElementById('pre');
 function preCovers(){ if (!_preEl) return false; if (!_preEl.isConnected || _preEl.classList.contains('shrink')){ _preEl = null; return false; } return true; }
-function frame(){
+function frame(now){
+  /* v267: kretanje ne zavisi od broja kadrova u sekundi (60/120 Hz) -- isto glatko na svakom ekranu */
+  now = now || performance.now(); var k60 = Math.min(3, Math.max(.25, (now - (frame._t || now - 16.67)) / 16.67)); frame._t = now;
   /* v239: dok kremasti ekran za ucitavanje potpuno pokriva stranu, heroj se ne racuna ni ne crta (nevidljiv je) -- brze ucitavanje */
   if (preCovers()){ requestAnimationFrame(frame); return; }
   // kad si daleko ispod heroja, nema potrebe ništa da se računa
@@ -5268,8 +5271,8 @@ function frame(){
     frame._idle = 1;   /* v191: petlja stoji dok heroj nije na ekranu; IntersectionObserver je ponovo pokrece */
     return;
   }
-  smoothP += (rawP - smoothP) * (reduce ? 1 : .085);
-  tiltX += (tgX - tiltX) * .06; tiltY += (tgY - tiltY) * .06;
+  smoothP += (rawP - smoothP) * (reduce ? 1 : 1 - Math.pow(1 - .075, k60));
+  tiltX += (tgX - tiltX) * (1 - Math.pow(.94, k60)); tiltY += (tgY - tiltY) * (1 - Math.pow(.94, k60));
   var p = smoothP;
 
   // bledenje pred kraj sekcije
@@ -5288,7 +5291,7 @@ function frame(){
   ball3d.style.transform = 'scale(' + (1 - (1 - fade) * .45).toFixed(3) + ')';
 
   // slike kruže oko nje — pun krug kroz hero, uz blagi hod i kad skrol miruje
-  drift += reduce ? 0 : .045;
+  drift += reduce ? 0 : .045 * k60;
   var rg = Math.min(1, p / .28); rg = rg * rg * (3 - 2 * rg);
   ringScale = 1;   // slike ostaju u osnovnoj (manjoj) velicini
   ringP = p;
