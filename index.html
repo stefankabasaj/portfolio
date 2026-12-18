@@ -3340,6 +3340,19 @@ html.gxl-lock,html.gxl-lock body{overflow:hidden!important}
 #oc-gallery .gx-s figcaption{transition:color .3s}
 @media (hover:hover){#oc-gallery .gx-s:hover figcaption{color:#FFFDF0}}
 </style>
+<style id="v259">
+/* v259: pocetna -- On court kartice uspravne (kao sto su fotografije snimljene), bez sece glave; dubina unutar okvira dok se niz pomera */
+.reel .ph{position:relative}
+.reel .ph img{transform:translate3d(var(--px,0px),0,0) scale(1.1);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.reel.par .ph img{transition:transform .25s linear}
+.reel figure:hover .ph img{transform:translate3d(var(--px,0px),0,0) scale(1.15)}
+.reel .ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(8,14,30,.26));box-shadow:inset 0 0 0 1px rgba(255,253,240,.07)}
+.reel figcaption{display:flex;align-items:center;gap:10px}
+.reel figcaption::before{content:"";flex:none;width:14px;height:1px;background:#EFFF44;transform-origin:0 50%;transform:scaleX(.45);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.reel figure:hover figcaption::before{transform:scaleX(1.6)}
+@media (hover:hover){.reel:hover figure:not(:hover) .ph img{filter:brightness(.7) saturate(.85)}.reel .ph img{transition:transform 1.1s cubic-bezier(.16,1,.3,1),filter .6s}}
+@media (prefers-reduced-motion:reduce){.reel .ph img,.reel figure:hover .ph img{transform:none}}
+</style>
 <style id="v258">
 /* v258: uvecani prikaz -- dupli dodir ili klik priblizi fotografiju (pa se vuce), povlacenje nadole zatvara, klik pored slike zatvara */
 .gxl-s img{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .8s cubic-bezier(.4,0,0,1);touch-action:pan-x;cursor:zoom-in;will-change:transform}
@@ -3374,15 +3387,14 @@ html.gxl-lock,html.gxl-lock body{overflow:hidden!important}
 .gxl-vp,.gxl-top,.gxl-bot{z-index:1}
 .gxl-cap{transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
 .gxl-cap.sw{opacity:0;transform:translateY(6px)}
-/* telefon, podstranice: kad se skroluje, ispod imena i menija se pojavi meko zamuceno staklo, pa se tekst vise ne preklapa sa njima */
-@media (max-width:899px){
-  body.subpg header::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 112px);pointer-events:none;z-index:-1;
-    background:linear-gradient(180deg,rgba(43,83,152,.78),rgba(43,83,152,.5) 55%,rgba(43,83,152,0));
-    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-    -webkit-mask-image:linear-gradient(180deg,#000 58%,transparent);mask-image:linear-gradient(180deg,#000 58%,transparent);
-    opacity:0;transition:opacity .45s cubic-bezier(.4,0,0,1)}
-  html.hdr-sc body.subpg header::before{opacity:1}
-}
+/* v259: kad se skroluje, ispod imena i menija je meko zamuceno staklo (bez boje, pa odgovara i plavim i tamnim sekcijama) -- naslovi se vise ne preklapaju sa imenom */
+header::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 112px);pointer-events:none;z-index:-1;
+  background:linear-gradient(180deg,rgba(6,12,28,.22),rgba(6,12,28,.08) 60%,rgba(6,12,28,0));
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);
+  opacity:0;transition:opacity .45s cubic-bezier(.4,0,0,1)}
+@media (min-width:900px){header::before{height:200px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}}
+html.hdr-sc header::before{opacity:1}
 @media (prefers-reduced-motion:reduce){#oc-gallery .gx-in img,#oc-gallery .gx-in img.ld{transform:none}.gxl-amb{display:none}}
 </style>
 <style id="v254">
@@ -3570,13 +3582,12 @@ img.iqd{animation:iqIn .75s cubic-bezier(.2,.7,.2,1) both}
   <div class="wrap">
     <h2 class="split-head"><span data-es="En" data-fr="Sur le">On</span><i></i><span data-es="pista" data-fr="court">Court</span></h2>
   </div>
-    <div class="reel" id="r1" tabindex="0" role="region" aria-label="On court gallery">
+    <div class="reel tall" id="r1" tabindex="0" role="region" aria-label="On court gallery">
     <figure><div class="ph"><img loading="lazy" decoding="async" data-img="PR1" alt="Stefan Kabasaj during a match" src="img/PR1-80f0d2ee.webp"></div><figcaption data-es="Praga, Chequia" data-fr="Prague, Tchéquie">Prague, Czechia</figcaption></figure>
-    <figure><div class="ph"><img loading="lazy" decoding="async" data-img="VA1" alt="Stefan Kabasaj on clay" src="img/VA1-f65da98e.webp"></div><figcaption data-es="Valencia, España" data-fr="Valence, Espagne">Valencia, Spain</figcaption></figure>
-    <figure><div class="ph"><img loading="lazy" decoding="async" data-img="PR2" alt="Stefan Kabasaj between points" src="img/PR2-49fe146d.webp"></div><figcaption data-es="Praga, Chequia" data-fr="Prague, Tchéquie">Prague, Czechia</figcaption></figure>
     <figure><div class="ph"><img loading="lazy" decoding="async" data-img="VA2" alt="Stefan Kabasaj hitting a backhand" src="img/VA2-f0cd36a4.webp"></div><figcaption data-es="Valencia, España" data-fr="Valence, Espagne">Valencia, Spain</figcaption></figure>
+    <figure><div class="ph"><img loading="lazy" decoding="async" data-img="PR2" alt="Stefan Kabasaj between points" src="img/PR2-49fe146d.webp"></div><figcaption data-es="Praga, Chequia" data-fr="Prague, Tchéquie">Prague, Czechia</figcaption></figure>
     <figure><div class="ph"><img loading="lazy" decoding="async" data-img="PR3" alt="Stefan Kabasaj serving" src="img/PR3-93765f92.webp"></div><figcaption data-es="Praga, Chequia" data-fr="Prague, Tchéquie">Prague, Czechia</figcaption></figure>
-  </div>
+</div>
   <div class="wrap">
     <div class="brack glass">
       <p data-es="Mi perfil, mis años junior y universitarios, y los jugadores a los que entreno y con los que viajo." data-fr="Mon profil, mes années juniors et universitaires, et les joueurs que j'entraîne et avec qui je voyage.">My profile, my junior and college years, and the players I coach and travel with.</p>
@@ -7847,7 +7858,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; lastX = null; }, {rootMargin: '100px'}).observe(vp); else vis = true;
   requestAnimationFrame(par);
   /* staklo iza imena na telefonu, tek kad se krene niz stranu */
-  (function(){ var r = document.documentElement, t = 0; function f(){ t = 0; r.classList.toggle('hdr-sc', (window.scrollY || r.scrollTop) > 40); }
+  (function(){ var r = document.documentElement, t = 0; function f(){ t = 0; var home = !document.body.classList.contains('subpg'); r.classList.toggle('hdr-sc', (window.scrollY || r.scrollTop) > (home ? innerHeight * .9 : 40)); }
     addEventListener('scroll', function(){ if (!t) t = requestAnimationFrame(f); }, {passive: true}); addEventListener('hashchange', function(){ setTimeout(f, 60); }); f(); })();
   /* uvecani prikaz: ambijentalno svetlo i meka promena natpisa */
   var box = document.querySelector('.gxl'); if (!box || RM) return;
@@ -7900,6 +7911,22 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
   new MutationObserver(function(){ if (!box.classList.contains('on')) unzoom(); }).observe(box, {attributes: true, attributeFilter: ['class']});
   lv.addEventListener('scroll', function(){ if (!box.classList.contains('zm')) return; var s = lv.querySelector('.gxl-s.zm'); if (s && Math.abs(s.offsetLeft - lv.scrollLeft) > 4) unzoom(); }, {passive: true});
   addEventListener('keydown', function(e){ if (box.classList.contains('zm') && (e.key === 'Escape' || e.key === 'ArrowLeft' || e.key === 'ArrowRight')){ unzoom(); if (e.key === 'Escape'){ e.stopImmediatePropagation(); e.preventDefault(); } } }, true);
+})();
+</script>
+<script id="v259js">
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [].forEach.call(document.querySelectorAll('.reel'), function(rl){
+    var figs = [].slice.call(rl.querySelectorAll('figure')), raf = 0, vis = false;
+    function run(){ raf = 0; var vr = rl.getBoundingClientRect(), mid = vr.left + vr.width / 2;
+      for (var i = 0; i < figs.length; i++){ var r = figs[i].getBoundingClientRect(); if (r.right < vr.left - 300 || r.left > vr.right + 300) continue;
+        var c = Math.max(-1.4, Math.min(1.4, (r.left + r.width / 2 - mid) / vr.width)), im = figs[i].querySelector('.ph img');
+        if (im) im.style.setProperty('--px', (-c * r.width * .05).toFixed(2) + 'px'); } }
+    function q(){ if (!raf) raf = requestAnimationFrame(run); }
+    rl.addEventListener('scroll', function(){ rl.classList.add('par'); q(); clearTimeout(rl._pt); rl._pt = setTimeout(function(){ rl.classList.remove('par'); }, 200); }, {passive: true});
+    addEventListener('resize', q);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ if (es[0].isIntersecting) q(); }).observe(rl); else q();
+  });
 })();
 </script>
 </body>
