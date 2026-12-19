@@ -7697,6 +7697,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 (function(){
   /* v247: velicina kvadratica kao kod njega -- 16px na 1440 i na 375, raste i pada sa sirinom ekrana; linije njegovih boja */
   function gsz(){ var w = innerWidth, d = window.devicePixelRatio || 1, g = gsz0(w); /* v275: velicina kvadrata tacno na piksele ekrana -- inace se slojevi mreze razilaze i linije se dupliraju */ return Math.max(2, Math.round(g * d)) / d; }
+  function MOB(){ return innerWidth < 1024 || (window.matchMedia && matchMedia('(pointer: coarse)').matches); }
   function sp(v){ var d = window.devicePixelRatio || 1; return Math.round(v * d) / d; }
   function gsz0(w){ return w >= 992 ? Math.min(Math.max(w, 992), 2560) / 90 : (w < 480 ? Math.min(Math.max(w, 320), 479) / 23.4375 : w / 48); }
   var G = gsz(), RX = /linear-gradient\((?:90deg, )?rgba?\([^)]*\) 1px, (?:transparent|rgba\(0, 0, 0, 0\)) 1px\)/;
@@ -7725,7 +7726,12 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     var sx = scrollX, sy = scrollY, R = L.map(function(el){ return el.getBoundingClientRect(); });
     L.forEach(function(el, i){
       /* v232: fiksna mreza preko celog ekrana se pomera transformacijom (bez ponovnog iscrtavanja), ne pozicijom pozadine */
-      if (el.classList.contains('grid') && !el.children.length){ if (el._t0 == null){ el._t0 = parseFloat(getComputedStyle(el).top) || 0; el.style.setProperty('--gx', '0px'); el.style.setProperty('--gy', '0px'); el.style.willChange = 'transform'; }
+      if (el.classList.contains('grid') && !el.children.length){
+        /* v276: na telefonu/tabletu mreza ide zajedno sa stranicom (bez JS pomeranja koje kasni pri skrolu prstom) -- uvek poklopljena sa mrezama sekcija */
+        if (MOB()){ var gs = el.style; if (!el._mob){ el._mob = 1; gs.setProperty('position', 'absolute', 'important'); gs.setProperty('top', '0px', 'important'); gs.setProperty('bottom', 'auto', 'important'); gs.transform = 'none'; el._tv = ''; gs.willChange = 'auto'; gs.setProperty('--gx', '0px'); gs.setProperty('--gy', '0px'); }
+          var hh = Math.max(document.body.offsetHeight, innerHeight) + 'px'; if (gs.height !== hh) gs.setProperty('height', hh, 'important'); return; }
+        if (el._mob){ el._mob = 0; ['position', 'top', 'bottom', 'height'].forEach(function(k){ el.style.removeProperty(k); }); el._t0 = null; }
+        if (el._t0 == null){ el._t0 = parseFloat(getComputedStyle(el).top) || 0; el.style.setProperty('--gx', '0px'); el.style.setProperty('--gy', '0px'); el.style.willChange = 'transform'; }
         var ty = -(((el._t0 + sy) % G) + G) % G, tv = 'translate3d(0,' + sp(ty).toFixed(3) + 'px,0)'; if (el._tv !== tv){ el._tv = tv; el.style.transform = tv; } return; }
       var x = -(((R[i].left + sx) % G) + G) % G, y = -(((R[i].top + sy) % G) + G) % G;
       x = sp(x).toFixed(3) + 'px'; y = sp(y).toFixed(3) + 'px';
