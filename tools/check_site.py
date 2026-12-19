@@ -91,7 +91,12 @@ class SiteChecks(unittest.TestCase):
     def test_manifest_and_social_image(self):
         manifest = json.loads((ROOT / "site.webmanifest").read_text(encoding="utf-8"))
         for icon in manifest["icons"]:
-            self.assertTrue((ROOT / icon["src"]).is_file(), icon["src"])
+            # Manifest icon URLs may be relative or root-relative.
+            src = urlsplit(icon["src"])
+            self.assertFalse(src.scheme or src.netloc, icon["src"])
+            path = (ROOT / src.path.lstrip("/")).resolve()
+            self.assertTrue(path.is_relative_to(ROOT), icon["src"])
+            self.assertTrue(path.is_file(), icon["src"])
         self.assertTrue((ROOT / urlsplit(self.head.meta["og:image"]).path.lstrip("/")).is_file())
 
 if __name__ == "__main__":
