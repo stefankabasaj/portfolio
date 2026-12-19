@@ -7704,7 +7704,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 (function(){
   /* v247: velicina kvadratica kao kod njega -- 16px na 1440 i na 375, raste i pada sa sirinom ekrana; linije njegovih boja */
   function gsz(){ var w = innerWidth, d = window.devicePixelRatio || 1, g = gsz0(w); /* v275: velicina kvadrata tacno na piksele ekrana -- inace se slojevi mreze razilaze i linije se dupliraju */ return Math.max(2, Math.round(g * d)) / d; }
-  function MOB(){ return innerWidth < 1024 || (window.matchMedia && matchMedia('(pointer: coarse)').matches); }
+  function MOB(){ return true; } /* v280: mreza je deo stranice i skroluje se zajedno sa sadrzajem na svim ekranima (kao kod njega) */
   function sp(v){ var d = window.devicePixelRatio || 1; return Math.round(v * d) / d; }
   function gsz0(w){ return w >= 992 ? Math.min(Math.max(w, 992), 2560) / 90 : (w < 480 ? Math.min(Math.max(w, 320), 479) / 23.4375 : w / 48); }
   var G = gsz(), RX = /linear-gradient\((?:90deg, )?rgba?\([^)]*\) 1px, (?:transparent|rgba\(0, 0, 0, 0\)) 1px\)/;
