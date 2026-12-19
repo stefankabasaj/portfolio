@@ -3612,20 +3612,22 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 @media(max-width:899px){#off-studio .st-cam{top:23.5%!important}#off-studio .cam-svg{transform:scale(.7)!important;transform-origin:50% 62%!important}#off-studio .cam-print{top:12%!important;width:30%!important}}
 </style>
 <style id="v301">
-/* v301: na kraju prvog ekrana njegova oprema pada na svoje mesto, slozena u obliku igraca */
-.hero .kit{position:absolute;inset:0;z-index:6;pointer-events:none;visibility:hidden}
-.hero .kit.on{visibility:visible}
-.hero .kit-box{position:absolute;left:50%;top:10vh;height:min(72vh,660px);aspect-ratio:.6;translate:-50% 0}
-.hero .kit-i{position:absolute;display:block;height:auto;max-width:none;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
-.hero .k-cap{left:35%;top:0;width:30%;scale:1 -1}
-.hero .k-shirt{left:12%;top:17.5%;width:76%}
-.hero .k-band{left:87%;top:37%;width:15%}
-.hero .k-socks{left:38%;top:67%;width:24%}
-.hero .k-shoes{left:27%;top:92%;width:46%}
-.hero .kit-cap{position:absolute;left:65px;bottom:9vh;margin:0;font:500 13px/1.3 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#f3f1e8;opacity:0;transition:opacity .5s}
-.hero .kit-cap.on{opacity:.85}
-@media(max-width:899px){.hero .kit-box{top:12vh;height:min(60vh,500px)}.hero .kit-cap{left:25px;bottom:15vh;font-size:11px}}
+/* v301/v302: oprema ispod Off court dela -- pada na svoje mesto, slozena u obliku igraca */
+#kit{height:300vh;padding:0;position:relative}
+#kit .kit-pin{position:sticky;top:0;height:100svh;overflow:hidden}
+#kit .kit-head{position:absolute;left:65px;top:150px;margin:0;z-index:2;font-size:96px!important;line-height:.9!important;letter-spacing:-.03em!important}
+#kit .kit{position:absolute;inset:0;pointer-events:none}
+#kit .kit-box{position:absolute;left:68%;top:12vh;height:min(76vh,700px);aspect-ratio:.6;translate:-50% 0}
+#kit .kit-i{position:absolute;display:block;height:auto;max-width:none;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+#kit .k-cap{left:35%;top:0;width:30%;scale:1 -1}
+#kit .k-shirt{left:12%;top:17.5%;width:76%}
+#kit .k-band{left:87%;top:37%;width:15%}
+#kit .k-socks{left:38%;top:67%;width:24%}
+#kit .k-shoes{left:27%;top:92%;width:46%}
+@media(max-width:899px){#kit{height:260vh}#kit .kit-head{left:25px;top:96px;font-size:46.8px!important}#kit .kit-box{left:50%;top:27vh;height:min(58vh,480px)}}
+@media (prefers-reduced-motion:reduce){#kit{height:auto}#kit .kit-pin{position:relative}#kit .kit-i{opacity:1}}
 </style>
+
 </head>
 <body class="lock">
 <a class="skip" href="#profile" data-es="Saltar al contenido" data-fr="Aller au contenu">Skip to content</a>
@@ -3754,16 +3756,6 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
       <a class="hc-go" href="#off" data-es="Descubre más" data-fr="En savoir plus">Discover more</a>
     </div>
   </div>
-  <div class="kit" id="heroKit" aria-label="Stefan Kabasaj's match day kit">
-    <div class="kit-box">
-      <img class="kit-i k-cap" data-img="KC1" width="528" height="600" decoding="async" alt="White Adidas cap">
-      <img class="kit-i k-shirt" data-img="KT1" width="797" height="900" decoding="async" alt="Blue striped Adidas tennis shirt">
-      <img class="kit-i k-band" data-img="KB1" width="250" height="360" decoding="async" alt="White Adidas wristband">
-      <img class="kit-i k-socks" data-img="KS1" width="272" height="560" decoding="async" alt="White Adidas tennis socks">
-      <img class="kit-i k-shoes" data-img="KH1" width="900" height="681" decoding="async" alt="Stefan Kabasaj's worn Adidas tennis shoes">
-    </div>
-    <p class="kit-cap" data-es="Equipación de partido." data-fr="Tenue de match.">Match day kit.</p>
-  </div>
   <div class="hero-prog" aria-hidden="true"><b id="progBar"></b></div>
   <a class="down" href="#on" aria-label="Next section">&#8595;</a>
 </section>
@@ -3831,6 +3823,25 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
     <div class="brack dark-brack glass">
       <p data-es="La vida fuera de los partidos: las fotos que hago de viaje, las cosas que construyo y los jugadores con los que trabajo." data-fr="La vie loin des matchs&#160;: les photos que je prends en route, ce que je construis et les joueurs avec qui je travaille.">Life away from matches &#8212; the photos I take on the road, the things I build, and the players I work with.</p>
       <a class="disc" href="#off" data-es="Descubre más" data-fr="En savoir plus">Discover more</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OPREMA ===================== -->
+<section class="sec dark kit-sec" id="kit" aria-label="Match day kit">
+  <div class="kit-pin">
+    <h2 class="dbl-head kit-head">
+      <span class="d1" data-es="Equipación" data-fr="Tenue">Match day</span><span class="d2" aria-hidden="true" data-es="Equipación" data-fr="Tenue">Match day</span><br>
+      <span class="d1 b" data-es="de partido" data-fr="de match">Kit</span><span class="d2 b" aria-hidden="true" data-es="de partido" data-fr="de match">Kit</span>
+    </h2>
+    <div class="kit" id="heroKit">
+    <div class="kit-box">
+      <img class="kit-i k-cap" data-img="KC1" width="528" height="600" decoding="async" alt="White Adidas cap">
+      <img class="kit-i k-shirt" data-img="KT1" width="797" height="900" decoding="async" alt="Blue striped Adidas tennis shirt">
+      <img class="kit-i k-band" data-img="KB1" width="250" height="360" decoding="async" alt="White Adidas wristband">
+      <img class="kit-i k-socks" data-img="KS1" width="272" height="560" decoding="async" alt="White Adidas tennis socks">
+      <img class="kit-i k-shoes" data-img="KH1" width="900" height="681" decoding="async" alt="Stefan Kabasaj's worn Adidas tennis shoes">
+    </div>
     </div>
   </div>
 </section>
@@ -8200,25 +8211,25 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 })();
 </script>
 <script>
-/* v301: oprema na kraju prvog ekrana */
+/* v302: oprema ispod Off court dela */
 (function(){
-  var wrap=document.getElementById('herowrap'), kit=document.getElementById('heroKit'); if(!wrap||!kit) return;
-  var it=[].slice.call(kit.querySelectorAll('.kit-i')), cap=kit.querySelector('.kit-cap');
+  var wrap=document.getElementById('kit'), kit=document.getElementById('heroKit'); if(!wrap||!kit) return;
+  var it=[].slice.call(kit.querySelectorAll('.kit-i'));
   var R0=[-24,18,40,-16,12], R1=[-6,2,10,-3,4], X0=[-8,6,14,-10,4];
   var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function cl(x,a,b){return Math.max(0,Math.min(1,(x-a)/(b-a)))}
   function ez(t){return 1-Math.pow(1-t,3)}
   var raf=0;
-  function f(){ raf=0; if(wrap.hidden) return;
-    var H=wrap.offsetHeight-innerHeight; if(H<=0) return;
+  function f(){ raf=0; 
+    var H=wrap.offsetHeight-innerHeight; if(H<=0||wrap.offsetParent===null) return;
     var p=cl(-wrap.getBoundingClientRect().top,0,H), any=false;
     for(var i=0;i<it.length;i++){
-      var a=cl(p,.855+i*.022,.905+i*.022), e=ez(a);
+      var a=cl(p,.08+i*.13,.3+i*.13), e=ez(a);
       if(a>0) any=true;
       it[i].style.opacity=Math.min(1,a*2).toFixed(3);
       it[i].style.transform=red?'rotate('+R1[i]+'deg)':'translate3d('+((1-e)*X0[i]).toFixed(2)+'vw,'+((1-e)*-46).toFixed(2)+'vh,0) rotate('+(R1[i]+(1-e)*R0[i]).toFixed(2)+'deg)';
     }
-    kit.classList.toggle('on',any); cap.classList.toggle('on',p>.97);
+    
   }
   function q(){ if(!raf) raf=requestAnimationFrame(f); }
   addEventListener('scroll',q,{passive:true}); addEventListener('resize',q); q();
