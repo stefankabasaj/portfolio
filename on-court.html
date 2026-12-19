@@ -3529,7 +3529,7 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 #oc-racket{position:relative;height:280vh}
 #oc-racket .rk-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 #oc-racket .rk-head{position:absolute;left:var(--pad,5vw);top:clamp(150px,21vh,220px);margin:0}
-#oc-racket .rk-stage{position:relative;width:min(92vw,1180px);margin:0 auto;aspect-ratio:1600/596}
+#oc-racket .rk-stage{position:relative;width:min(92vw,1180px);margin:12vh auto 0;aspect-ratio:1600/596}
 #oc-racket .rk-obj{position:absolute;inset:0;will-change:transform,opacity;transform-origin:62% 50%}
 #oc-racket .rk-img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 #oc-racket .rk-shadow{position:absolute;left:8%;right:4%;top:78%;height:26%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,0));filter:blur(6px);will-change:transform,opacity;opacity:0}
@@ -3553,6 +3553,16 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
  #oc-racket .t-tape i::after{top:auto;bottom:10px}#oc-racket .t-tape em{top:auto;bottom:clamp(54px,8.5vw,108px);left:auto;right:-2px}
 }
 @media (prefers-reduced-motion:reduce){#oc-racket{height:auto}#oc-racket .rk-pin{position:relative;height:auto;padding:140px 0 120px}#oc-racket .rk-tag,#oc-racket .rk-cap{opacity:1}#oc-racket .rk-shadow{opacity:1}}
+</style>
+<style id="v291">
+#oc-racket{height:400vh}
+#oc-racket .rk-bag{position:absolute;left:34%;width:58%;top:8%;aspect-ratio:1400/697;z-index:3;opacity:0;will-change:transform,opacity;transform-origin:50% 100%}
+#oc-racket .rk-bimg{width:100%;height:100%;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+#oc-racket .rk-obj{z-index:4}
+#oc-racket .rk-cap2{position:absolute;left:0;right:0;bottom:clamp(40px,7vh,80px);text-align:right;margin:0 auto;width:min(92vw,1180px);font-size:clamp(15px,1.3vw,19px);color:#FFFDF0;opacity:0;transition:opacity .6s}
+#oc-racket .rk-cap2.on{opacity:1}
+@media(max-width:899px){#oc-racket .rk-cap2{text-align:left}#oc-racket{height:340vh}#oc-racket .rk-bag{left:22%;width:80%;top:0}}
+@media (prefers-reduced-motion:reduce){#oc-racket{height:auto}#oc-racket .rk-bag{position:relative;left:auto;top:auto;margin:60px auto 0;opacity:1}#oc-racket .rk-cap2{opacity:1;position:relative;bottom:auto;margin-top:30px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/on-court#webpage","url":"https://www.stefkabasaj.com/on-court","name":"On Court — Results, College Tennis & Coaching | Stefan Kabasaj","description":"Stefan Kabasaj on court: junior results in Serbia, NCAA Division I college tennis in the US, and the players he coaches and travels with on tour.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"On Court","item":"https://www.stefkabasaj.com/on-court"}]}}</script>
 </head>
@@ -4006,7 +4016,11 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
           <span class="rk-tag t-tape" style="left:67.6%;top:52.8%"><i></i><em data-es="Cinta roja en el puño" data-fr="Ruban rouge au manche">Red tape at the throat</em></span>
           <span class="rk-tag t-grip up" style="left:85.4%;top:51.4%"><i></i><em data-es="Overgrip azul" data-fr="Surgrip bleu">Blue overgrip</em></span>
         </div>
+        <div class="rk-bag">
+          <img class="rk-bimg" data-img="BG1" width="1400" height="697" decoding="async" loading="lazy" alt="Stefan Kabasaj's Yonex racket bag with his name stitched on it" data-dsrc="img/BG1-6f2b2ed2.webp">
+        </div>
       </div>
+      <p class="rk-cap2" data-es="Su nombre en la bolsa. Listo para el próximo partido." data-fr="Son prénom sur le sac. Prêt pour le prochain match.">Name on the bag. Packed for the next match.</p>
       <p class="rk-cap" data-es="La misma que aparece en cada foto de esta página." data-fr="La même que sur chaque photo de cette page.">The same one in every photo on this page.</p>
     </div>
   </section>
@@ -4553,6 +4567,7 @@ var PB2 = 'img/PB2-635e05f0.webp';
 var PB3 = 'img/PB3-f7c032b7.webp';
 var NC1 = 'img/NC1-e38c2372.webp';
 var RK1 = 'img/RK1-c0430d79.webp';
+var BG1 = 'img/BG1-6f2b2ed2.webp';
 var PL1 = 'img/PL1-e6b5fdce.webp';
 var G17 = 'img/G17-cad2c3b9.webp';
 var PP_OT = 'img/PP_OT-bda2dff3.webp';
@@ -4582,7 +4597,7 @@ var SH1 = 'img/SH1-74f4879c.webp';
 var SH2 = 'img/SH2-e0a8d003.webp';
 var IMGS = {SH3:SH3, SH1:SH1, SH2:SH2, FH2:FH2, MC1:MC1, FR1:FR1, N1:N1,N2:N2,N3:N3,N4:N4,N5:N5,PR1:PR1, PR2:PR2, PR3:PR3, VA1:VA1, VA2:VA2, PH3:PH3, 
   SV1:SV1, BL1:BL1, ST1:ST1, NT1:NT1, NY1:NY1, NY2:NY2, TQ1:TQ1, CL1:CL1, CL3:CL3, BW1:BW1,
-  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1};
+  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1};
 window.__IMGS = IMGS;
 // gde je lice na svakoj fotografiji (udeo sirine i visine)
 // [x, y] = gde je glava u slici; treci broj = uvecanje kad je lik sitan u kadru
@@ -8067,27 +8082,30 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 })();
 </script>
 <script>
-/* v290: reket -- ulazi, ispravlja se i prikazuje detalje dok se skroluje */
+/* v290/v291: reket ulazi, prikazuje detalje, pa se pakuje u torbu dok se skroluje */
 (function(){
   var sec=document.getElementById('oc-racket'); if(!sec) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var obj=sec.querySelector('.rk-obj'), sh=sec.querySelector('.rk-shadow'), tags=sec.querySelectorAll('.rk-tag'), cap=sec.querySelector('.rk-cap');
+  var obj=sec.querySelector('.rk-obj'), sh=sec.querySelector('.rk-shadow'), tags=sec.querySelectorAll('.rk-obj .rk-tag'), cap=sec.querySelector('.rk-cap'), cap2=sec.querySelector('.rk-cap2'), bag=sec.querySelector('.rk-bag'), ntag=null;
   function cl(x,a,b){return Math.max(0,Math.min(1,(x-a)/(b-a)))}
   function ez(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
   var on=false, raf=0;
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){on=e[0].isIntersecting; if(on&&!raf) raf=requestAnimationFrame(f)},{rootMargin:'200px 0px'}).observe(sec);
   function f(){ raf=0; if(!on) return; raf=requestAnimationFrame(f);
     var r=sec.getBoundingClientRect(), H=sec.offsetHeight-innerHeight; if(H<=0) return;
-    var p=cl(-r.top,0,H), t=performance.now()/1000;
-    var a=ez(cl(p,0,.32)), z=ez(cl(p,.78,1));
-    var m=innerWidth<900, x=(1-a)*70 - z*(m?0:4), y=(1-a)*8 - z*(m?0:2) + Math.sin(t*1.1)*.4;
-    var rot=(1-a)*38 - 6*a + z*(m?-2:-5), sc=.82+.18*a+(m?0:.03)*z, ry=(1-a)*28;
+    var p=cl(-r.top,0,H), t=performance.now()/1000, m=innerWidth<900;
+    var a=ez(cl(p,0,.2)), b=ez(cl(p,.5,.68)), k=ez(cl(p,.56,.8));
+    var x=(1-a)*70 + k*(m?-30:-26), y=(1-a)*8 + k*(m?6:1) + Math.sin(t*1.1)*.4*(1-k);
+    var rot=(1-a)*38 - 6*a + k*(-62), sc=.82+.18*a - k*(m?.44:.5), ry=(1-a)*28;
     obj.style.transform='translate3d('+x.toFixed(2)+'vw,'+y.toFixed(2)+'vh,0) perspective(1400px) rotateY('+ry.toFixed(2)+'deg) rotate('+rot.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
     obj.style.opacity=Math.min(1,a*1.6).toFixed(3);
-    sh.style.opacity=(a*.9).toFixed(3); sh.style.transform='translate3d('+(x*.6).toFixed(2)+'vw,0,0) scaleX('+(.7+.3*a).toFixed(3)+')';
-    var T=[.36,.44,.52,.6];
-    for(var i=0;i<tags.length;i++) tags[i].classList.toggle('on', p>T[i] && p<.86);
-    cap.classList.toggle('on', p>.66);
+    var by=(1-b)*70, bs=.9+.1*b;
+    bag.style.transform='translate3d(0,'+by.toFixed(2)+'vh,0) scale('+bs.toFixed(3)+')'; bag.style.opacity=b.toFixed(3);
+    sh.style.opacity=(a*.9).toFixed(3); sh.style.transform='translate3d('+((1-a)*42).toFixed(2)+'vw,'+(b*(m?6:10)).toFixed(2)+'vh,0) scaleX('+(.7+.3*a-.1*b).toFixed(3)+')';
+    var T=[.22,.27,.32,.37];
+    for(var i=0;i<tags.length;i++) tags[i].classList.toggle('on', p>T[i] && p<.5);
+    cap.classList.toggle('on', p>.38 && p<.52);
+    cap2.classList.toggle('on', p>.8);
   }
   raf=requestAnimationFrame(f);
 })();
