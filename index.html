@@ -3525,6 +3525,35 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 #off-studio .st-glare{position:absolute;z-index:9;pointer-events:none;border-radius:3px;opacity:.4;
   background:linear-gradient(118deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.035) 26%,transparent 42%,transparent 70%,rgba(255,255,255,.03) 100%)}
 </style>
+<style id="v290">
+#oc-racket{position:relative;height:280vh}
+#oc-racket .rk-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#oc-racket .rk-head{position:absolute;left:var(--pad,5vw);top:clamp(150px,21vh,220px);margin:0}
+#oc-racket .rk-stage{position:relative;width:min(92vw,1180px);margin:0 auto;aspect-ratio:1600/596}
+#oc-racket .rk-obj{position:absolute;inset:0;will-change:transform,opacity;transform-origin:62% 50%}
+#oc-racket .rk-img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+#oc-racket .rk-shadow{position:absolute;left:8%;right:4%;top:78%;height:26%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,0));filter:blur(6px);will-change:transform,opacity;opacity:0}
+#oc-racket .rk-tag{position:absolute;width:0;height:0;opacity:0;transition:opacity .5s}
+#oc-racket .rk-tag i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#EFFF44;box-shadow:0 0 0 4px rgba(239,255,68,.22)}
+#oc-racket .rk-tag i::after{content:"";position:absolute;left:4px;top:10px;width:1px;height:clamp(40px,7vw,90px);background:rgba(255,253,240,.55)}
+#oc-racket .rk-tag em{position:absolute;left:-2px;top:clamp(54px,8.5vw,108px);white-space:nowrap;font-style:normal;font-family:var(--mono);font-size:clamp(9px,.85vw,12px);letter-spacing:.16em;text-transform:uppercase;color:#FFFDF0}
+#oc-racket .rk-tag.up i::after{top:auto;bottom:10px}
+#oc-racket .rk-tag.up em{top:auto;bottom:clamp(54px,8.5vw,108px)}
+#oc-racket .rk-tag.on{opacity:1}
+#oc-racket .rk-cap{position:absolute;left:0;right:0;bottom:clamp(40px,9vh,90px);margin:0 auto;width:min(92vw,1180px);font-size:clamp(15px,1.3vw,19px);color:#FFFDF0;opacity:0;transition:opacity .6s}
+#oc-racket .rk-cap.on{opacity:1}
+@media(max-width:899px){
+ #oc-racket{height:240vh}
+ #oc-racket .rk-head{top:clamp(110px,15vh,140px)}
+ #oc-racket .rk-stage{width:84vw;margin-top:8vh}
+ #oc-racket .rk-tag em{font-size:8px;letter-spacing:.12em}
+ #oc-racket .t-damp{display:none}
+ #oc-racket .t-grip em{left:auto;right:-2px}
+ #oc-racket .t-grip.up i::after{top:10px;bottom:auto}#oc-racket .t-grip.up em{bottom:auto;top:clamp(54px,8.5vw,108px)}
+ #oc-racket .t-tape i::after{top:auto;bottom:10px}#oc-racket .t-tape em{top:auto;bottom:clamp(54px,8.5vw,108px);left:auto;right:-2px}
+}
+@media (prefers-reduced-motion:reduce){#oc-racket{height:auto}#oc-racket .rk-pin{position:relative;height:auto;padding:140px 0 120px}#oc-racket .rk-tag,#oc-racket .rk-cap{opacity:1}#oc-racket .rk-shadow{opacity:1}}
+</style>
 </head>
 <body class="lock">
 <a class="skip" href="#profile" data-es="Saltar al contenido" data-fr="Aller au contenu">Skip to content</a>
@@ -3958,6 +3987,26 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
         <div class="tm-body"><blockquote>Stefan is an extremely dedicated and detail-oriented coach. His ability to break down technique and translate it into match results is outstanding. Training with him raised my level of confidence, consistency, and overall competitiveness at the Division I level.</blockquote>
         <figcaption><div class="tm-who"><b>Ognjen Trejgut</b><span data-es="St. John&#39;s University &#183; NCAA División I &#183; Campeón Big East (2019)" data-fr="St. John&#39;s University &#183; NCAA Division I &#183; Champion Big East (2019)">St. John&#39;s University &#183; NCAA Division I &#183; Big East Champion (2019)</span></div></figcaption></div>
       </figure>
+    </div>
+  </section>
+
+  <section class="sec-page" id="oc-racket" aria-label="My racket">
+    <div class="rk-pin">
+      <h2 class="dbl-head rk-head">
+        <span class="d1" data-es="Siempre" data-fr="Toujours">Always</span><span class="d2" aria-hidden="true" data-es="Siempre" data-fr="Toujours">Always</span><br>
+        <span class="d1 b" data-es="en la mano" data-fr="en main">In hand</span><span class="d2 b" aria-hidden="true" data-es="en la mano" data-fr="en main">In hand</span>
+      </h2>
+      <div class="rk-stage">
+        <div class="rk-shadow" aria-hidden="true"></div>
+        <div class="rk-obj">
+          <img class="rk-img" data-img="RK1" width="1600" height="596" decoding="async" loading="lazy" alt="Stefan Kabasaj's Yonex racket with yellow strings and a blue overgrip" data-dsrc="img/RK1-c0430d79.webp">
+          <span class="rk-tag t-str" style="left:22.4%;top:49.3%"><i></i><em data-es="Cordaje amarillo" data-fr="Cordage jaune">Yellow strings</em></span>
+          <span class="rk-tag t-damp up" style="left:40.5%;top:50.7%"><i></i><em data-es="Antivibrador Yonex" data-fr="Antivibrateur Yonex">Yonex dampener</em></span>
+          <span class="rk-tag t-tape" style="left:67.6%;top:52.8%"><i></i><em data-es="Cinta roja en el puño" data-fr="Ruban rouge au manche">Red tape at the throat</em></span>
+          <span class="rk-tag t-grip up" style="left:85.4%;top:51.4%"><i></i><em data-es="Overgrip azul" data-fr="Surgrip bleu">Blue overgrip</em></span>
+        </div>
+      </div>
+      <p class="rk-cap" data-es="La misma que aparece en cada foto de esta página." data-fr="La même que sur chaque photo de cette page.">The same one in every photo on this page.</p>
     </div>
   </section>
 
@@ -4502,6 +4551,7 @@ var PB1 = 'img/PB1-edbcbc5d.webp';
 var PB2 = 'img/PB2-635e05f0.webp';
 var PB3 = 'img/PB3-f7c032b7.webp';
 var NC1 = 'img/NC1-e38c2372.webp';
+var RK1 = 'img/RK1-c0430d79.webp';
 var PL1 = 'img/PL1-e6b5fdce.webp';
 var G17 = 'img/G17-cad2c3b9.webp';
 var PP_OT = 'img/PP_OT-bda2dff3.webp';
@@ -4531,7 +4581,7 @@ var SH1 = 'img/SH1-74f4879c.webp';
 var SH2 = 'img/SH2-e0a8d003.webp';
 var IMGS = {SH3:SH3, SH1:SH1, SH2:SH2, FH2:FH2, MC1:MC1, FR1:FR1, N1:N1,N2:N2,N3:N3,N4:N4,N5:N5,PR1:PR1, PR2:PR2, PR3:PR3, VA1:VA1, VA2:VA2, PH3:PH3, 
   SV1:SV1, BL1:BL1, ST1:ST1, NT1:NT1, NY1:NY1, NY2:NY2, TQ1:TQ1, CL1:CL1, CL3:CL3, BW1:BW1,
-  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1};
+  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1};
 window.__IMGS = IMGS;
 // gde je lice na svakoj fotografiji (udeo sirine i visine)
 // [x, y] = gde je glava u slici; treci broj = uvecanje kad je lik sitan u kadru
@@ -8013,6 +8063,32 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }, {rootMargin: '100px 0px'}).observe(foot);
     else { on = true; raf = requestAnimationFrame(loop); }
   });
+})();
+</script>
+<script>
+/* v290: reket -- ulazi, ispravlja se i prikazuje detalje dok se skroluje */
+(function(){
+  var sec=document.getElementById('oc-racket'); if(!sec) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var obj=sec.querySelector('.rk-obj'), sh=sec.querySelector('.rk-shadow'), tags=sec.querySelectorAll('.rk-tag'), cap=sec.querySelector('.rk-cap');
+  function cl(x,a,b){return Math.max(0,Math.min(1,(x-a)/(b-a)))}
+  function ez(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  var on=false, raf=0;
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){on=e[0].isIntersecting; if(on&&!raf) raf=requestAnimationFrame(f)},{rootMargin:'200px 0px'}).observe(sec);
+  function f(){ raf=0; if(!on) return; raf=requestAnimationFrame(f);
+    var r=sec.getBoundingClientRect(), H=sec.offsetHeight-innerHeight; if(H<=0) return;
+    var p=cl(-r.top,0,H), t=performance.now()/1000;
+    var a=ez(cl(p,0,.32)), z=ez(cl(p,.78,1));
+    var m=innerWidth<900, x=(1-a)*70 - z*(m?0:4), y=(1-a)*8 - z*(m?0:2) + Math.sin(t*1.1)*.4;
+    var rot=(1-a)*38 - 6*a + z*(m?-2:-5), sc=.82+.18*a+(m?0:.03)*z, ry=(1-a)*28;
+    obj.style.transform='translate3d('+x.toFixed(2)+'vw,'+y.toFixed(2)+'vh,0) perspective(1400px) rotateY('+ry.toFixed(2)+'deg) rotate('+rot.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
+    obj.style.opacity=Math.min(1,a*1.6).toFixed(3);
+    sh.style.opacity=(a*.9).toFixed(3); sh.style.transform='translate3d('+(x*.6).toFixed(2)+'vw,0,0) scaleX('+(.7+.3*a).toFixed(3)+')';
+    var T=[.36,.44,.52,.6];
+    for(var i=0;i<tags.length;i++) tags[i].classList.toggle('on', p>T[i] && p<.86);
+    cap.classList.toggle('on', p>.66);
+  }
+  raf=requestAnimationFrame(f);
 })();
 </script>
 </body>
