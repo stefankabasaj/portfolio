@@ -3354,11 +3354,11 @@ html.gxl-lock,html.gxl-lock body{overflow:hidden!important}
 <style id="v261">
 /* v261: Contact i na telefonu bez fotografije (kao ranije); siva loptica i ovde, skroz u dnu podnozja, lagano se okrece */
 @media (max-width:899px){ #page-contact .ct-visual{display:none!important} #page-contact .lt{padding-top:calc(clamp(130px,30vw,170px) + var(--st,0px))!important} }
-#page-on .cream-foot,#page-off .cream-foot,#page-contact .ct-foot{position:relative;isolation:isolate;overflow:hidden}
-#page-on .cream-foot > *,#page-off .cream-foot > *,#page-contact .ct-foot > *{position:relative;z-index:1}
-#page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-contact .ct-foot > .cf-ball{position:absolute!important;z-index:0;left:50%;bottom:0;width:min(32vw,460px);aspect-ratio:1;transform:translate(-50%,60%);pointer-events:none;margin:0!important}
-#page-on .cream-foot > .cf-ball canvas,#page-off .cream-foot > .cf-ball canvas,#page-contact .ct-foot > .cf-ball canvas{width:100%;height:100%;display:block}
-@media (max-width:899px){ #page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-contact .ct-foot > .cf-ball{width:78vw;transform:translate(-50%,52%)} #page-on .cream-foot,#page-off .cream-foot,#page-contact .ct-foot{padding-bottom:calc(var(--u,16px)*4 + 30vw)!important} }
+#page-on .cream-foot,#page-off .cream-foot,#page-contact .cream-foot{position:relative;isolation:isolate;overflow:hidden}
+#page-on .cream-foot > *,#page-off .cream-foot > *,#page-contact .cream-foot > *{position:relative;z-index:1}
+#page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-contact .cream-foot > .cf-ball{position:absolute!important;z-index:0;left:50%;bottom:0;width:min(32vw,460px);aspect-ratio:1;transform:translate(-50%,60%);pointer-events:none;margin:0!important}
+#page-on .cream-foot > .cf-ball canvas,#page-off .cream-foot > .cf-ball canvas,#page-contact .cream-foot > .cf-ball canvas{width:100%;height:100%;display:block}
+@media (max-width:899px){ #page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-contact .cream-foot > .cf-ball{width:78vw;transform:translate(-50%,52%)} #page-on .cream-foot,#page-off .cream-foot,#page-contact .cream-foot{padding-bottom:calc(var(--u,16px)*4 + 30vw)!important} }
 </style>
 <style id="v260">
 /* v260: Contact na racunaru -- bez fotografije, jedna siroka kolona kao kod njega: ogromno LET'S / TALK, velika polja jedno ispod drugog; podnozje centrirano */
@@ -3461,13 +3461,13 @@ img.iqd{animation:iqIn .75s cubic-bezier(.2,.7,.2,1) both}
 </style>
 <style id="v273">
 /* v273: On court i Off court -- podnozje isto kao na pocetnoj: ista velicina i mesto loptice, na telefonu loptica ispod drustvenih mreza, traka preko nje */
-#page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball{position:absolute!important;z-index:0;left:50%;bottom:0;width:min(46vw,640px)!important;aspect-ratio:1;transform:translate(-50%,30%)!important;pointer-events:none;margin:0!important}
-#page-on .cream-foot::before,#page-off .cream-foot::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,rgba(45,45,45,0) 35%,rgba(45,45,45,.22))}
+#page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-contact .cream-foot > .cf-ball{position:absolute!important;z-index:0;left:50%;bottom:0;width:min(46vw,640px)!important;aspect-ratio:1;transform:translate(-50%,30%)!important;pointer-events:none;margin:0!important}
+#page-on .cream-foot::before,#page-off .cream-foot::before,#page-contact .cream-foot::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,rgba(45,45,45,0) 35%,rgba(45,45,45,.22))}
 @media (max-width:899px){
-  #page-on .cream-foot,#page-off .cream-foot{padding-bottom:0!important;display:flex!important;flex-direction:column!important}
-  #page-on .cream-foot > .quote,#page-off .cream-foot > .quote{order:0} #page-on .cream-foot > .cf-nav,#page-off .cream-foot > .cf-nav{order:1} #page-on .cream-foot > .cf-social,#page-off .cream-foot > .cf-social{order:2}
-  #page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball{order:3;position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;width:60vw!important;margin:26px auto calc(-30vw)!important;flex:0 0 auto;z-index:0}
-  #page-on .cream-foot > .cf-bar,#page-off .cream-foot > .cf-bar{order:4;margin-top:0!important;position:relative;z-index:2}
+  #page-on .cream-foot,#page-off .cream-foot,#page-contact .cream-foot{padding-bottom:0!important;display:flex!important;flex-direction:column!important}
+  #page-on .cream-foot > .quote,#page-off .cream-foot > .quote,#page-contact .cream-foot > .quote{order:0} #page-on .cream-foot > .cf-nav,#page-off .cream-foot > .cf-nav,#page-contact .cream-foot > .cf-nav{order:1} #page-on .cream-foot > .cf-social,#page-off .cream-foot > .cf-social,#page-contact .cream-foot > .cf-social{order:2}
+  #page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-contact .cream-foot > .cf-ball{order:3;position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;width:60vw!important;margin:26px auto calc(-30vw)!important;flex:0 0 auto;z-index:0}
+  #page-on .cream-foot > .cf-bar,#page-off .cream-foot > .cf-bar,#page-contact .cream-foot > .cf-bar{order:4;margin-top:0!important;position:relative;z-index:2}
 }
 </style>
 <style id="v274">
@@ -4107,6 +4107,7 @@ html.hdr-sc header::before{display:block!important}
       <a href="#top" data-es="Inicio" data-fr="Accueil">Home</a>
       <a href="#on" class="on" data-es="En pista" data-fr="Sur le court">On court</a>
       <a href="#off" data-es="Fuera de pista" data-fr="Hors du court">Off court</a>
+      <a href="#collab" data-es="Partners" data-fr="Partenaires">Partners</a>
       <a href="#contact" data-es="Contacto" data-fr="Contact">Contact</a>
     </nav>
     <p class="cf-social"><span data-es="Redes:" data-fr="Réseaux&#160;:">Social:</span>
@@ -4405,6 +4406,7 @@ html.hdr-sc header::before{display:block!important}
       <a href="#top" data-es="Inicio" data-fr="Accueil">Home</a>
       <a href="#on" data-es="En pista" data-fr="Sur le court">On court</a>
       <a href="#off" class="on" data-es="Fuera de pista" data-fr="Hors du court">Off court</a>
+      <a href="#collab" data-es="Partners" data-fr="Partenaires">Partners</a>
       <a href="#contact" data-es="Contacto" data-fr="Contact">Contact</a>
     </nav>
     <p class="cf-social"><span data-es="Redes:" data-fr="Réseaux&#160;:">Social:</span>
@@ -4447,11 +4449,12 @@ html.hdr-sc header::before{display:block!important}
     </form>
   </div>
 </section>
-  <section class="quote wrap"> <blockquote><span class="qm">&ldquo;</span><span data-es="Juega con propósito y sigue mejorando." data-fr="Joue avec un but et continue de progresser.">Play with purpose and keep getting better.</span><span class="qm">&rdquo;</span></blockquote> <p class="sig">Stefan Kabasaj</p> </section> <footer class="cream-foot ct-foot">
+  <section class="quote wrap"> <blockquote><span class="qm">&ldquo;</span><span data-es="Juega con propósito y sigue mejorando." data-fr="Joue avec un but et continue de progresser.">Play with purpose and keep getting better.</span><span class="qm">&rdquo;</span></blockquote> <p class="sig">Stefan Kabasaj</p> </section> <footer class="cream-foot">
     <nav class="cf-nav">
       <a href="#top" data-es="Inicio" data-fr="Accueil">Home</a>
       <a href="#on" data-es="En pista" data-fr="Sur le court">On court</a>
       <a href="#off" data-es="Fuera de pista" data-fr="Hors du court">Off court</a>
+      <a href="#collab" data-es="Partners" data-fr="Partenaires">Partners</a>
       <a href="#contact" class="on" data-es="Contacto" data-fr="Contact">Contact</a>
     </nav>
     <p class="cf-social"><span data-es="Redes:" data-fr="Réseaux&#160;:">Social:</span>
@@ -5610,7 +5613,9 @@ function navigate(href, label){
     showPage(target);
     if (target === 'home' && href !== '#top'){
       var el = document.querySelector(href);
-      if (el) scrollToEl(el, true);
+      if (el){ scrollToEl(el, true);
+        /* v279: posle promene strane raspored se jos slaze -- ponovo poravnaj na sekciju dok ne legne tacno */
+        [120, 400, 900, 1600].forEach(function(t){ setTimeout(function(){ if (currentPage !== 'home') return; if (lenis && lenis.resize) lenis.resize(); if (Math.abs(el.getBoundingClientRect().top) > 2) scrollToEl(el, true); }, t); }); }
     } else { scrollToTop(); }
     readScroll();
   }, true);
@@ -8920,7 +8925,7 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
 /* v261/v269: ista loptica u podnozju svake strane (On court, Off court, Contact); vrti se malo brze */
 (function(){
   var RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  [].forEach.call(document.querySelectorAll('#page-on .cream-foot, #page-off .cream-foot, #page-contact .ct-foot'), function(foot){
+  [].forEach.call(document.querySelectorAll('#page-on .cream-foot, #page-off .cream-foot, #page-contact .cream-foot'), function(foot){
     if (foot.querySelector(':scope > .cf-ball')) return;
     var wrap = document.createElement('div'); wrap.className = 'cf-ball'; wrap.setAttribute('aria-hidden', 'true');
     var cv = document.createElement('canvas'); wrap.appendChild(cv); foot.insertBefore(wrap, foot.firstChild);
