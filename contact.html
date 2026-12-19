@@ -83,8 +83,8 @@ html.glb-lock,html.glb-lock body{overflow:hidden!important}
 </style>
 <style>
 :root{
-  --royal:#2B5399;
-  --royal-2:#3260AD;
+  --royal:#213F74;
+  --royal-2:#264983;
   --cream:#FFFDF0;
   --ink:#02224C;
   --yellow:#EFFF44;
@@ -145,7 +145,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #trans.out{clip-path:inset(0 0 100% 0)}
 #trans .pre-name,#trans .pre-art,#trans .pre-pct{animation:none;opacity:1}
 #bgLayer{position:fixed;inset:0;z-index:0;background:
-  linear-gradient(to bottom,#182F58 0%,#1C3764 55%,#264681 100%)}
+  linear-gradient(to bottom,#182F58 0%,#1C3764 55%,#1D3562 100%)}
 #bgGrey{position:fixed;inset:0;z-index:0;opacity:0;pointer-events:none;background:
   radial-gradient(120% 90% at 50% 12%,#3A3A3C 0%,#2E2E30 45%,#232325 100%)}
 #bgLayer::after{content:"";position:absolute;inset:0;
@@ -427,7 +427,7 @@ img[data-img],.ring img{transform:scale(var(--z,1))}
 /* ==================== STRANICA ON COURT ==================== */
 #page-on{position:relative;z-index:3}
 .oc-hero{position:relative;height:100svh;min-height:560px;overflow:hidden;
-  background:linear-gradient(to bottom,#1C3764 0%,#1A3260 58%,#264681 100%)}
+  background:linear-gradient(to bottom,#1C3764 0%,#1A3260 58%,#1D3562 100%)}
 .oc-hero::before{content:"";position:absolute;inset:0;background-image:var(--gridimg);
   background-size:var(--gridsize);pointer-events:none}
 
@@ -558,7 +558,7 @@ img[data-img],.ring img{transform:scale(var(--z,1))}
   letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);opacity:.85}
 .lc-ph{position:absolute;inset:0;background:
   radial-gradient(90% 70% at 60% 25%,rgba(255,255,255,.16),transparent 65%),
-  linear-gradient(160deg,#2F55B6,#1E3A86)}
+  linear-gradient(160deg,#24418A,#172C66)}
 .lc::after{content:"";position:absolute;inset:0;z-index:1;
   background:linear-gradient(to bottom,rgba(6,18,50,.45),rgba(6,18,50,.05) 45%,rgba(6,18,50,.55))}
 .lc-name{position:relative;z-index:2;margin:0;display:grid;font-weight:700;
@@ -774,10 +774,10 @@ main{position:relative;z-index:3;background-color:transparent;
 /* vrh glavnog dela krece od sive iz naslovnog ekrana i lagano prelazi u plavo */
 .blue-wash{position:absolute;left:0;right:0;top:0;z-index:0;pointer-events:none;
   background-image:linear-gradient(to bottom,
-      rgba(43,83,153,0) 0,
-      rgba(43,83,153,.5) 26vh,
-      #2B5399 58vh,
-      #264985 100%),
+      rgba(33,63,116,0) 0,
+      rgba(33,63,116,.5) 26vh,
+      #213F74 58vh,
+      #1D3765 100%),
     var(--gridimg);
   background-size:auto, var(--gridsize)}
 main > section{position:relative;z-index:1}
@@ -1613,7 +1613,7 @@ html:has(#page-contact:not([hidden])),html:has(#page-contact:not([hidden])) body
 body:has(#page-contact:not([hidden])) #bgLayer,body:has(#page-contact:not([hidden])) .grid{opacity:0}
 /* ---- pozadina prelazi ivice ekrana: bez ravne plave trake kad se traka sa adresom pomeri ---- */
 #bgLayer,#bgGrey,.grid{top:-20vh;bottom:-20vh}
-html{background:#1B569F}
+html{background:#154179}
 
 /* ===================== CONTACT: MERE KAO KOD NJEGA ===================== */
 #page-contact{--u:calc(clamp(992px,100vw,2560px) / (1440 / 16));--h:calc(var(--u)*6);--p:calc(var(--u)*2)}
@@ -1704,8 +1704,8 @@ html{background:#1B569F}
   border:1px solid rgba(214,224,240,.32);border-radius:14px;
   background:
     radial-gradient(70% 90% at 82% 30%,rgba(190,200,218,.42),transparent 70%),
-    radial-gradient(60% 80% at 10% 85%,rgba(40,70,125,.55),transparent 70%),
-    linear-gradient(160deg,rgba(98,112,138,.78) 0%,rgba(62,82,118,.74) 45%,rgba(34,62,112,.78) 100%);
+    radial-gradient(60% 80% at 10% 85%,rgba(30,53,95,.55),transparent 70%),
+    linear-gradient(160deg,rgba(98,112,138,.78) 0%,rgba(62,82,118,.74) 45%,rgba(26,47,85,.78) 100%);
   -webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);
   box-shadow:0 30px 60px -20px rgba(8,24,60,.55),inset 0 1px 0 rgba(255,255,255,.18);
   padding:clamp(34px,4.2vw,64px) clamp(28px,4.4vw,72px) clamp(38px,4.4vw,64px)}
@@ -1736,9 +1736,9 @@ html.at-end,html.at-end body{background:var(--cream)}
 .lc-s1{background-color:#173F36;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
   linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),
   radial-gradient(70% 60% at 72% 58%,rgba(239,255,68,.16),transparent 70%),linear-gradient(160deg,#1E4D41,#0F2A24)}
-.lc-s2{background-color:#1A3C86;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+.lc-s2{background-color:#142E66;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
   linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),
-  radial-gradient(70% 60% at 30% 60%,rgba(140,180,255,.22),transparent 70%),linear-gradient(160deg,#2552B0,#132C66)}
+  radial-gradient(70% 60% at 30% 60%,rgba(140,180,255,.22),transparent 70%),linear-gradient(160deg,#1C3E86,#132C66)}
 .lc-s3{background-color:#0E2148;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
   linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),
   radial-gradient(70% 60% at 70% 60%,rgba(239,255,68,.12),transparent 70%),linear-gradient(160deg,#17306A,#0A1733)}
@@ -1804,7 +1804,7 @@ body:has(main[hidden]) #bgDark{opacity:0!important}
   padding-bottom:6px;border-bottom:3px solid var(--yellow);text-decoration:none}
 .hc-on{border:1px solid rgba(214,224,240,.32);
   background:radial-gradient(70% 90% at 82% 30%,rgba(190,200,218,.42),transparent 70%),
-    linear-gradient(160deg,rgba(98,112,138,.82),rgba(62,82,118,.8) 45%,rgba(34,62,112,.84));
+    linear-gradient(160deg,rgba(98,112,138,.82),rgba(62,82,118,.8) 45%,rgba(26,47,85,.84));
   box-shadow:0 30px 60px -20px rgba(8,24,60,.6),inset 0 1px 0 rgba(255,255,255,.18)}
 .hc-on p{color:#C9D5EA}
 .hc-off{border:1px solid rgba(255,255,255,.26);
@@ -2111,7 +2111,7 @@ header{padding-top:calc(var(--pad) + var(--st));padding-left:calc(var(--pad) + v
 
   /* ---------- nasledje (Family Legacy) ---------- */
   body #legacy{padding-top:92px!important;padding-bottom:70px!important;position:relative;z-index:2;
-    background-color:#264985!important;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)!important;background-size:22px 22px!important}
+    background-color:#1D3765!important;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)!important;background-size:22px 22px!important}
   body #legacy .wrap{padding-left:25px!important;padding-right:25px!important}
   body #legacy .lg-head{margin-bottom:46px!important}
   body #legacy .brack:not(.glass){border:0!important;border-top:1px solid #99B5CB!important;border-left:1px solid #99B5CB!important;
@@ -2315,7 +2315,7 @@ body .ring img{object-fit:cover}
 
   /* --- nasledje: plava, naslov u jednom redu sa zutom linijom, uvod u zagradi @ kolona 7, kartice 560x385 dijagonalno --- */
   body #legacy{position:relative;z-index:2;height:calc(1425 * var(--ru));min-height:900px;padding:calc(120 * var(--ru)) 0 0!important;overflow:hidden;box-sizing:border-box;
-    background-color:#264985!important;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)!important;
+    background-color:#1D3765!important;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)!important;
     background-size:calc(44 * var(--ru)) calc(44 * var(--ru))!important}
   body #legacy .wrap{padding:0 32px!important;max-width:none!important;margin:0!important}
   body #legacy .lg-head{display:flex!important;flex-direction:row!important;align-items:center;gap:calc(36 * var(--ru));margin:0!important}
@@ -2564,12 +2564,12 @@ body .pin-row .pin .lbl{left:16px!important;top:-22.5px!important;font-size:12px
 }
 
 /* REFERENCA 2 — boje pozadine izmerene na tsitsipas.com
-   naslov + On Court: tamnoplava #19315d (gore) .. #254882 (dole levo)
+   naslov + On Court: tamnoplava #19315d (gore) .. #1C3763 (dole levo)
    Off Court: tamna #353535 (levo) .. #0b0b0b (desno) .. crna dole
-   biografija/nasledje: svetlija plava #274d8b (gore) .. #315da8 (dole) */
-#bgLayer{background:linear-gradient(to bottom,#182F58 0%,#19315D 50%,#224072 100%)!important}
+   biografija/nasledje: svetlija plava #1E3B6A (gore) .. #254780 (dole) */
+#bgLayer{background:linear-gradient(to bottom,#182F58 0%,#19315D 50%,#1A3157 100%)!important}
 #bgLayer::after{background:radial-gradient(110% 80% at 50% 40%,transparent 60%,rgba(20,40,80,.12) 100%)!important}
-#bgDark{background:radial-gradient(90% 70% at 50% 0%,#264885 0%,#1B3462 55%,#19315D 100%)!important}
+#bgDark{background:radial-gradient(90% 70% at 50% 0%,#1D3765 0%,#1B3462 55%,#19315D 100%)!important}
 #bgGrey{background:radial-gradient(130% 120% at 0% 45%,#353535 0%,#1F1F1F 38%,#0B0B0B 78%)!important}
 body{background:#1C3764}
 
@@ -2853,7 +2853,7 @@ main > .cream-foot > .cf-pins{display:none}
 /* v95: mekan izlaz scene u sledecu sekciju */
 .rl{-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 10svh,#000 34svh);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 10svh,#000 34svh)}
 @media(max-width:860px){.rl{margin-top:-34svh}}
-.rl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38svh;pointer-events:none;z-index:1;background:linear-gradient(to bottom,rgba(38,70,129,0) 0%,rgba(96,74,104,.28) 22%,rgba(60,72,118,.55) 48%,rgba(40,67,118,.88) 76%,rgb(36,64,113) 100%)}
+.rl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38svh;pointer-events:none;z-index:1;background:linear-gradient(to bottom,rgba(29,53,98,0) 0%,rgba(96,74,104,.28) 22%,rgba(60,72,118,.55) 48%,rgba(30,51,90,.88) 76%,rgb(27,49,86) 100%)}
 
 /* v96: fotografije se vide cele (bez sečenja); istaknute na vrhu */
 #oc-gallery .gal-feat{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:clamp(8px,1.4vw,18px);align-items:start;margin-top:clamp(18px,3vw,36px)}
@@ -2873,7 +2873,7 @@ main > .cream-foot > .cf-pins{display:none}
 /* v99: prelazi kao na referenci — tamno -> plavo (svetlije dole) -> krem */
 body #legacy::before,body #legacy::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:-1}
 body #legacy::before{top:0;bottom:0;background:
-  linear-gradient(to bottom,rgba(74,112,176,0) 30%,rgba(74,112,176,.38) 70%,rgba(80,120,186,.6) 100%)}
+  linear-gradient(to bottom,rgba(56,85,134,0) 30%,rgba(56,85,134,.38) 70%,rgba(80,120,186,.6) 100%)}
 body #legacy::after{bottom:0;height:30svh;background:linear-gradient(rgba(2,34,76,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(2,34,76,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,253,240,0) 0,rgba(153,181,203,.16) 22%,rgba(153,181,203,.5) 52%,rgba(208,225,240,.82) 76%,rgba(246,247,240,.96) 92%,#FFFDF0 100%);background-size:calc(44 * var(--ru)) calc(44 * var(--ru)),calc(44 * var(--ru)) calc(44 * var(--ru)),auto;background-position:0 100%,0 100%,0 0}
 
 /* v100: aparat -> laptop, scena vezana za skrol */
@@ -3156,12 +3156,12 @@ body #legacy::after{background-size:var(--lgS,22px) var(--lgS,22px),var(--lgS,22
 #dkShrink{position:fixed;inset:0;z-index:0;pointer-events:none;display:none;will-change:clip-path;
   background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),radial-gradient(130% 120% at 0% 45%,#353535 0%,#1F1F1F 38%,#0B0B0B 78%);background-size:22px 22px,22px 22px,auto}
 @media (min-width:1024px){
-  body.page-home .blue-wash{background-image:linear-gradient(to bottom,rgba(45,83,152,0) 0,#2D5398 45vh,#264985 100%),var(--gridimg)!important}
+  body.page-home .blue-wash{background-image:linear-gradient(to bottom,rgba(34,63,116,0) 0,#223F74 45vh,#1D3765 100%),var(--gridimg)!important}
   body #legacy::after{display:none!important}
 }
 /* v224: i na telefonu/tabletu kao kod njega -- plava sekcija nailazi preko tamne sa cistom ivicom, krem preko plave sa cistom ivicom */
 @media (max-width:1023px){
-  body.page-home .blue-wash{background-image:linear-gradient(to bottom,#2D5398 0,#264985 100%),var(--gridimg)!important}
+  body.page-home .blue-wash{background-image:linear-gradient(to bottom,#223F74 0,#1D3765 100%),var(--gridimg)!important}
   body #legacy::after{display:none!important}
 }
 
@@ -3243,18 +3243,18 @@ body.subpg header .logo{opacity:1!important;transform:none!important;pointer-eve
 }
 </style>
 <style id="v249">
-/* v249: ista plava kao kod njega svuda -- naslovi tamnoplavi (#19315D), sve plave sekcije ispod njegova svetlija plava (#2D5398 -> #264985), sa istim kockicama */
+/* v249: ista plava kao kod njega svuda -- naslovi tamnoplavi (#19315D), sve plave sekcije ispod njegova svetlija plava (#223F74 -> #1D3765), sa istim kockicama */
 body #page-on #oc-status, body #page-on #oc-words, body #page-on #oc-gallery, body #page-off #off-oncourt{
-  background-color:#294E8E!important;
-  background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(180deg,#2D5398 0%,#264985 100%)!important;
+  background-color:#1F3B6C!important;
+  background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(180deg,#223F74 0%,#1D3765 100%)!important;
   background-size:16px 16px,16px 16px,auto!important}
 </style>
 <style id="v250">
 /* v250: jedna ista svetlija plava svuda -- i na pocetnim ekranima (umesto tamnoplave) */
-#bgLayer,#bgDark{background:linear-gradient(to bottom,#2D5398 0%,#294E8E 50%,#264985 100%)!important}
+#bgLayer,#bgDark{background:linear-gradient(to bottom,#223F74 0%,#1F3B6C 50%,#1D3765 100%)!important}
 #bgLayer::after{background:none!important}
-body{background:#294E8E!important}
-.oc-hero{background:linear-gradient(to bottom,#2D5398 0%,#294E8E 58%,#264985 100%)!important}
+body{background:#1F3B6C!important}
+.oc-hero{background:linear-gradient(to bottom,#223F74 0%,#1F3B6C 58%,#1D3765 100%)!important}
 </style>
 <style id="v251">
 /* v251: nova galerija -- prirodno klizanje prstom/misem (bez kopija slika), slike se nikad ne gube; uvecani prikaz preko celog ekrana */
@@ -3341,9 +3341,9 @@ html.gxl-lock,html.gxl-lock body{overflow:hidden!important}
 @media (hover:hover){#oc-gallery .gx-s:hover figcaption{color:#FFFDF0}}
 </style>
 <style id="v272">
-/* v272: nijansa plave kao kod njega (#2D5398 -> #264985). Kvadratici: plavi i tamni sloj ispod sekcija na pocetnoj imali su svoju mrezu ISPOD boje -- samo je redosled okrenut (mreza iznad boje), bez dodatne mreze, pa nema dupliranja */
-@media (min-width:1024px){ body.page-home .blue-wash{background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(45,83,152,0) 0,#2D5398 45vh,#264985 100%)!important;background-size:var(--G,16px) var(--G,16px),var(--G,16px) var(--G,16px),auto!important} }
-@media (max-width:1023px){ body.page-home .blue-wash{background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(to bottom,#2D5398 0,#264985 100%)!important;background-size:var(--G,16px) var(--G,16px),var(--G,16px) var(--G,16px),auto!important} }
+/* v272: nijansa plave kao kod njega (#223F74 -> #1D3765). Kvadratici: plavi i tamni sloj ispod sekcija na pocetnoj imali su svoju mrezu ISPOD boje -- samo je redosled okrenut (mreza iznad boje), bez dodatne mreze, pa nema dupliranja */
+@media (min-width:1024px){ body.page-home .blue-wash{background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(34,63,116,0) 0,#223F74 45vh,#1D3765 100%)!important;background-size:var(--G,16px) var(--G,16px),var(--G,16px) var(--G,16px),auto!important} }
+@media (max-width:1023px){ body.page-home .blue-wash{background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(to bottom,#223F74 0,#1D3765 100%)!important;background-size:var(--G,16px) var(--G,16px),var(--G,16px) var(--G,16px),auto!important} }
 #greyWash{background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(rgba(42,42,45,0) 0,rgba(42,42,45,.55) 38vh,#2B2B2D 78vh,#232325 100%)!important;background-size:var(--G,16px) var(--G,16px),var(--G,16px) var(--G,16px),auto!important}
 </style>
 <style id="v261">
@@ -3736,8 +3736,8 @@ html.hdr-sc header::before{display:block!important}
       <article class="lc right" data-open="false">
         <div class="lc-img lc-art lc-s2"><svg class="lc-scene" viewBox="0 0 560 385" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
-<linearGradient id="c2bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070F2B"/><stop offset=".5" stop-color="#14297A"/><stop offset="1" stop-color="#2A5BC8"/></linearGradient>
-<linearGradient id="c2court" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F62CC"/><stop offset="1" stop-color="#173A94"/></linearGradient>
+<linearGradient id="c2bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070F2B"/><stop offset=".5" stop-color="#14297A"/><stop offset="1" stop-color="#204598"/></linearGradient>
+<linearGradient id="c2court" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#244A9B"/><stop offset="1" stop-color="#112C70"/></linearGradient>
 <linearGradient id="c2beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8F0FF" stop-opacity=".55"/><stop offset="1" stop-color="#E8F0FF" stop-opacity="0"/></linearGradient>
 <radialGradient id="c2ball" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#F6FF8A"/><stop offset="1" stop-color="#B8D31E"/></radialGradient>
 <linearGradient id="c2stand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050B22"/><stop offset="1" stop-color="#0B1642"/></linearGradient>
@@ -3779,7 +3779,7 @@ html.hdr-sc header::before{display:block!important}
       <article class="lc" data-open="false">
         <div class="lc-img lc-art lc-s3"><svg class="lc-scene" viewBox="0 0 560 385" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
-<linearGradient id="c3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#091534"/><stop offset=".6" stop-color="#2A3F86"/><stop offset="1" stop-color="#E69A5E"/></linearGradient>
+<linearGradient id="c3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#091534"/><stop offset=".6" stop-color="#203066"/><stop offset="1" stop-color="#E69A5E"/></linearGradient>
 <radialGradient id="c3sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2FF7A"/><stop offset=".4" stop-color="#EFFF44" stop-opacity=".55"/><stop offset="1" stop-color="#EFFF44" stop-opacity="0"/></radialGradient>
 <linearGradient id="c3road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2B63"/><stop offset="1" stop-color="#0A1533"/></linearGradient>
 <radialGradient id="c3ball" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#F6FF8A"/><stop offset="1" stop-color="#B8D31E"/></radialGradient>
@@ -4173,7 +4173,7 @@ html.hdr-sc header::before{display:block!important}
               <stop offset="1" stop-color="#060B14"/>
             </linearGradient>
             <linearGradient id="lPhoto2" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#2E63A8"/><stop offset=".42" stop-color="#8E6FA0"/>
+              <stop offset="0" stop-color="#234B80"/><stop offset=".42" stop-color="#8E6FA0"/>
               <stop offset=".62" stop-color="#E2915A"/><stop offset=".78" stop-color="#F2C063"/>
               <stop offset="1" stop-color="#2A3550"/>
             </linearGradient>
