@@ -7722,7 +7722,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
   var q = 0, full = true, DYN = null;
   /* v232: tokom skrola se pomeraju samo mreze unutar fiksnih/lepljivih elemenata; ostale se racunaju samo kad se raspored promeni */
   function isDyn(el){ for (var e = el; e && e !== document.body; e = e.parentElement){ var p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky') return true; } return false; }
-  function upd(){ q = 0; var L = full || !DYN ? T : DYN; full = false; if (!DYN) DYN = T.filter(isDyn);
+  function upd(){ q = 0; /* v277: svaki put se racunaju sve mreze -- sekcije koje JS pomeri (npr. sivi preliv) ostaju poklopljene, bez duple linije */ var L = T.filter(function(el){ return el.isConnected; }); full = false; if (!DYN) DYN = T.filter(isDyn);
     var sx = scrollX, sy = scrollY, R = L.map(function(el){ return el.getBoundingClientRect(); });
     L.forEach(function(el, i){
       /* v232: fiksna mreza preko celog ekrana se pomera transformacijom (bez ponovnog iscrtavanja), ne pozicijom pozadine */
@@ -7732,14 +7732,15 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
           var hh = Math.max(document.body.offsetHeight, innerHeight) + 'px'; if (gs.height !== hh) gs.setProperty('height', hh, 'important'); return; }
         if (el._mob){ el._mob = 0; ['position', 'top', 'bottom', 'height'].forEach(function(k){ el.style.removeProperty(k); }); el._t0 = null; }
         if (el._t0 == null){ el._t0 = parseFloat(getComputedStyle(el).top) || 0; el.style.setProperty('--gx', '0px'); el.style.setProperty('--gy', '0px'); el.style.willChange = 'transform'; }
-        var ty = -(((el._t0 + sy) % G) + G) % G, tv = 'translate3d(0,' + sp(ty).toFixed(3) + 'px,0)'; if (el._tv !== tv){ el._tv = tv; el.style.transform = tv; } return; }
+        var ty = -(((el._t0 + sy) % G) + G) % G, tv = 'translate3d(0,' + ty.toFixed(3) + 'px,0)'; if (el._tv !== tv){ el._tv = tv; el.style.transform = tv; } return; }
       var x = -(((R[i].left + sx) % G) + G) % G, y = -(((R[i].top + sy) % G) + G) % G;
-      x = sp(x).toFixed(3) + 'px'; y = sp(y).toFixed(3) + 'px';
+      x = x.toFixed(3) + 'px'; y = y.toFixed(3) + 'px';
       if (el._gx !== x){ el._gx = x; el.style.setProperty('--gx', x); } if (el._gy !== y){ el._gy = y; el.style.setProperty('--gy', y); } }); }
   function req(){ if (!q) q = requestAnimationFrame(upd); }
   function reqAll(){ var g = gsz(); if (Math.abs(g - G) > .01){ G = g; document.documentElement.style.setProperty('--G', G.toFixed(3) + 'px'); } full = true; T.forEach(function(el){ el._t0 = null; }); req(); }
   addEventListener('scroll', req, {passive:true}); addEventListener('resize', reqAll); addEventListener('hashchange', function(){ setTimeout(reqAll, 50); setTimeout(reqAll, 600); });
   if ('ResizeObserver' in window) new ResizeObserver(reqAll).observe(document.body);
+  setInterval(function(){ if (!document.hidden) req(); }, 700);
   if (document.readyState === 'complete') init(); else addEventListener('load', init);
 })();
 </script>
