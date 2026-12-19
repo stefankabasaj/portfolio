@@ -7696,7 +7696,9 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 /* v212: jedna mreza sitnih kvadratica (22px) preko celog sajta, poravnata na stranicu, da prelazi izmedju sekcija budu neprimetni */
 (function(){
   /* v247: velicina kvadratica kao kod njega -- 16px na 1440 i na 375, raste i pada sa sirinom ekrana; linije njegovih boja */
-  function gsz(){ var w = innerWidth; return w >= 992 ? Math.min(Math.max(w, 992), 2560) / 90 : (w < 480 ? Math.min(Math.max(w, 320), 479) / 23.4375 : w / 48); }
+  function gsz(){ var w = innerWidth, d = window.devicePixelRatio || 1, g = gsz0(w); /* v275: velicina kvadrata tacno na piksele ekrana -- inace se slojevi mreze razilaze i linije se dupliraju */ return Math.max(2, Math.round(g * d)) / d; }
+  function sp(v){ var d = window.devicePixelRatio || 1; return Math.round(v * d) / d; }
+  function gsz0(w){ return w >= 992 ? Math.min(Math.max(w, 992), 2560) / 90 : (w < 480 ? Math.min(Math.max(w, 320), 479) / 23.4375 : w / 48); }
   var G = gsz(), RX = /linear-gradient\((?:90deg, )?rgba?\([^)]*\) 1px, (?:transparent|rgba\(0, 0, 0, 0\)) 1px\)/;
   function his(l){ var m = /rgba?\((\d+), (\d+), (\d+)/.exec(l), light = m && (+m[1] + +m[2] + +m[3]) > 380, c = light ? 'rgba(255, 253, 240, 0.05)' : 'rgba(91, 90, 90, 0.1)';
     return 'linear-gradient(' + (l.indexOf('90deg') > 0 ? '90deg, ' : '') + c + ' 1px, rgba(0, 0, 0, 0) 1px)'; }
@@ -7724,9 +7726,9 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     L.forEach(function(el, i){
       /* v232: fiksna mreza preko celog ekrana se pomera transformacijom (bez ponovnog iscrtavanja), ne pozicijom pozadine */
       if (el.classList.contains('grid') && !el.children.length){ if (el._t0 == null){ el._t0 = parseFloat(getComputedStyle(el).top) || 0; el.style.setProperty('--gx', '0px'); el.style.setProperty('--gy', '0px'); el.style.willChange = 'transform'; }
-        var ty = -(((el._t0 + sy) % G) + G) % G, tv = 'translate3d(0,' + ty.toFixed(1) + 'px,0)'; if (el._tv !== tv){ el._tv = tv; el.style.transform = tv; } return; }
+        var ty = -(((el._t0 + sy) % G) + G) % G, tv = 'translate3d(0,' + sp(ty).toFixed(3) + 'px,0)'; if (el._tv !== tv){ el._tv = tv; el.style.transform = tv; } return; }
       var x = -(((R[i].left + sx) % G) + G) % G, y = -(((R[i].top + sy) % G) + G) % G;
-      x = x.toFixed(1) + 'px'; y = y.toFixed(1) + 'px';
+      x = sp(x).toFixed(3) + 'px'; y = sp(y).toFixed(3) + 'px';
       if (el._gx !== x){ el._gx = x; el.style.setProperty('--gx', x); } if (el._gy !== y){ el._gy = y; el.style.setProperty('--gy', y); } }); }
   function req(){ if (!q) q = requestAnimationFrame(upd); }
   function reqAll(){ var g = gsz(); if (Math.abs(g - G) > .01){ G = g; document.documentElement.style.setProperty('--G', G.toFixed(3) + 'px'); } full = true; T.forEach(function(el){ el._t0 = null; }); req(); }
