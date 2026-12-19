@@ -3582,6 +3582,10 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 #oc-racket .rk-bottle .rk-cs{left:-40%;right:-40%;bottom:-6%;height:12%}
 </style>
 
+<style id="v296">
+#oc-racket .rk-bottle{left:1%!important;top:6%!important;height:80%!important}
+@media(max-width:899px){#oc-racket .rk-bottle{left:5%!important;top:16%!important;height:80%!important}#oc-racket .rk-bag{left:27%!important;width:73%!important}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/contact#webpage","url":"https://www.stefkabasaj.com/contact","name":"Contact | Stefan Kabasaj — Coaching & Hitting Partner","description":"Get in touch with Stefan Kabasaj about private coaching, hitting partner work, tournament travel (ATP / ITF), college tennis or media.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://www.stefkabasaj.com/contact"}]}}</script>
 </head>
 <body class="lock">
@@ -8115,13 +8119,13 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     var r=sec.getBoundingClientRect(), H=sec.offsetHeight-innerHeight; if(H<=0) return;
     var p=cl(-r.top,0,H), t=performance.now()/1000, m=innerWidth<900;
     var a=ez(cl(p,0,.2)), b=ez(cl(p,.5,.68)), k=ez(cl(p,.56,.8));
-    var x=(1-a)*70 + k*(m?-30:-26), y=(1-a)*8 + k*(m?6:1) + Math.sin(t*1.1)*.4*(1-k);
+    var x=(1-a)*70 + k*(m?-20:-26), y=(1-a)*8 + k*(m?6:1) + Math.sin(t*1.1)*.4*(1-k);
     var rot=(1-a)*38 - 6*a + k*(-62), sc=.82+.18*a - k*(m?.44:.5), ry=(1-a)*28;
     obj.style.transform='translate3d('+x.toFixed(2)+'vw,'+y.toFixed(2)+'vh,0) perspective(1400px) rotateY('+ry.toFixed(2)+'deg) rotate('+rot.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
     obj.style.opacity=Math.min(1,a*1.6).toFixed(3);
     var by=(1-b)*70, bs=.9+.1*b;
     bag.style.transform='translate3d(0,'+by.toFixed(2)+'vh,0) scale('+bs.toFixed(3)+')'; bag.style.opacity=b.toFixed(3);
-    var w=ez(cl(p,.58,.76)); btl.style.transform='translate3d('+((1-w)*14).toFixed(2)+'vw,'+((1-w)*40).toFixed(2)+'vh,0) rotate('+((1-w)*14).toFixed(2)+'deg)'; btl.style.opacity=w.toFixed(3);
+    var w=ez(cl(p,.58,.76)); btl.style.transform='translate3d('+((1-w)*-14).toFixed(2)+'vw,'+((1-w)*40).toFixed(2)+'vh,0) rotate('+((1-w)*-14).toFixed(2)+'deg)'; btl.style.opacity=w.toFixed(3);
     sh.style.opacity=(a*.9).toFixed(3); sh.style.transform='translate3d('+((1-a)*42).toFixed(2)+'vw,'+(b*(m?6:10)).toFixed(2)+'vh,0) scaleX('+(.7+.3*a-.1*b).toFixed(3)+')';
     var T=[.22,.27,.32,.37];
     for(var i=0;i<tags.length;i++) tags[i].classList.toggle('on', p>T[i] && p<.5);
