@@ -3566,14 +3566,26 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 #oc-racket .rk-obj{z-index:4}
 #oc-racket .rk-cap2{position:absolute;left:0;right:0;bottom:clamp(40px,7vh,80px);text-align:right;margin:0 auto;width:min(92vw,1180px);font-size:clamp(15px,1.3vw,19px);color:#FFFDF0;opacity:0;transition:opacity .6s}
 #oc-racket .rk-cap2.on{opacity:1}
-@media(max-width:899px){#oc-racket .rk-cap2{text-align:left}#oc-racket{height:340vh}#oc-racket .rk-bag{left:16%;width:76%;top:2%}}
+@media(max-width:899px){#oc-racket .rk-cap2{text-align:left}#oc-racket{height:340vh}#oc-racket .rk-bag{left:2%;width:80%;top:-2%}}
 @media (prefers-reduced-motion:reduce){#oc-racket{height:auto}#oc-racket .rk-bag{position:relative;left:auto;top:auto;margin:60px auto 0;opacity:1}#oc-racket .rk-cap2{opacity:1;position:relative;bottom:auto;margin-top:30px}}
 </style>
 <style id="v292">
-#oc-racket .rk-bottle{position:absolute;left:86%;top:-6%;height:96%;aspect-ratio:260/900;z-index:5;opacity:0;will-change:transform,opacity}
+#oc-racket .rk-bottle{position:absolute;left:86%;top:-10%;height:96%;aspect-ratio:260/900;z-index:5;opacity:0;will-change:transform,opacity}
 #oc-racket .rk-bottle img{width:100%;height:100%;display:block;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
-@media(max-width:899px){#oc-racket .rk-bottle{left:90%;top:-22%;height:112%}}
+@media(max-width:899px){#oc-racket .rk-bottle{left:84%;top:-8%;height:112%}}
 @media (prefers-reduced-motion:reduce){#oc-racket .rk-bottle{opacity:1}}
+</style>
+<style id="v293">
+/* v293: zajednicko tlo, veca i zbijenija kompozicija na telefonu */
+#oc-racket .rk-floor{position:absolute;left:-4%;right:-4%;top:84%;height:30%;z-index:1;pointer-events:none;opacity:0;will-change:opacity;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(4,10,24,.55),rgba(4,10,24,0) 70%)}
+#oc-racket .rk-cap2{font-size:clamp(16px,1.4vw,20px);letter-spacing:.01em}
+@media(max-width:899px){
+ #oc-racket .rk-stage{width:88vw;margin:2vh auto 0!important;left:0;right:0}
+ #oc-racket .rk-head{top:clamp(100px,14vh,130px)}
+ #oc-racket .rk-floor{top:92%;height:40%}
+ #oc-racket .rk-cap2{bottom:auto;top:calc(50% + 44vw);text-align:center}
+}
 </style>
 </head>
 <body class="lock">
@@ -4018,7 +4030,7 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
         <span class="d1 b" data-es="en la mano" data-fr="en main">In hand</span><span class="d2 b" aria-hidden="true" data-es="en la mano" data-fr="en main">In hand</span>
       </h2>
       <div class="rk-stage">
-        <div class="rk-shadow" aria-hidden="true"></div>
+        <div class="rk-shadow" aria-hidden="true"></div><div class="rk-floor" aria-hidden="true"></div>
         <div class="rk-obj">
           <img class="rk-img" data-img="RK1" width="1600" height="596" decoding="async" loading="lazy" alt="Stefan Kabasaj's Yonex racket with yellow strings and a blue overgrip">
           <span class="rk-tag t-str" style="left:22.4%;top:49.3%"><i></i><em data-es="Cordaje amarillo" data-fr="Cordage jaune">Yellow strings</em></span>
@@ -9000,7 +9012,7 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
 (function(){
   var sec=document.getElementById('oc-racket'); if(!sec) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var obj=sec.querySelector('.rk-obj'), sh=sec.querySelector('.rk-shadow'), tags=sec.querySelectorAll('.rk-obj .rk-tag'), cap=sec.querySelector('.rk-cap'), cap2=sec.querySelector('.rk-cap2'), bag=sec.querySelector('.rk-bag'), btl=sec.querySelector('.rk-bottle'), ntag=null;
+  var obj=sec.querySelector('.rk-obj'), sh=sec.querySelector('.rk-shadow'), tags=sec.querySelectorAll('.rk-obj .rk-tag'), cap=sec.querySelector('.rk-cap'), cap2=sec.querySelector('.rk-cap2'), bag=sec.querySelector('.rk-bag'), btl=sec.querySelector('.rk-bottle'), flr=sec.querySelector('.rk-floor'), ntag=null;
   function cl(x,a,b){return Math.max(0,Math.min(1,(x-a)/(b-a)))}
   function ez(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
   var on=false, raf=0;
@@ -9009,13 +9021,13 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
     var r=sec.getBoundingClientRect(), H=sec.offsetHeight-innerHeight; if(H<=0) return;
     var p=cl(-r.top,0,H), t=performance.now()/1000, m=innerWidth<900;
     var a=ez(cl(p,0,.2)), b=ez(cl(p,.5,.68)), k=ez(cl(p,.56,.8));
-    var x=(1-a)*70 + k*(m?-30:-26), y=(1-a)*8 + k*(m?6:1) + Math.sin(t*1.1)*.4*(1-k);
-    var rot=(1-a)*38 - 6*a + k*(-62), sc=.82+.18*a - k*(m?.44:.5), ry=(1-a)*28;
+    var x=(1-a)*70 + k*(m?-2:-26), y=(1-a)*8 + k*(m?14:1) + Math.sin(t*1.1)*.4*(1-k);
+    var rot=(1-a)*38 - 6*a + k*(m?4:-62), sc=.82+.18*a - k*(m?.26:.5), ry=(1-a)*28;
     obj.style.transform='translate3d('+x.toFixed(2)+'vw,'+y.toFixed(2)+'vh,0) perspective(1400px) rotateY('+ry.toFixed(2)+'deg) rotate('+rot.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
     obj.style.opacity=Math.min(1,a*1.6).toFixed(3);
     var by=(1-b)*70, bs=.9+.1*b;
     bag.style.transform='translate3d(0,'+by.toFixed(2)+'vh,0) scale('+bs.toFixed(3)+')'; bag.style.opacity=b.toFixed(3);
-    var w=ez(cl(p,.58,.76)); btl.style.transform='translate3d('+((1-w)*14).toFixed(2)+'vw,'+((1-w)*40).toFixed(2)+'vh,0) rotate('+((1-w)*14).toFixed(2)+'deg)'; btl.style.opacity=w.toFixed(3);
+    var w=ez(cl(p,.58,.76)); btl.style.transform='translate3d('+((1-w)*14).toFixed(2)+'vw,'+((1-w)*40).toFixed(2)+'vh,0) rotate('+((1-w)*14).toFixed(2)+'deg)'; btl.style.opacity=w.toFixed(3); flr.style.opacity=b.toFixed(3);
     sh.style.opacity=(a*.9).toFixed(3); sh.style.transform='translate3d('+((1-a)*42).toFixed(2)+'vw,'+(b*(m?6:10)).toFixed(2)+'vh,0) scaleX('+(.7+.3*a-.1*b).toFixed(3)+')';
     var T=[.22,.27,.32,.37];
     for(var i=0;i<tags.length;i++) tags[i].classList.toggle('on', p>T[i] && p<.5);
