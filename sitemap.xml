@@ -2,12 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.stefkabasaj.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://www.stefkabasaj.com/img/GU1-b43c6314.webp</image:loc></image:image>
     <image:image><image:loc>https://www.stefkabasaj.com/img/HB1-eea20631.webp</image:loc></image:image>
     <image:image><image:loc>https://www.stefkabasaj.com/img/PR1-80f0d2ee.webp</image:loc></image:image>
     <image:image><image:loc>https://www.stefkabasaj.com/img/PR2-49fe146d.webp</image:loc></image:image>
     <image:image><image:loc>https://www.stefkabasaj.com/img/PR3-93765f92.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.stefkabasaj.com/img/RB1-083b54b1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.stefkabasaj.com/img/RM1-bfe98a52.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.stefkabasaj.com/img/RS1-f3dc3f9a.webp</image:loc></image:image>
     <image:image><image:loc>https://www.stefkabasaj.com/img/SK1-bc78a571.webp</image:loc></image:image>
     <image:image><image:loc>https://www.stefkabasaj.com/img/TR1-6b383f67.webp</image:loc></image:image>
     <image:image><image:loc>https://www.stefkabasaj.com/img/TR2-12982a35.webp</image:loc></image:image>
@@ -16,7 +19,7 @@
   </url>
   <url>
     <loc>https://www.stefkabasaj.com/on-court</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://www.stefkabasaj.com/img/BL1-5435a750.webp</image:loc></image:image>
     <image:image><image:loc>https://www.stefkabasaj.com/img/BW1-0f489813.webp</image:loc></image:image>
     <image:image><image:loc>https://www.stefkabasaj.com/img/CL1-db9efde1.webp</image:loc></image:image>
@@ -67,12 +70,12 @@
   </url>
   <url>
     <loc>https://www.stefkabasaj.com/off-court</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://www.stefkabasaj.com/img/FR1-38e3f0f5.webp</image:loc></image:image>
     <image:image><image:loc>https://www.stefkabasaj.com/img/MC1-32b1c1ad.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.stefkabasaj.com/contact</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>
