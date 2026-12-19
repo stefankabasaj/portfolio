@@ -7704,6 +7704,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 (function(){
   /* v247: velicina kvadratica kao kod njega -- 16px na 1440 i na 375, raste i pada sa sirinom ekrana; linije njegovih boja */
   function gsz(){ var w = innerWidth, d = window.devicePixelRatio || 1, g = gsz0(w); /* v275: velicina kvadrata tacno na piksele ekrana -- inace se slojevi mreze razilaze i linije se dupliraju */ return Math.max(2, Math.round(g * d)) / d; }
+  var PK = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 0 : .35;
   function MOB(){ return true; } /* v280: mreza je deo stranice i skroluje se zajedno sa sadrzajem na svim ekranima (kao kod njega) */
   function sp(v){ var d = window.devicePixelRatio || 1; return Math.round(v * d) / d; }
   function gsz0(w){ return w >= 992 ? Math.min(Math.max(w, 992), 2560) / 90 : (w < 480 ? Math.min(Math.max(w, 320), 479) / 23.4375 : w / 48); }
@@ -7736,11 +7737,12 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
       if (el.classList.contains('grid') && !el.children.length){
         /* v276: na telefonu/tabletu mreza ide zajedno sa stranicom (bez JS pomeranja koje kasni pri skrolu prstom) -- uvek poklopljena sa mrezama sekcija */
         if (MOB()){ var gs = el.style; if (!el._mob){ el._mob = 1; gs.setProperty('position', 'absolute', 'important'); gs.setProperty('top', '0px', 'important'); gs.setProperty('bottom', 'auto', 'important'); gs.transform = 'none'; el._tv = ''; gs.willChange = 'auto'; gs.setProperty('--gx', '0px'); gs.setProperty('--gy', '0px'); }
-          var hh = Math.max(document.body.offsetHeight, innerHeight) + 'px'; if (gs.height !== hh) gs.setProperty('height', hh, 'important'); return; }
+          var hh = Math.max(document.body.offsetHeight, innerHeight) + 'px'; if (gs.height !== hh) gs.setProperty('height', hh, 'important'); }
+        else {
         if (el._mob){ el._mob = 0; ['position', 'top', 'bottom', 'height'].forEach(function(k){ el.style.removeProperty(k); }); el._t0 = null; }
         if (el._t0 == null){ el._t0 = parseFloat(getComputedStyle(el).top) || 0; el.style.setProperty('--gx', '0px'); el.style.setProperty('--gy', '0px'); el.style.willChange = 'transform'; }
-        var ty = -(((el._t0 + sy) % G) + G) % G, tv = 'translate3d(0,' + ty.toFixed(3) + 'px,0)'; if (el._tv !== tv){ el._tv = tv; el.style.transform = tv; } return; }
-      var x = -(((R[i].left + sx) % G) + G) % G, y = -(((R[i].top + sy) % G) + G) % G;
+        var ty = -(((el._t0 + sy) % G) + G) % G, tv = 'translate3d(0,' + ty.toFixed(3) + 'px,0)'; if (el._tv !== tv){ el._tv = tv; el.style.transform = tv; } return; } }
+      /* v281: kockice u pozadini idu lagano sporije od sadrzaja (kao kod njega) -- sve mreze istom brzinom, pa se nikad ne razilaze */ var x = -(((R[i].left + sx) % G) + G) % G, y = -(((R[i].top + sy * (1 - PK)) % G) + G) % G;
       x = x.toFixed(3) + 'px'; y = y.toFixed(3) + 'px';
       if (el._gx !== x){ el._gx = x; el.style.setProperty('--gx', x); } if (el._gy !== y){ el._gy = y; el.style.setProperty('--gy', y); } }); }
   function req(){ if (!q) q = requestAnimationFrame(upd); }
