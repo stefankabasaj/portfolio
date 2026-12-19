@@ -3600,6 +3600,7 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 #off-studio .st-lap .lap-notch{position:absolute;left:46.63%;top:3.08%;width:6.79%;height:2.3%;z-index:2;background:#0b0b0c;border-radius:0 0 6px 6px;pointer-events:none}
 #off-studio .st-lap{-webkit-box-reflect:none!important;aspect-ratio:540/348}
 #off-studio .st-lap .lap-ui > svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+@media(max-width:899px){#off-studio .cam-svg{transform:scale(.82);transform-origin:50% 55%}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/on-court#webpage","url":"https://www.stefkabasaj.com/on-court","name":"On Court — Results, College Tennis & Coaching | Stefan Kabasaj","description":"Stefan Kabasaj on court: junior results in Serbia, NCAA Division I college tennis in the US, and the players he coaches and travels with on tour.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"On Court","item":"https://www.stefkabasaj.com/on-court"}]}}</script>
 </head>
@@ -4204,14 +4205,16 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
         </defs>
         <!-- v207: kamera je fotorealistican render (sopstveni model, Cycles); preko nje samo pokretni delovi -->
         <g class="cam-shake">
-          <image href="static/4e9da5682fa89b54e0067275c0eb2a71a7bbd590.webp" x="-92.0" y="2.2" width="613.3" height="398.6" preserveAspectRatio="none"/>
-          <ellipse class="cam-shutter" cx="360.9" cy="80.7" rx="6" ry="2.2" fill="url(#cShut)" opacity=".55"/>
-          <circle class="cam-lamp" cx="136.3" cy="251.4" r="3.2" fill="#FF7A3D" style="mix-blend-mode:screen"/>
+          <image class="cam-photo" href="static/69020da71af6f018f37d1d90e367be4aa0c98d90.webp" x="30.7" y="-24.2" width="407.0" height="402.8" preserveAspectRatio="none"/>
+          <ellipse class="cam-shutter" cx="160.6" cy="75.4" rx="9" ry="3.4" fill="url(#cShut)" opacity=".55"/>
+          <circle class="cam-lamp" cx="136.3" cy="251.4" r="3.2" fill="#FF7A3D" style="display:none"/>
+          <g transform="translate(161.6 272.6) scale(1.677 1.751) translate(-197.1 -209.1)">
           <g clip-path="url(#cGlassClip)">
             <rect class="cam-curt-t" x="147.7" y="105.7" width="98.8" height="51.4" fill="#05070B"/>
             <rect class="cam-curt-b" x="147.7" y="263.1" width="98.8" height="51.4" fill="#05070B"/>
           </g>
           <ellipse class="cam-bloom" cx="197.1" cy="209.1" rx="63.0" ry="63.6" fill="url(#cBloom)"/>
+          </g>
         </g>
       </svg>
       </div>
