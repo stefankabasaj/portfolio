@@ -3570,11 +3570,18 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 @media(max-width:899px){#oc-racket .rk-bottle{left:90%;top:-22%;height:112%}}
 @media (prefers-reduced-motion:reduce){#oc-racket .rk-bottle{opacity:1}}
 </style>
-<style id="v294">
-/* v294: bez senki oko reketa, torbe i flase -- nista se ne sece sa strane */
+<style id="v295">
+/* v295: prirodne senke -- svaki predmet baca svoju senku po obliku, bez pravougaonih ivica */
 #oc-racket .rk-shadow{display:none!important}
-#oc-racket .rk-img,#oc-racket .rk-bimg,#oc-racket .rk-bottle img{filter:none!important}
+#oc-racket .rk-img{filter:drop-shadow(20px 26px 16px rgba(3,8,22,.45)) drop-shadow(4px 6px 4px rgba(3,8,22,.3))!important}
+#oc-racket .rk-bimg{position:relative;filter:drop-shadow(10px 18px 16px rgba(3,8,22,.42))!important}
+#oc-racket .rk-bottle img{position:relative;filter:drop-shadow(10px 14px 12px rgba(3,8,22,.42))!important}
+#oc-racket .rk-cs{position:absolute;pointer-events:none;display:block;z-index:0;
+  background:radial-gradient(closest-side,rgba(3,8,22,.72),rgba(3,8,22,.3) 55%,rgba(3,8,22,0) 100%)}
+#oc-racket .rk-bag .rk-cs{left:2%;right:0;bottom:-12%;height:26%}
+#oc-racket .rk-bottle .rk-cs{left:-40%;right:-40%;bottom:-6%;height:12%}
 </style>
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/contact#webpage","url":"https://www.stefkabasaj.com/contact","name":"Contact | Stefan Kabasaj — Coaching & Hitting Partner","description":"Get in touch with Stefan Kabasaj about private coaching, hitting partner work, tournament travel (ATP / ITF), college tennis or media.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://www.stefkabasaj.com/contact"}]}}</script>
 </head>
 <body class="lock">
@@ -4028,9 +4035,9 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
           <span class="rk-tag t-grip up" style="left:85.4%;top:51.4%"><i></i><em data-es="Overgrip azul" data-fr="Surgrip bleu">Blue overgrip</em></span>
         </div>
         <div class="rk-bag">
-          <img class="rk-bimg" data-img="BG1" width="1400" height="697" decoding="async" loading="lazy" alt="Stefan Kabasaj's Yonex racket bag with his name stitched on it" data-dsrc="img/BG1-6f2b2ed2.webp">
+          <i class="rk-cs" aria-hidden="true"></i><img class="rk-bimg" data-img="BG1" width="1400" height="697" decoding="async" loading="lazy" alt="Stefan Kabasaj's Yonex racket bag with his name stitched on it" data-dsrc="img/BG1-6f2b2ed2.webp">
         </div>
-        <div class="rk-bottle"><img data-img="WB1" width="260" height="900" decoding="async" loading="lazy" alt="Stefan Kabasaj's water bottle" data-dsrc="img/WB1-fa66c209.webp"></div>
+        <div class="rk-bottle"><i class="rk-cs" aria-hidden="true"></i><img data-img="WB1" width="260" height="900" decoding="async" loading="lazy" alt="Stefan Kabasaj's water bottle" data-dsrc="img/WB1-fa66c209.webp"></div>
       </div>
       <p class="rk-cap2" data-es="Listo para el próximo partido." data-fr="Prêt pour le prochain match.">Packed for the next match.</p>
       <p class="rk-cap" data-es="La misma que aparece en cada foto de esta página." data-fr="La même que sur chaque photo de cette page.">The same one in every photo on this page.</p>
