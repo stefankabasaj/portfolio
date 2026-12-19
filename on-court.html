@@ -3514,6 +3514,17 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 @keyframes ctDrift3{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(38vw,-30vh,0) scale(1.12)}100%{transform:translate3d(-20vw,-14vh,0) scale(.9)}}
 #contact{background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(#090909 0%,#0d0d0d 30%,#121212 58%,#181818 82%,#1d1d1d 100%)!important;background-size:var(--G) var(--G),var(--G) var(--G),100% 100%!important}
 </style>
+<style id="v289">
+#off-studio .st-before{position:absolute;left:0;top:0;width:0;overflow:hidden;z-index:7;pointer-events:none;opacity:0;border-radius:3px 0 0 3px}
+#off-studio .st-before img{position:absolute;left:0;top:0;max-width:none;object-fit:cover;display:block}
+#off-studio .st-split{position:absolute;left:0;top:0;width:2px;margin-left:-1px;z-index:8;pointer-events:none;opacity:0;background:#FFFDF0;box-shadow:0 0 10px rgba(255,253,240,.5)}
+#off-studio .st-split b{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#FFFDF0;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#off-studio .st-split b::before,#off-studio .st-split b::after{content:"";position:absolute;top:50%;margin-top:-3px;border:3px solid transparent}
+#off-studio .st-split b::before{left:2px;border-right-color:#1a1a1a}
+#off-studio .st-split b::after{right:2px;border-left-color:#1a1a1a}
+#off-studio .st-glare{position:absolute;z-index:9;pointer-events:none;border-radius:3px;opacity:.4;
+  background:linear-gradient(118deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.035) 26%,transparent 42%,transparent 70%,rgba(255,255,255,.03) 100%)}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/on-court#webpage","url":"https://www.stefkabasaj.com/on-court","name":"On Court — Results, College Tennis & Coaching | Stefan Kabasaj","description":"Stefan Kabasaj on court: junior results in Serbia, NCAA Division I college tennis in the US, and the players he coaches and travels with on tour.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"On Court","item":"https://www.stefkabasaj.com/on-court"}]}}</script>
 </head>
 <body class="lock">
@@ -4194,6 +4205,7 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
       <img class="st-fly" data-i="1" data-img="TR1" decoding="async" alt="">
       <img class="st-fly" data-i="2" data-img="SK1" decoding="async" alt="">
       <img class="st-main" data-img="SK1" decoding="async" alt="">
+    <div class="st-before" aria-hidden="true"><img data-img="SK1" decoding="async" alt=""></div><i class="st-split" aria-hidden="true"><b></b></i><div class="st-glare" aria-hidden="true"></div>
       <div class="st-foot">
         <p class="st-cap">
           <span data-es="Esperar el momento y disparar." data-fr="Attendre le moment, puis déclencher.">Wait for the moment, then press.</span>
@@ -7533,6 +7545,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
   var sl = $$('.st-sl'), exp = $('.lap-exp'), expI = exp.firstElementChild, ok = $('.lap-ok'), bar = $('.st-bar i');
   var beam = $('.st-beam path'), flash = $('.st-flash'), glow = $('.lap-glow'), empty = $('.lap-empty'), dim = $('.lap-dim');
   var caps = $$('.st-cap span'), tabs = $$('.st-tabs span'), head = $('.st-head'), spill = run.querySelector('.lap-spill');
+  var bef = $('.st-before'), befI = bef.firstElementChild, spl = $('.st-split'), glr = $('.st-glare');
   var F = [.17, .26, .35], DX = [-24, 22, -16, 18], lastStep = -1;
   function cl(x, a, b){ return Math.max(0, Math.min(1, (x - a) / (b - a))); }
   function ez(t){ return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -7595,15 +7608,27 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     beam.style.opacity = .55 * Math.min(ez(cl(p, .12, .2)), 1 - ez(cl(p, .5, .6)));
     beam.style.strokeDashoffset = -p * 900;
     /* izbor: treca fotografija raste iz trake u glavni prikaz */
-    var pr = rel(ph, so), t3 = ends[2], g = ez(cl(p, .5, .63));
-    main.style.opacity = p > .5 ? 1 : 0;
+    var pr = rel(ph, so), t3 = ends[2], g = ez(cl(p, .53, .63));
+    /* v289: izbor -- zuti okvir prelazi preko tri snimka i staje na trecem */
+    var scan = cl(p, .47, .53), pick = p < .47 ? -1 : (p < .53 ? Math.min(2, Math.floor(scan * 3)) : 2);
+    for (i = 0; i < 3; i++){ if (p >= F[i] + .12) flies[i].style.boxShadow = i === pick ? '0 0 0 2px #EFFF44, 0 0 18px rgba(239,255,68,.35)' : 'none'; }
+    main.style.opacity = p > .53 ? 1 : 0;
     main.style.left = lp(t3.x, pr.x, g) + 'px'; main.style.top = lp(t3.y, pr.y, g) + 'px';
     main.style.width = lp(t3.w, pr.w, g) + 'px'; main.style.height = lp(t3.h, pr.h, g) + 'px';
-    empty.style.opacity = 1 - ez(cl(p, .5, .58));
+    empty.style.opacity = 1 - ez(cl(p, .6, .64));
     /* obrada */
     var e = ez(cl(p, .65, .86)), flt = 'brightness(' + lp(.8, 1.06, e) + ') saturate(' + lp(.5, 1.3, e) + ') contrast(' + lp(.88, 1.1, e) + ')';
     for (i = 0; i < sl.length; i++) sl[i].setAttribute('transform', 'translate(' + (DX[i] * e) + ' 0)');
-    main.style.filter = flt; if (p >= .5) flies[2].style.filter = flt;
+    /* v289: obrada kao pre/posle -- linija prelazi preko slike i otkriva obradjenu verziju */
+    var FE = 'brightness(1.06) saturate(1.3) contrast(1.1)', F0 = 'brightness(.8) saturate(.5) contrast(.88)';
+    main.style.filter = p >= .645 ? FE : F0; if (p >= .5) flies[2].style.filter = flt;
+    var bw2 = rel(main, so), wipe = ez(cl(p, .66, .84)), on = p > .645 && p < .86;
+    bef.style.opacity = on ? 1 : 0; spl.style.opacity = on ? 1 - ez(cl(p, .82, .86)) : 0;
+    bef.style.left = bw2.x + 'px'; bef.style.top = bw2.y + 'px'; bef.style.height = bw2.h + 'px'; bef.style.width = (bw2.w * (1 - wipe)) + 'px';
+    befI.style.width = bw2.w + 'px'; befI.style.height = bw2.h + 'px'; befI.style.filter = F0;
+    spl.style.left = (bw2.x + bw2.w * (1 - wipe)) + 'px'; spl.style.top = bw2.y + 'px'; spl.style.height = bw2.h + 'px';
+    /* odsjaj na ekranu laptopa */
+    var sr = rel(dim, so); glr.style.left = sr.x + 'px'; glr.style.top = sr.y + 'px'; glr.style.width = sr.w + 'px'; glr.style.height = sr.h + 'px'; glr.style.opacity = lp(.4, 1, ez(cl(p, .2, .35)));
     glow.style.opacity = Math.min(1, ez(cl(p, .25, .5)) * .45 + e * .55);
     if (spill) spill.style.opacity = Math.min(1, ez(cl(p, .2, .35)) * .55 + e * .45);
     /* izvoz */
