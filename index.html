@@ -3671,6 +3671,12 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 #kit .kit-bench{position:absolute;left:-65%;top:63%;width:230%;max-width:none;height:auto;z-index:9;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
 @media(max-width:899px){#kit .kit-bench{left:-37%;width:175%;top:68%}}
 </style>
+<style id="v320">
+/* v320: klupa centrirana i ispred nje realisticna sljaka */
+#kit .kit-clay{position:absolute;left:0;width:100%;bottom:0;top:100%;height:auto;max-width:none;object-fit:cover;object-position:50% 0;z-index:0;opacity:0;pointer-events:none;will-change:opacity,transform}
+#kit .kit{z-index:1}
+@media(max-width:899px){#kit .kit-bench{width:94vw!important;left:calc(50% - 41vw)!important;top:66%!important}}
+</style>
 </head>
 <body class="lock">
 <a class="skip" href="#profile" data-es="Saltar al contenido" data-fr="Aller au contenu">Skip to content</a>
@@ -3877,6 +3883,7 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
       <span class="d1" data-es="Equipación" data-fr="Tenue">Match day</span><span class="d2" aria-hidden="true" data-es="Equipación" data-fr="Tenue">Match day</span><br>
       <span class="d1 b" data-es="de partido" data-fr="de match">Kit</span><span class="d2 b" aria-hidden="true" data-es="de partido" data-fr="de match">Kit</span>
     </h2>
+    <img class="kit-clay" data-img="CL1" width="2400" height="900" decoding="async" alt="" aria-hidden="true">
     <div class="kit" id="heroKit">
     <div class="kit-box">
       <i class="kit-glow" aria-hidden="true"></i>
@@ -4221,7 +4228,7 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
       <figure><img loading="lazy" decoding="async" width="958" height="1100" data-img="G15" alt="Stefan Kabasaj finishing a forehand indoors" data-dsrc="img/G15-b987f8db.webp"></figure>
       <figure><img loading="lazy" decoding="async" width="979" height="1024" data-img="G16" alt="Stefan Kabasaj preparing a backhand" data-dsrc="img/G16-73cc25cf.webp"></figure>
       <figure><img loading="lazy" decoding="async" width="1061" height="1100" data-img="G17" alt="Stefan Kabasaj hitting a jumping forehand indoors" data-dsrc="img/G17-cad2c3b9.webp"></figure>
-      <figure><img loading="lazy" decoding="async" width="860" height="1136" data-img="CL1" alt="Stefan Kabasaj hitting a forehand" data-dsrc="img/CL1-db9efde1.webp"></figure>
+      <figure><img loading="lazy" decoding="async" width="860" height="1136" data-img="CL1" alt="Stefan Kabasaj hitting a forehand" data-dsrc="img/CL1-85794e61.webp"></figure>
       <figure><img loading="lazy" decoding="async" width="860" height="1031" data-img="BW1" alt="Stefan Kabasaj hitting a backhand indoors" data-dsrc="img/BW1-0f489813.webp"></figure>
       <figure><img loading="lazy" decoding="async" width="1095" height="1100" data-img="G8" alt="Stefan Kabasaj finishing a forehand" data-dsrc="img/G8-454955b9.webp"></figure>
     </div>
@@ -4724,6 +4731,7 @@ var KS1 = 'img/KS1-4ef867ff.webp';
 var KH1 = 'img/KH1-cf0b2aa9.webp';
 var KP1 = 'img/KP1-fc1457c8.webp';
 var BN1 = 'img/BN1-8a6bb251.webp';
+var CL1 = 'img/CL1-85794e61.webp';
 var PL1 = 'img/PL1-e6b5fdce.webp';
 var G17 = 'img/G17-cad2c3b9.webp';
 var PP_OT = 'img/PP_OT-bda2dff3.webp';
@@ -4753,7 +4761,7 @@ var SH1 = 'img/SH1-74f4879c.webp';
 var SH2 = 'img/SH2-e0a8d003.webp';
 var IMGS = {SH3:SH3, SH1:SH1, SH2:SH2, FH2:FH2, MC1:MC1, FR1:FR1, N1:N1,N2:N2,N3:N3,N4:N4,N5:N5,PR1:PR1, PR2:PR2, PR3:PR3, VA1:VA1, VA2:VA2, PH3:PH3, 
   SV1:SV1, BL1:BL1, ST1:ST1, NT1:NT1, NY1:NY1, NY2:NY2, TQ1:TQ1, CL1:CL1, CL3:CL3, BW1:BW1,
-  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, BN1:BN1};
+  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, BN1:BN1, CL1:CL1};
 window.__IMGS = IMGS;
 // gde je lice na svakoj fotografiji (udeo sirine i visine)
 // [x, y] = gde je glava u slici; treci broj = uvecanje kad je lik sitan u kadru
@@ -8272,7 +8280,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 /* v305: oprema se slozi u igraca, pa sve upadne u torbu */
 (function(){
   var wrap=document.getElementById('kit'), kit=document.getElementById('heroKit'); if(!wrap||!kit) return;
-  var it=[].slice.call(kit.querySelectorAll('.kit-i')), glow=kit.querySelector('.kit-glow'), tags=kit.querySelector('.kit-tags'), bag=kit.querySelector('.kit-bag'), bench=kit.querySelector('.kit-bench');
+  var it=[].slice.call(kit.querySelectorAll('.kit-i')), glow=kit.querySelector('.kit-glow'), tags=kit.querySelector('.kit-tags'), bag=kit.querySelector('.kit-bag'), bench=kit.querySelector('.kit-bench'), clay=wrap.querySelector('.kit-clay');
   var R1=[0,1.5,8,-1,-1.5,2,-76], R0=[-3,2,6,-2,-2,2,-8];
   var PK=[5,4,3,2,1,0,6];               /* redosled pakovanja: patike, carape, sorc, znojnik, majica, kacket, reket */
   var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8306,6 +8314,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     var shut=cl(p,.97,1);
     /* klupa izlazi odozdo, pa torba prelazi na nju u luku i blago se ugne kad legne */
     var bn=ez(cl(raw,.83,.9)); bench.style.opacity=bn.toFixed(3); bench.style.transform='translate3d(0,'+((1-bn)*24).toFixed(2)+'vh,0)';
+    if(clay){ var br=bench.getBoundingClientRect(), pr=clay.parentNode.getBoundingClientRect(), base=br.top-pr.top+br.height*.62-(1-bn)*0; clay.style.top=Math.round(base)+'px'; clay.style.height=Math.max(0,Math.round(pr.height-base))+'px'; clay.style.opacity=ez(cl(raw,.82,.9)).toFixed(3); }
     var m=eio(cl(raw,.89,.97)), land=Math.sin(Math.PI*cl(raw,.965,.995));
     var bw=bag.offsetWidth, bh=bag.offsetHeight, sc=1+((bench.offsetWidth*.36)/bw-1)*m;
     var tx=(bench.offsetLeft+bench.offsetWidth*.38)-(bag.offsetLeft+bw/2), ty=(bench.offsetTop+bench.offsetHeight*.55)-(bag.offsetTop+bh);
