@@ -3676,6 +3676,14 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 #kit .kit-court::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,10,6,.35) 0%,rgba(20,10,6,0) 30%,rgba(20,10,6,0) 70%,rgba(20,10,6,.45) 100%)}
 @media(max-width:899px){#kit .kit-court .kc-d{display:none}#kit .kit-court .kc-m{display:block;object-position:50% 60%}}
 </style>
+<style id="v312">
+/* v312: tvrda podloga (plavo/zeleno) i Stefanov pokret iz On court scene -- 30 kadrova, vrte se skrolom */
+#kit{height:680vh!important}
+@media(max-width:899px){#kit{height:600vh!important}}
+#kit .kit-court{background:#2E5A3A!important}
+#kit .kit-court .kc-cv{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:56% 62%;will-change:transform}
+#kit .kit-court::after{background:linear-gradient(180deg,rgba(6,14,10,.35) 0%,rgba(6,14,10,0) 30%,rgba(6,14,10,0) 70%,rgba(6,14,10,.45) 100%)!important}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/off-court#webpage","url":"https://www.stefkabasaj.com/off-court","name":"Off Court — Photography & Projects | Stefan Kabasaj","description":"Stefan Kabasaj off court: a look beyond the results, the photographs, projects and places behind the tennis player.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"Off Court","item":"https://www.stefkabasaj.com/off-court"}]}}</script>
 </head>
 <body class="lock">
@@ -3884,8 +3892,7 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
       <span class="d1 b" data-es="de partido" data-fr="de match">Kit</span><span class="d2 b" aria-hidden="true" data-es="de partido" data-fr="de match">Kit</span>
     </h2>
     <div class="kit-court" aria-hidden="true">
-      <img class="kc-d" data-img="CT1" width="1920" height="907" decoding="async" alt="">
-      <img class="kc-m" data-img="CT2" width="780" height="1153" decoding="async" alt="">
+      <canvas class="kc-cv"></canvas>
     </div>
     <div class="kit" id="heroKit">
     <div class="kit-box">
@@ -4733,8 +4740,66 @@ var KB1 = 'img/KB1-42160a34.webp';
 var KS1 = 'img/KS1-4ef867ff.webp';
 var KH1 = 'img/KH1-cf0b2aa9.webp';
 var KP1 = 'img/KP1-fc1457c8.webp';
-var CT1 = 'img/CT1-5bf0a49d.webp';
-var CT2 = 'img/CT2-81a87488.webp';
+var HD00 = 'img/HD00-90cd8912.webp';
+var HD01 = 'img/HD01-8c48df35.webp';
+var HD02 = 'img/HD02-2337968b.webp';
+var HD03 = 'img/HD03-882eb3f2.webp';
+var HD04 = 'img/HD04-de1d6fde.webp';
+var HD05 = 'img/HD05-42ba2bf1.webp';
+var HD06 = 'img/HD06-aa76231f.webp';
+var HD07 = 'img/HD07-9cb62950.webp';
+var HD08 = 'img/HD08-1a19a243.webp';
+var HD09 = 'img/HD09-a14611af.webp';
+var HD10 = 'img/HD10-ed82fdf9.webp';
+var HD11 = 'img/HD11-5c32977d.webp';
+var HD12 = 'img/HD12-fa724b99.webp';
+var HD13 = 'img/HD13-1b2f23ef.webp';
+var HD14 = 'img/HD14-cd3e30c1.webp';
+var HD15 = 'img/HD15-563c9132.webp';
+var HD16 = 'img/HD16-a0b21260.webp';
+var HD17 = 'img/HD17-2c032908.webp';
+var HD18 = 'img/HD18-defda7a3.webp';
+var HD19 = 'img/HD19-7ca923c6.webp';
+var HD20 = 'img/HD20-d00a2fef.webp';
+var HD21 = 'img/HD21-413a82a7.webp';
+var HD22 = 'img/HD22-54f5ccd0.webp';
+var HD23 = 'img/HD23-feab9e0d.webp';
+var HD24 = 'img/HD24-d38579f1.webp';
+var HD25 = 'img/HD25-78b45664.webp';
+var HD26 = 'img/HD26-dc3b2b91.webp';
+var HD27 = 'img/HD27-ee293c6c.webp';
+var HD28 = 'img/HD28-a3ce7931.webp';
+var HD29 = 'img/HD29-bee1e49e.webp';
+var HM00 = 'img/HM00-3fe3754b.webp';
+var HM01 = 'img/HM01-418099aa.webp';
+var HM02 = 'img/HM02-b4750b8d.webp';
+var HM03 = 'img/HM03-87c131e2.webp';
+var HM04 = 'img/HM04-244e4dd4.webp';
+var HM05 = 'img/HM05-529651fe.webp';
+var HM06 = 'img/HM06-51f9292f.webp';
+var HM07 = 'img/HM07-ffde3389.webp';
+var HM08 = 'img/HM08-8ec708c0.webp';
+var HM09 = 'img/HM09-d0ae567c.webp';
+var HM10 = 'img/HM10-2e5c5bd2.webp';
+var HM11 = 'img/HM11-45f1a03e.webp';
+var HM12 = 'img/HM12-7a912091.webp';
+var HM13 = 'img/HM13-d1b0eb63.webp';
+var HM14 = 'img/HM14-2d7c595d.webp';
+var HM15 = 'img/HM15-b17a88c3.webp';
+var HM16 = 'img/HM16-89126424.webp';
+var HM17 = 'img/HM17-c4a7eaa1.webp';
+var HM18 = 'img/HM18-3fba3446.webp';
+var HM19 = 'img/HM19-f8a104cc.webp';
+var HM20 = 'img/HM20-303d52ac.webp';
+var HM21 = 'img/HM21-f6f834be.webp';
+var HM22 = 'img/HM22-40529720.webp';
+var HM23 = 'img/HM23-80d8e1eb.webp';
+var HM24 = 'img/HM24-c0717bb7.webp';
+var HM25 = 'img/HM25-09ae732f.webp';
+var HM26 = 'img/HM26-11836903.webp';
+var HM27 = 'img/HM27-ced6028f.webp';
+var HM28 = 'img/HM28-47495e64.webp';
+var HM29 = 'img/HM29-a92000a9.webp';
 var PL1 = 'img/PL1-e6b5fdce.webp';
 var G17 = 'img/G17-cad2c3b9.webp';
 var PP_OT = 'img/PP_OT-bda2dff3.webp';
@@ -4764,7 +4829,7 @@ var SH1 = 'img/SH1-74f4879c.webp';
 var SH2 = 'img/SH2-e0a8d003.webp';
 var IMGS = {SH3:SH3, SH1:SH1, SH2:SH2, FH2:FH2, MC1:MC1, FR1:FR1, N1:N1,N2:N2,N3:N3,N4:N4,N5:N5,PR1:PR1, PR2:PR2, PR3:PR3, VA1:VA1, VA2:VA2, PH3:PH3, 
   SV1:SV1, BL1:BL1, ST1:ST1, NT1:NT1, NY1:NY1, NY2:NY2, TQ1:TQ1, CL1:CL1, CL3:CL3, BW1:BW1,
-  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, CT1:CT1, CT2:CT2};
+  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, HD00:HD00, HD01:HD01, HD02:HD02, HD03:HD03, HD04:HD04, HD05:HD05, HD06:HD06, HD07:HD07, HD08:HD08, HD09:HD09, HD10:HD10, HD11:HD11, HD12:HD12, HD13:HD13, HD14:HD14, HD15:HD15, HD16:HD16, HD17:HD17, HD18:HD18, HD19:HD19, HD20:HD20, HD21:HD21, HD22:HD22, HD23:HD23, HD24:HD24, HD25:HD25, HD26:HD26, HD27:HD27, HD28:HD28, HD29:HD29, HM00:HM00, HM01:HM01, HM02:HM02, HM03:HM03, HM04:HM04, HM05:HM05, HM06:HM06, HM07:HM07, HM08:HM08, HM09:HM09, HM10:HM10, HM11:HM11, HM12:HM12, HM13:HM13, HM14:HM14, HM15:HM15, HM16:HM16, HM17:HM17, HM18:HM18, HM19:HM19, HM20:HM20, HM21:HM21, HM22:HM22, HM23:HM23, HM24:HM24, HM25:HM25, HM26:HM26, HM27:HM27, HM28:HM28, HM29:HM29};
 window.__IMGS = IMGS;
 // gde je lice na svakoj fotografiji (udeo sirine i visine)
 // [x, y] = gde je glava u slici; treci broj = uvecanje kad je lik sitan u kadru
@@ -8284,6 +8349,13 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 (function(){
   var wrap=document.getElementById('kit'), kit=document.getElementById('heroKit'); if(!wrap||!kit) return;
   var it=[].slice.call(kit.querySelectorAll('.kit-i')), glow=kit.querySelector('.kit-glow'), tags=kit.querySelector('.kit-tags'), bag=kit.querySelector('.kit-bag'), court=wrap.querySelector('.kit-court'), endT=wrap.querySelector('.kit-end');
+  var cv=court?court.querySelector('.kc-cv'):null, cx2=cv?cv.getContext('2d'):null, FR=[], loaded=false, mob=false, last=-1;
+  function load(){ if(loaded||!cv) return; loaded=true; mob=innerWidth<900; var M=window.__IMGS||{};
+    for(var n=0;n<30;n++){ var key=(mob?'HM':'HD')+(n<10?'0':'')+n, src=M[key]||window[key]; var im=new Image(); im.decoding='async'; im.onload=function(){ last=-1; q(); }; im.src=src; FR.push(im); } }
+  function draw(n){ if(!cx2||!FR.length) return; var im=FR[n]; for(var b2=n;(!im||!im.complete||!im.naturalWidth)&&b2>0;b2--) im=FR[b2-1]; if(!im||!im.naturalWidth) return;
+    var w=cv.clientWidth, h=cv.clientHeight, d=Math.min(devicePixelRatio||1,2); if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){ cv.width=Math.round(w*d); cv.height=Math.round(h*d); last=-1; }
+    if(n===last) return; last=n; var s2=Math.max(cv.width/im.naturalWidth, cv.height/im.naturalHeight), iw=im.naturalWidth*s2, ih=im.naturalHeight*s2;
+    cx2.drawImage(im,(cv.width-iw)/2,(cv.height-ih)*(mob?.6:.4),iw,ih); }
   var R1=[0,1.5,8,-1,-1.5,2,-76], R0=[-3,2,6,-2,-2,2,-8];
   var PK=[5,4,3,2,1,0,6];               /* redosled pakovanja: patike, carape, sorc, znojnik, majica, kacket, reket */
   var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8293,7 +8365,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
   var SH=' drop-shadow(0 14px 18px rgba(0,0,0,.4))', raf=0;
   function f(){ raf=0;
     var H=wrap.offsetHeight-innerHeight; if(H<=0||wrap.offsetParent===null) return;
-    var raw=red?.7:cl(-wrap.getBoundingClientRect().top,0,H), p=cl(raw,0,.83);
+    var raw=red?.7:cl(-wrap.getBoundingClientRect().top,0,H), p=cl(raw,0,.72);
     glow.style.opacity=ez(cl(p,.02,.3)).toFixed(3);
     var b=ez(cl(p,.73,.8));
     bag.style.opacity=b.toFixed(3);
@@ -8314,12 +8386,12 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
         s.filter=a>=1?'':'blur('+((1-e)*10).toFixed(2)+'px)'+SH;
       }
     }
-    var shut=cl(p,.97,1), go=red?0:eio(cl(raw,.86,.96));
+    var shut=cl(p,.97,1), go=red?0:eio(cl(raw,.74,.84));
     bag.style.transform='translate3d('+(-go*80).toFixed(2)+'vw,'+((1-b)*30).toFixed(2)+'vh,0) rotate('+(-go*6).toFixed(2)+'deg) scale('+(1+Math.sin(Math.PI*shut)*.025).toFixed(3)+')';
     if(court) court.style.clipPath='inset(0 0 0 '+((1-go)*100).toFixed(2)+'%)';
-    if(court){ var zz=1.1-.1*eio(cl(raw,.86,1)); var ims=court.querySelectorAll('img'); for(var z=0;z<ims.length;z++) ims[z].style.transform='scale('+zz.toFixed(4)+')'; }
+    if(court){ var zz=1.08-.08*eio(cl(raw,.74,1)); cv.style.transform='scale('+zz.toFixed(4)+')'; if(raw>.6) load(); draw(Math.round(cl(raw,.8,.99)*29)); }
     if(go>0) for(var h=0;h<it.length;h++) it[h].style.opacity=(parseFloat(it[h].style.opacity||0)*(1-go)*(go<.15?1:0)).toFixed(3);
-    if(endT) endT.classList.toggle('on',raw>.95);
+    if(endT) endT.classList.toggle('on',raw>.9);
     tags.classList.toggle('on',p>.6&&p<.74);
   }
   function q(){ if(!raf) raf=requestAnimationFrame(f); }
