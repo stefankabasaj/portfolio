@@ -3611,79 +3611,8 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 @media(min-width:900px){#off-studio .st-cam{top:58%!important;width:min(32vw,520px)!important}#off-studio .cam-print{top:4%!important}}
 @media(max-width:899px){#off-studio .st-cam{top:23.5%!important}#off-studio .cam-svg{transform:scale(.7)!important;transform-origin:50% 62%!important}#off-studio .cam-print{top:12%!important;width:30%!important}}
 </style>
-<style id="v301">
-/* v301-v303: oprema ispod Off court dela -- pada na svoje mesto, slozena u obliku igraca, sa reketom u ruci */
-#kit{height:480vh;padding:0;position:relative}
-#kit .kit-bag{position:absolute;left:-10%;top:80%;width:120%;max-width:none;height:auto;z-index:10;opacity:0;will-change:transform,opacity}
-#kit .kit-pin{position:sticky;top:0;height:100svh;overflow:hidden}
-#kit .kit-head{position:absolute;left:65px;top:190px;margin:0;z-index:2;font-size:96px!important;line-height:.9!important;letter-spacing:-.03em!important}
-#kit .kit{position:absolute;inset:0;pointer-events:none}
-#kit .kit-box{position:absolute;left:64%;top:8vh;height:min(76vh,720px);aspect-ratio:.5;translate:-50% 0}
-#kit .kit-glow{display:none!important;position:absolute;left:-90%;right:-90%;top:-12%;bottom:-20%;opacity:0;
-  background:radial-gradient(42% 44% at 50% 50%,rgba(255,250,235,.15),rgba(255,250,235,.06) 42%,rgba(255,250,235,0) 70%),radial-gradient(30% 6% at 50% 104%,rgba(255,250,235,.07),rgba(255,250,235,0) 100%)}
-#kit .kit-i{position:absolute;display:block;height:auto;max-width:none;opacity:0;will-change:transform,opacity,filter;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4))}
-#kit .k-cap{left:38%;top:3%;width:24%;z-index:3}
-#kit .k-shirt{left:16%;top:14%;width:68%;z-index:3}
-#kit .k-band{left:85%;top:31%;width:14%;z-index:4}
-#kit .k-shorts{left:23%;top:47.5%;width:54%;z-index:2}
-#kit .k-socks{left:39%;top:70%;width:22%;z-index:1}
-#kit .k-shoes{left:27%;top:88%;width:46%;z-index:2}
-#kit .k-racket{left:62%;top:54.4%;width:92%;z-index:5;transform-origin:50% 50%}
-#kit .kit-tags{position:absolute;inset:0}
-#kit .kit-tag{position:absolute;display:flex;align-items:center;gap:12px;white-space:nowrap;opacity:0;translate:0 6px;transition:opacity .6s,translate .6s;
-  font:500 11px/1 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.12em;text-transform:uppercase;color:#f3f1e8}
-#kit .kit-tag i{position:relative;display:block;width:64px;height:1px;background:linear-gradient(90deg,rgba(243,241,232,.15),rgba(243,241,232,.55))}
-#kit .kit-tag i::after{content:"";position:absolute;right:-3px;top:-2.5px;width:6px;height:6px;border-radius:50%;background:#e6f04a;box-shadow:0 0 0 3px rgba(230,240,74,.16)}
-#kit .kit-tag.r i{background:linear-gradient(90deg,rgba(243,241,232,.55),rgba(243,241,232,.15))}
-#kit .kit-tag.r i::after{right:auto;left:-3px}
-#kit .kit-tag em{font-style:normal}
-#kit .kit-tag:not(.r){right:calc(100% - var(--x));flex-direction:row}
-#kit .kit-tag.r{left:var(--x)}
-#kit .kit-tags.on .kit-tag{opacity:.9;translate:0 0}
-#kit .g-cap{--x:39%;top:9%}
-#kit .g-shirt{--x:20%;top:24%}
-#kit .g-shorts{--x:26%;top:58%}
-#kit .g-socks{--x:41%;top:80%}
-#kit .g-shoes{--x:30%;top:97%}
-#kit .g-band{--x:99%;top:35%}
-#kit .g-racket{--x:118%;top:80%}
-#kit .kit-tags.on .g-shirt{transition-delay:.08s}#kit .kit-tags.on .g-shorts{transition-delay:.16s}#kit .kit-tags.on .g-socks{transition-delay:.24s}
-#kit .kit-tags.on .g-shoes{transition-delay:.32s}#kit .kit-tags.on .g-band{transition-delay:.12s}#kit .kit-tags.on .g-racket{transition-delay:.2s}
-@media(max-width:899px){#kit{height:420vh}#kit .kit-head{left:25px;top:96px;font-size:46.8px!important}
-  #kit .kit-box{left:44%;top:25vh;height:min(62vh,500px)}#kit .kit-tags{display:none}}
-@media (prefers-reduced-motion:reduce){#kit{height:auto;min-height:100svh}#kit .kit-pin{position:relative}#kit .kit-i,#kit .kit-glow{opacity:1}#kit .kit-tag{opacity:.9;translate:0 0}}
-</style>
 
 
-<style id="v310">
-/* v310: kad se torba spakuje, ode ulevo, a iza nje se otvori teren od sljake */
-#kit{height:580vh!important}
-#kit .kit-court{position:absolute;inset:0;z-index:0;clip-path:inset(0 0 0 100%);will-change:clip-path;background:radial-gradient(120% 90% at 50% 55%,#c4643a 0%,#b5572f 55%,#7f3a1d 100%)}
-#kit .kit-court svg{width:100%;height:100%;display:block}
-#kit .kit-head{z-index:3}
-#kit .kit{z-index:1}
-#kit .kit-end{position:absolute;left:65px;bottom:12vh;margin:0;z-index:3;max-width:520px;color:#fffdf0;opacity:0;translate:0 14px;transition:opacity .7s,translate .7s;
-  font-weight:700;font-size:clamp(28px,3.4vw,48px);line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
-#kit .kit-end.on{opacity:1;translate:0 0}
-@media(max-width:899px){#kit{height:500vh!important}#kit .kit-end{left:25px;right:25px;bottom:12vh;font-size:30px}#kit .kit-court svg{height:auto;position:absolute;top:50%;translate:0 -42%;width:170%;left:-35%}}
-@media (prefers-reduced-motion:reduce){#kit .kit-court{display:none}#kit .kit-end{opacity:1;translate:0 0;position:relative;left:auto;bottom:auto;padding:0 25px 60px}}
-</style>
-<style id="v311">
-/* v311: teren i Stefanova figura iz On court scene, ali iz drugog ugla -- on ceka servis na osnovnoj liniji */
-#kit .kit-court{background:#b4582f!important}
-#kit .kit-court img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;max-width:none;transform-origin:56% 62%;will-change:transform}
-#kit .kit-court .kc-m{display:none}
-#kit .kit-court::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,10,6,.35) 0%,rgba(20,10,6,0) 30%,rgba(20,10,6,0) 70%,rgba(20,10,6,.45) 100%)}
-@media(max-width:899px){#kit .kit-court .kc-d{display:none}#kit .kit-court .kc-m{display:block;object-position:50% 60%}}
-</style>
-<style id="v312">
-/* v312/v313: tvrda podloga (plavo/zeleno) i Stefanov servis (as) iz On court scene -- 23 kadra, vrte se skrolom */
-#kit{height:820vh!important}
-@media(max-width:899px){#kit{height:740vh!important}}
-#kit .kit-court{background:#2E5A3A!important}
-#kit .kit-court .kc-cv{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:56% 62%;will-change:transform}
-#kit .kit-court::after{background:linear-gradient(180deg,rgba(6,14,10,.35) 0%,rgba(6,14,10,0) 30%,rgba(6,14,10,0) 70%,rgba(6,14,10,.45) 100%)!important}
-</style>
 </head>
 <body class="lock">
 <a class="skip" href="#profile" data-es="Saltar al contenido" data-fr="Aller au contenu">Skip to content</a>
@@ -3880,41 +3809,6 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
       <p data-es="La vida fuera de los partidos: las fotos que hago de viaje, las cosas que construyo y los jugadores con los que trabajo." data-fr="La vie loin des matchs&#160;: les photos que je prends en route, ce que je construis et les joueurs avec qui je travaille.">Life away from matches &#8212; the photos I take on the road, the things I build, and the players I work with.</p>
       <a class="disc" href="#off" data-es="Descubre más" data-fr="En savoir plus">Discover more</a>
     </div>
-  </div>
-</section>
-
-<!-- ===================== OPREMA ===================== -->
-<section class="sec dark kit-sec" id="kit" aria-label="Match day kit">
-  <div class="kit-pin">
-    <h2 class="dbl-head kit-head">
-      <span class="d1" data-es="Equipación" data-fr="Tenue">Match day</span><span class="d2" aria-hidden="true" data-es="Equipación" data-fr="Tenue">Match day</span><br>
-      <span class="d1 b" data-es="de partido" data-fr="de match">Kit</span><span class="d2 b" aria-hidden="true" data-es="de partido" data-fr="de match">Kit</span>
-    </h2>
-    <div class="kit-court" aria-hidden="true">
-      <canvas class="kc-cv"></canvas>
-    </div>
-    <div class="kit" id="heroKit">
-    <div class="kit-box">
-      <i class="kit-glow" aria-hidden="true"></i>
-      <img class="kit-i k-cap" data-img="KC1" width="528" height="600" decoding="async" alt="White Adidas cap">
-      <img class="kit-i k-shirt" data-img="KT1" width="797" height="900" decoding="async" alt="Blue striped Adidas tennis shirt">
-      <img class="kit-i k-band" data-img="KB1" width="250" height="360" decoding="async" alt="White Adidas wristband">
-      <img class="kit-i k-shorts" data-img="KP1" width="700" height="648" decoding="async" alt="White Adidas tennis shorts">
-      <img class="kit-i k-socks" data-img="KS1" width="272" height="560" decoding="async" alt="White Adidas tennis socks">
-      <img class="kit-i k-shoes" data-img="KH1" width="900" height="681" decoding="async" alt="Stefan Kabasaj's worn Adidas tennis shoes">
-      <img class="kit-i k-racket" data-img="RK1" width="1600" height="596" decoding="async" alt="Stefan Kabasaj's Yonex racket">
-      <img class="kit-bag" data-img="BG1" width="1400" height="697" decoding="async" alt="Stefan Kabasaj's Yonex bag">
-      <div class="kit-tags" aria-hidden="true">
-        <span class="kit-tag g-cap"><em data-es="Gorra" data-fr="Casquette">Cap</em><i></i></span>
-        <span class="kit-tag g-shirt"><em data-es="Camiseta" data-fr="Maillot">Shirt</em><i></i></span>
-        <span class="kit-tag g-shorts"><em data-es="Pantalón corto" data-fr="Short">Shorts</em><i></i></span>
-        <span class="kit-tag g-socks"><em data-es="Calcetines" data-fr="Chaussettes">Socks</em><i></i></span>
-        <span class="kit-tag g-shoes"><em data-es="Zapatillas" data-fr="Chaussures">Shoes</em><i></i></span>
-        <span class="kit-tag r g-band"><i></i><em data-es="Muñequera" data-fr="Poignet">Wristband</em></span>
-        <span class="kit-tag r g-racket"><i></i><em data-es="Yonex, cordaje amarillo" data-fr="Yonex, cordage jaune">Yonex, yellow strings</em></span>
-      </div>
-    </div>
-    <p class="kit-end" data-es="Listo para el próximo partido." data-fr="Prêt pour le prochain match.">Packed for the next match.</p>
   </div>
 </section>
 
@@ -4733,110 +4627,6 @@ var BG1 = 'img/BG1-6f2b2ed2.webp';
 var WB1 = 'img/WB1-fa66c209.webp';
 var LP1 = 'img/LP1-b091bef5.webp';
 var TW1 = 'img/TW1-da433f03.webp';
-var KC1 = 'img/KC1-4957398e.webp';
-var KT1 = 'img/KT1-c88bf147.webp';
-var KB1 = 'img/KB1-42160a34.webp';
-var KS1 = 'img/KS1-4ef867ff.webp';
-var KH1 = 'img/KH1-cf0b2aa9.webp';
-var KP1 = 'img/KP1-fc1457c8.webp';
-var SD00 = 'img/SD00-35019bdd.webp';
-var SD01 = 'img/SD01-e77b4237.webp';
-var SD02 = 'img/SD02-b10da820.webp';
-var SD03 = 'img/SD03-a576a4b6.webp';
-var SD04 = 'img/SD04-b230b658.webp';
-var SD05 = 'img/SD05-4bc5df41.webp';
-var SD06 = 'img/SD06-ad3b6da3.webp';
-var SD07 = 'img/SD07-111d5ad1.webp';
-var SD08 = 'img/SD08-8dcb4a0d.webp';
-var SD09 = 'img/SD09-ab0c9e56.webp';
-var SD10 = 'img/SD10-4e950c73.webp';
-var SD11 = 'img/SD11-bff2563f.webp';
-var SD12 = 'img/SD12-7d879a3f.webp';
-var SD13 = 'img/SD13-a2ea5679.webp';
-var SD14 = 'img/SD14-09f5254b.webp';
-var SD15 = 'img/SD15-6cfc4be0.webp';
-var SD16 = 'img/SD16-913a7a24.webp';
-var SD17 = 'img/SD17-cf522533.webp';
-var SD18 = 'img/SD18-7a3db22b.webp';
-var SD19 = 'img/SD19-a32d444e.webp';
-var SD20 = 'img/SD20-d1b1ddc6.webp';
-var SD21 = 'img/SD21-5283b029.webp';
-var SD22 = 'img/SD22-f6490e21.webp';
-var SD23 = 'img/SD23-1088ea69.webp';
-var SD24 = 'img/SD24-cb1305e2.webp';
-var SD25 = 'img/SD25-243afb00.webp';
-var SD26 = 'img/SD26-6a31f127.webp';
-var SD27 = 'img/SD27-66adbefd.webp';
-var SD28 = 'img/SD28-4b065093.webp';
-var SD29 = 'img/SD29-71f9adeb.webp';
-var SD30 = 'img/SD30-edce84d4.webp';
-var SD31 = 'img/SD31-5be8955f.webp';
-var SD32 = 'img/SD32-999cea34.webp';
-var SD33 = 'img/SD33-492c5e83.webp';
-var SD34 = 'img/SD34-7a81642e.webp';
-var SD35 = 'img/SD35-48f353fb.webp';
-var SD36 = 'img/SD36-1f34564c.webp';
-var SD37 = 'img/SD37-73f4a62a.webp';
-var SD38 = 'img/SD38-6628e932.webp';
-var SD39 = 'img/SD39-d1e52f14.webp';
-var SD40 = 'img/SD40-a6ad107a.webp';
-var SD41 = 'img/SD41-fd95c8aa.webp';
-var SD42 = 'img/SD42-bf7d12c5.webp';
-var SD43 = 'img/SD43-ce467390.webp';
-var SD44 = 'img/SD44-c9cdeeaf.webp';
-var SD45 = 'img/SD45-a3cb4c9c.webp';
-var SD46 = 'img/SD46-3f5474d7.webp';
-var SD47 = 'img/SD47-4b85eba6.webp';
-var SD48 = 'img/SD48-caf2d597.webp';
-var SM00 = 'img/SM00-065d0cf2.webp';
-var SM01 = 'img/SM01-96a091b8.webp';
-var SM02 = 'img/SM02-14804779.webp';
-var SM03 = 'img/SM03-226c9bb9.webp';
-var SM04 = 'img/SM04-de4576d1.webp';
-var SM05 = 'img/SM05-f5091843.webp';
-var SM06 = 'img/SM06-bb91a389.webp';
-var SM07 = 'img/SM07-87600b73.webp';
-var SM08 = 'img/SM08-0dd73f70.webp';
-var SM09 = 'img/SM09-cb3bd98d.webp';
-var SM10 = 'img/SM10-236be629.webp';
-var SM11 = 'img/SM11-7364022b.webp';
-var SM12 = 'img/SM12-5bda8c36.webp';
-var SM13 = 'img/SM13-e585ffe0.webp';
-var SM14 = 'img/SM14-ddfc7b72.webp';
-var SM15 = 'img/SM15-a8b5a5a2.webp';
-var SM16 = 'img/SM16-430f080a.webp';
-var SM17 = 'img/SM17-babddfb0.webp';
-var SM18 = 'img/SM18-c00d530e.webp';
-var SM19 = 'img/SM19-3a40a8e7.webp';
-var SM20 = 'img/SM20-44ef3412.webp';
-var SM21 = 'img/SM21-1f167c55.webp';
-var SM22 = 'img/SM22-faae838a.webp';
-var SM23 = 'img/SM23-b3dc3905.webp';
-var SM24 = 'img/SM24-14f24950.webp';
-var SM25 = 'img/SM25-111c5349.webp';
-var SM26 = 'img/SM26-98164bb2.webp';
-var SM27 = 'img/SM27-6db6b074.webp';
-var SM28 = 'img/SM28-74855c25.webp';
-var SM29 = 'img/SM29-abb197dd.webp';
-var SM30 = 'img/SM30-0ded250c.webp';
-var SM31 = 'img/SM31-bee50f94.webp';
-var SM32 = 'img/SM32-2572f156.webp';
-var SM33 = 'img/SM33-423ddf72.webp';
-var SM34 = 'img/SM34-939d0d49.webp';
-var SM35 = 'img/SM35-4fe7c176.webp';
-var SM36 = 'img/SM36-7fa80b7b.webp';
-var SM37 = 'img/SM37-f5c27068.webp';
-var SM38 = 'img/SM38-75c9dd92.webp';
-var SM39 = 'img/SM39-118a7dfc.webp';
-var SM40 = 'img/SM40-4d5e8c67.webp';
-var SM41 = 'img/SM41-5d74841a.webp';
-var SM42 = 'img/SM42-5f8034b8.webp';
-var SM43 = 'img/SM43-d21576c1.webp';
-var SM44 = 'img/SM44-b652b919.webp';
-var SM45 = 'img/SM45-4853b086.webp';
-var SM46 = 'img/SM46-012b1e79.webp';
-var SM47 = 'img/SM47-bbc3e3a5.webp';
-var SM48 = 'img/SM48-d7a1f8d8.webp';
 var PL1 = 'img/PL1-e6b5fdce.webp';
 var G17 = 'img/G17-cad2c3b9.webp';
 var PP_OT = 'img/PP_OT-bda2dff3.webp';
@@ -4866,7 +4656,7 @@ var SH1 = 'img/SH1-74f4879c.webp';
 var SH2 = 'img/SH2-e0a8d003.webp';
 var IMGS = {SH3:SH3, SH1:SH1, SH2:SH2, FH2:FH2, MC1:MC1, FR1:FR1, N1:N1,N2:N2,N3:N3,N4:N4,N5:N5,PR1:PR1, PR2:PR2, PR3:PR3, VA1:VA1, VA2:VA2, PH3:PH3, 
   SV1:SV1, BL1:BL1, ST1:ST1, NT1:NT1, NY1:NY1, NY2:NY2, TQ1:TQ1, CL1:CL1, CL3:CL3, BW1:BW1,
-  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, SD00:SD00, SD01:SD01, SD02:SD02, SD03:SD03, SD04:SD04, SD05:SD05, SD06:SD06, SD07:SD07, SD08:SD08, SD09:SD09, SD10:SD10, SD11:SD11, SD12:SD12, SD13:SD13, SD14:SD14, SD15:SD15, SD16:SD16, SD17:SD17, SD18:SD18, SD19:SD19, SD20:SD20, SD21:SD21, SD22:SD22, SD23:SD23, SD24:SD24, SD25:SD25, SD26:SD26, SD27:SD27, SD28:SD28, SD29:SD29, SD30:SD30, SD31:SD31, SD32:SD32, SD33:SD33, SD34:SD34, SD35:SD35, SD36:SD36, SD37:SD37, SD38:SD38, SD39:SD39, SD40:SD40, SD41:SD41, SD42:SD42, SD43:SD43, SD44:SD44, SD45:SD45, SD46:SD46, SD47:SD47, SD48:SD48, SM00:SM00, SM01:SM01, SM02:SM02, SM03:SM03, SM04:SM04, SM05:SM05, SM06:SM06, SM07:SM07, SM08:SM08, SM09:SM09, SM10:SM10, SM11:SM11, SM12:SM12, SM13:SM13, SM14:SM14, SM15:SM15, SM16:SM16, SM17:SM17, SM18:SM18, SM19:SM19, SM20:SM20, SM21:SM21, SM22:SM22, SM23:SM23, SM24:SM24, SM25:SM25, SM26:SM26, SM27:SM27, SM28:SM28, SM29:SM29, SM30:SM30, SM31:SM31, SM32:SM32, SM33:SM33, SM34:SM34, SM35:SM35, SM36:SM36, SM37:SM37, SM38:SM38, SM39:SM39, SM40:SM40, SM41:SM41, SM42:SM42, SM43:SM43, SM44:SM44, SM45:SM45, SM46:SM46, SM47:SM47, SM48:SM48};
+  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1};
 window.__IMGS = IMGS;
 // gde je lice na svakoj fotografiji (udeo sirine i visine)
 // [x, y] = gde je glava u slici; treci broj = uvecanje kad je lik sitan u kadru
@@ -8379,60 +8169,6 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     cap2.classList.toggle('on', p>.8);
   }
   raf=requestAnimationFrame(f);
-})();
-</script>
-<script>
-/* v305: oprema se slozi u igraca, pa sve upadne u torbu */
-(function(){
-  var wrap=document.getElementById('kit'), kit=document.getElementById('heroKit'); if(!wrap||!kit) return;
-  var it=[].slice.call(kit.querySelectorAll('.kit-i')), glow=kit.querySelector('.kit-glow'), tags=kit.querySelector('.kit-tags'), bag=kit.querySelector('.kit-bag'), court=wrap.querySelector('.kit-court'), endT=wrap.querySelector('.kit-end');
-  var cv=court?court.querySelector('.kc-cv'):null, cx2=cv?cv.getContext('2d'):null, FR=[], loaded=false, mob=false, last=-1;
-  function load(){ if(loaded||!cv) return; loaded=true; mob=innerWidth<900; var M=window.__IMGS||{};
-    for(var n=0;n<49;n++){ var key=(mob?'SM':'SD')+(n<10?'0':'')+n, src=M[key]||window[key]; var im=new Image(); im.decoding='async'; im.onload=function(){ last=-1; q(); }; im.src=src; FR.push(im); } }
-  function draw(n){ if(!cx2||!FR.length) return; var im=FR[n]; for(var b2=n;(!im||!im.complete||!im.naturalWidth)&&b2>0;b2--) im=FR[b2-1]; if(!im||!im.naturalWidth) return;
-    var w=cv.clientWidth, h=cv.clientHeight, d=Math.min(devicePixelRatio||1,2); if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){ cv.width=Math.round(w*d); cv.height=Math.round(h*d); last=-1; }
-    if(n===last) return; last=n; var s2=Math.max(cv.width/im.naturalWidth, cv.height/im.naturalHeight), iw=im.naturalWidth*s2, ih=im.naturalHeight*s2;
-    cx2.drawImage(im,(cv.width-iw)*(mob?.5:.5),(cv.height-ih)*.5,iw,ih); }
-  var R1=[0,1.5,8,-1,-1.5,2,-76], R0=[-3,2,6,-2,-2,2,-8];
-  var PK=[5,4,3,2,1,0,6];               /* redosled pakovanja: patike, carape, sorc, znojnik, majica, kacket, reket */
-  var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function cl(x,a,b){return Math.max(0,Math.min(1,(x-a)/(b-a)))}
-  function ez(t){return 1-Math.pow(1-t,4)}
-  function eio(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
-  var SH=' drop-shadow(0 14px 18px rgba(0,0,0,.4))', raf=0;
-  function f(){ raf=0;
-    var H=wrap.offsetHeight-innerHeight; if(H<=0||wrap.offsetParent===null) return;
-    var raw=red?.7:cl(-wrap.getBoundingClientRect().top,0,H), p=cl(raw,0,.6);
-    glow.style.opacity=ez(cl(p,.02,.3)).toFixed(3);
-    var b=ez(cl(p,.73,.8));
-    bag.style.opacity=b.toFixed(3);
-    bag.style.transform='translate3d(0,'+((1-b)*30).toFixed(2)+'vh,0)';
-    var bx=bag.offsetLeft+bag.offsetWidth*.5, by=bag.offsetTop+bag.offsetHeight*.3;
-    for(var i=0;i<it.length;i++){
-      var el=it[i], a=cl(p,.04+i*.065,.18+i*.065), e=ez(a), s=el.style;
-      var k=eio(cl(p,.8+PK[i]*.024,.87+PK[i]*.024));
-      if(k>0){
-        var cx=el.offsetLeft+el.offsetWidth/2, cy=el.offsetTop+el.offsetHeight/2;
-        var dx=(bx-cx)*k, dy=(by-cy)*k - Math.sin(Math.PI*k)*innerHeight*.07;
-        s.opacity=(1-cl(k,.75,1)).toFixed(3);
-        s.transform='translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,0) rotate('+(R1[i]+k*(i===6?-14:24)).toFixed(2)+'deg) scale('+(1-.72*k).toFixed(3)+')';
-        s.filter=SH;
-      } else {
-        s.opacity=Math.min(1,a*1.8).toFixed(3);
-        s.transform='translate3d(0,'+((1-e)*-5).toFixed(2)+'vh,0) rotate('+(R1[i]+(1-e)*R0[i]).toFixed(2)+'deg) scale('+(1+(1-e)*.05).toFixed(3)+')';
-        s.filter=a>=1?'':'blur('+((1-e)*10).toFixed(2)+'px)'+SH;
-      }
-    }
-    var shut=cl(p,.97,1), go=red?0:eio(cl(raw,.62,.72));
-    bag.style.transform='translate3d('+(-go*80).toFixed(2)+'vw,'+((1-b)*30).toFixed(2)+'vh,0) rotate('+(-go*6).toFixed(2)+'deg) scale('+(1+Math.sin(Math.PI*shut)*.025).toFixed(3)+')';
-    if(court) court.style.clipPath='inset(0 0 0 '+((1-go)*100).toFixed(2)+'%)';
-    if(court){ var zz=1.06-.06*eio(cl(raw,.62,1)); cv.style.transform='scale('+zz.toFixed(4)+')'; if(raw>.45) load(); draw(Math.round(cl(raw,.73,.985)*48)); }
-    if(go>0) for(var h=0;h<it.length;h++) it[h].style.opacity=(parseFloat(it[h].style.opacity||0)*(1-go)*(go<.15?1:0)).toFixed(3);
-    if(endT) endT.classList.toggle('on',raw>.965);
-    tags.classList.toggle('on',p>.6&&p<.74);
-  }
-  function q(){ if(!raf) raf=requestAnimationFrame(f); }
-  addEventListener('scroll',q,{passive:true}); addEventListener('resize',q); q();
 })();
 </script>
 
