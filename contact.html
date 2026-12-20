@@ -3677,6 +3677,12 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 #kit .kit{z-index:1}
 @media(max-width:899px){#kit .kit-bench{width:94vw!important;left:calc(50% - 41vw)!important;top:66%!important}}
 </style>
+<style id="v322">
+/* v322: peskir preko naslona klupe i njegova flasica na sljaci pored klupe */
+#kit .kit-towel,#kit .kit-bottle{position:absolute;left:0;top:0;max-width:none;height:auto;opacity:0;will-change:transform,opacity;pointer-events:none}
+#kit .kit-towel{z-index:9;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+#kit .kit-bottle{z-index:11;filter:drop-shadow(0 10px 12px rgba(0,0,0,.4))}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/contact#webpage","url":"https://www.stefkabasaj.com/contact","name":"Contact | Stefan Kabasaj — Coaching & Hitting Partner","description":"Get in touch with Stefan Kabasaj about private coaching, hitting partner work, tournament travel (ATP / ITF), college tennis or media.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://www.stefkabasaj.com/contact"}]}}</script>
 </head>
 <body class="lock">
@@ -3896,6 +3902,8 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
       <img class="kit-i k-shoes" data-img="KH1" width="900" height="681" decoding="async" alt="Stefan Kabasaj's worn Adidas tennis shoes">
       <img class="kit-i k-racket" data-img="RK1" width="1600" height="596" decoding="async" alt="Stefan Kabasaj's Yonex racket">
       <img class="kit-bench" data-img="BN1" width="1400" height="466" decoding="async" alt="Players' bench">
+      <img class="kit-towel" data-img="KTW" width="300" height="285" decoding="async" alt="Stefan Kabasaj's towel over the bench">
+      <img class="kit-bottle" data-img="WB1" width="260" height="900" decoding="async" alt="Stefan Kabasaj's water bottle">
       <img class="kit-bag" data-img="BG1" width="1400" height="697" decoding="async" alt="Stefan Kabasaj's Yonex bag">
       <div class="kit-tags" aria-hidden="true">
         <span class="kit-tag g-cap"><em data-es="Gorra" data-fr="Casquette">Cap</em><i></i></span>
@@ -4733,6 +4741,7 @@ var KH1 = 'img/KH1-cf0b2aa9.webp';
 var KP1 = 'img/KP1-fc1457c8.webp';
 var BN1 = 'img/BN1-8a6bb251.webp';
 var KCL = 'img/KCL-11c69855.webp';
+var KTW = 'img/KTW-30eaf8fe.webp';
 var PL1 = 'img/PL1-e6b5fdce.webp';
 var G17 = 'img/G17-cad2c3b9.webp';
 var PP_OT = 'img/PP_OT-bda2dff3.webp';
@@ -4762,7 +4771,7 @@ var SH1 = 'img/SH1-74f4879c.webp';
 var SH2 = 'img/SH2-e0a8d003.webp';
 var IMGS = {SH3:SH3, SH1:SH1, SH2:SH2, FH2:FH2, MC1:MC1, FR1:FR1, N1:N1,N2:N2,N3:N3,N4:N4,N5:N5,PR1:PR1, PR2:PR2, PR3:PR3, VA1:VA1, VA2:VA2, PH3:PH3, 
   SV1:SV1, BL1:BL1, ST1:ST1, NT1:NT1, NY1:NY1, NY2:NY2, TQ1:TQ1, CL1:CL1, CL3:CL3, BW1:BW1,
-  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, BN1:BN1, KCL:KCL};
+  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, BN1:BN1, KCL:KCL, KTW:KTW};
 window.__IMGS = IMGS;
 // gde je lice na svakoj fotografiji (udeo sirine i visine)
 // [x, y] = gde je glava u slici; treci broj = uvecanje kad je lik sitan u kadru
@@ -8281,7 +8290,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 /* v305: oprema se slozi u igraca, pa sve upadne u torbu */
 (function(){
   var wrap=document.getElementById('kit'), kit=document.getElementById('heroKit'); if(!wrap||!kit) return;
-  var it=[].slice.call(kit.querySelectorAll('.kit-i')), glow=kit.querySelector('.kit-glow'), tags=kit.querySelector('.kit-tags'), bag=kit.querySelector('.kit-bag'), bench=kit.querySelector('.kit-bench'), clay=wrap.querySelector('.kit-clay');
+  var it=[].slice.call(kit.querySelectorAll('.kit-i')), glow=kit.querySelector('.kit-glow'), tags=kit.querySelector('.kit-tags'), bag=kit.querySelector('.kit-bag'), bench=kit.querySelector('.kit-bench'), clay=wrap.querySelector('.kit-clay'), towel=kit.querySelector('.kit-towel'), btl=kit.querySelector('.kit-bottle');
   var R1=[0,1.5,8,-1,-1.5,2,-76], R0=[-3,2,6,-2,-2,2,-8];
   var PK=[5,4,3,2,1,0,6];               /* redosled pakovanja: patike, carape, sorc, znojnik, majica, kacket, reket */
   var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8316,6 +8325,16 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     /* klupa izlazi odozdo, pa torba prelazi na nju u luku i blago se ugne kad legne */
     var bn=ez(cl(raw,.83,.9)); bench.style.opacity=bn.toFixed(3); bench.style.transform='translate3d(0,'+((1-bn)*24).toFixed(2)+'vh,0)';
     if(clay){ var br=bench.getBoundingClientRect(), pr=clay.parentNode.getBoundingClientRect(), base=br.top-pr.top+br.height*.62-(1-bn)*0; clay.style.top=Math.round(base)+'px'; clay.style.height=Math.max(0,Math.round(pr.height-base))+'px'; clay.style.opacity=ez(cl(raw,.82,.9)).toFixed(3); }
+    if(towel&&btl){ var bL=bench.offsetLeft, bT=bench.offsetTop, bW=bench.offsetWidth, bH=bench.offsetHeight;
+      /* peskir visi preko naslona desnog sedista */
+      var tw=bW*.12; towel.style.width=tw+'px'; towel.style.left=(bL+bW*.628-tw/2)+'px'; towel.style.top=(bT+bH*.035)+'px';
+      var tg=ez(cl(raw,.875,.93)); towel.style.opacity=tg.toFixed(3); towel.style.transform='translate3d(0,'+((1-tg)*-40).toFixed(1)+'px,0) rotate('+((1-tg)*-6+1.2).toFixed(2)+'deg)';
+      /* flasica stoji na sljaci, levo ispred klupe */
+      var bh2=bH*.5; btl.style.height=bh2+'px'; btl.style.width=(bh2*260/900)+'px'; btl.style.left=(bL+bW*.1)+'px'; btl.style.top=(bT+bH*1.02-bh2)+'px';
+      var bg=cl(raw,.965,.992), be=1-Math.pow(1-bg,3), hop=Math.sin(Math.PI*cl(raw,.985,.998));
+      btl.style.opacity=Math.min(1,bg*2.5).toFixed(3); btl.style.transformOrigin='50% 100%';
+      btl.style.transform='translate3d(0,'+((1-be)*-60-hop*4).toFixed(1)+'px,0) rotate('+((1-be)*-10).toFixed(2)+'deg)';
+    }
     var m=eio(cl(raw,.89,.97)), land=Math.sin(Math.PI*cl(raw,.965,.995));
     var bw=bag.offsetWidth, bh=bag.offsetHeight, sc=1+((bench.offsetWidth*.36)/bw-1)*m;
     var tx=(bench.offsetLeft+bench.offsetWidth*.38)-(bag.offsetLeft+bw/2), ty=(bench.offsetTop+bench.offsetHeight*.55)-(bag.offsetTop+bh);
