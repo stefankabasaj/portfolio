@@ -3664,6 +3664,13 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 .js-reveal #off-photo .pair figure:nth-child(2){transition-delay:.12s}
 .js-reveal #off-photo .pair figure:nth-child(2) img{transition-delay:.12s}
 </style>
+<style id="v319">
+/* v319: kad se torba spakuje, izadje klupa i torba se spusti na nju */
+#kit{height:580vh!important}
+@media(max-width:899px){#kit{height:500vh!important}}
+#kit .kit-bench{position:absolute;left:-65%;top:63%;width:230%;max-width:none;height:auto;z-index:9;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+@media(max-width:899px){#kit .kit-bench{left:-37%;width:175%;top:68%}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/off-court#webpage","url":"https://www.stefkabasaj.com/off-court","name":"Off Court — Photography & Projects | Stefan Kabasaj","description":"Stefan Kabasaj off court: a look beyond the results, the photographs, projects and places behind the tennis player.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"Off Court","item":"https://www.stefkabasaj.com/off-court"}]}}</script>
 </head>
 <body class="lock">
@@ -3881,6 +3888,7 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
       <img class="kit-i k-socks" data-img="KS1" width="272" height="560" decoding="async" alt="White Adidas tennis socks">
       <img class="kit-i k-shoes" data-img="KH1" width="900" height="681" decoding="async" alt="Stefan Kabasaj's worn Adidas tennis shoes">
       <img class="kit-i k-racket" data-img="RK1" width="1600" height="596" decoding="async" alt="Stefan Kabasaj's Yonex racket">
+      <img class="kit-bench" data-img="BN1" width="1400" height="466" decoding="async" alt="Players' bench">
       <img class="kit-bag" data-img="BG1" width="1400" height="697" decoding="async" alt="Stefan Kabasaj's Yonex bag">
       <div class="kit-tags" aria-hidden="true">
         <span class="kit-tag g-cap"><em data-es="Gorra" data-fr="Casquette">Cap</em><i></i></span>
@@ -4716,6 +4724,7 @@ var KB1 = 'img/KB1-42160a34.webp';
 var KS1 = 'img/KS1-4ef867ff.webp';
 var KH1 = 'img/KH1-cf0b2aa9.webp';
 var KP1 = 'img/KP1-fc1457c8.webp';
+var BN1 = 'img/BN1-8a6bb251.webp';
 var PL1 = 'img/PL1-e6b5fdce.webp';
 var G17 = 'img/G17-cad2c3b9.webp';
 var PP_OT = 'img/PP_OT-bda2dff3.webp';
@@ -4745,7 +4754,7 @@ var SH1 = 'img/SH1-74f4879c.webp';
 var SH2 = 'img/SH2-e0a8d003.webp';
 var IMGS = {SH3:SH3, SH1:SH1, SH2:SH2, FH2:FH2, MC1:MC1, FR1:FR1, N1:N1,N2:N2,N3:N3,N4:N4,N5:N5,PR1:PR1, PR2:PR2, PR3:PR3, VA1:VA1, VA2:VA2, PH3:PH3, 
   SV1:SV1, BL1:BL1, ST1:ST1, NT1:NT1, NY1:NY1, NY2:NY2, TQ1:TQ1, CL1:CL1, CL3:CL3, BW1:BW1,
-  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1};
+  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, BN1:BN1};
 window.__IMGS = IMGS;
 // gde je lice na svakoj fotografiji (udeo sirine i visine)
 // [x, y] = gde je glava u slici; treci broj = uvecanje kad je lik sitan u kadru
@@ -8264,7 +8273,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 /* v305: oprema se slozi u igraca, pa sve upadne u torbu */
 (function(){
   var wrap=document.getElementById('kit'), kit=document.getElementById('heroKit'); if(!wrap||!kit) return;
-  var it=[].slice.call(kit.querySelectorAll('.kit-i')), glow=kit.querySelector('.kit-glow'), tags=kit.querySelector('.kit-tags'), bag=kit.querySelector('.kit-bag');
+  var it=[].slice.call(kit.querySelectorAll('.kit-i')), glow=kit.querySelector('.kit-glow'), tags=kit.querySelector('.kit-tags'), bag=kit.querySelector('.kit-bag'), bench=kit.querySelector('.kit-bench');
   var R1=[0,1.5,8,-1,-1.5,2,-76], R0=[-3,2,6,-2,-2,2,-8];
   var PK=[5,4,3,2,1,0,6];               /* redosled pakovanja: patike, carape, sorc, znojnik, majica, kacket, reket */
   var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8274,7 +8283,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
   var SH=' drop-shadow(0 14px 18px rgba(0,0,0,.4))', raf=0;
   function f(){ raf=0;
     var H=wrap.offsetHeight-innerHeight; if(H<=0||wrap.offsetParent===null) return;
-    var p=red?.7:cl(-wrap.getBoundingClientRect().top,0,H);
+    var raw=red?1:cl(-wrap.getBoundingClientRect().top,0,H), p=red?.7:cl(raw,0,.82);
     glow.style.opacity=ez(cl(p,.02,.3)).toFixed(3);
     var b=ez(cl(p,.73,.8));
     bag.style.opacity=b.toFixed(3);
@@ -8295,7 +8304,15 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
         s.filter=a>=1?'':'blur('+((1-e)*10).toFixed(2)+'px)'+SH;
       }
     }
-    var shut=cl(p,.97,1); bag.style.transform+=' scale('+(1+Math.sin(Math.PI*shut)*.025).toFixed(3)+')';
+    var shut=cl(p,.97,1);
+    /* klupa izlazi odozdo, pa torba prelazi na nju u luku i blago se ugne kad legne */
+    var bn=ez(cl(raw,.83,.9)); bench.style.opacity=bn.toFixed(3); bench.style.transform='translate3d(0,'+((1-bn)*24).toFixed(2)+'vh,0)';
+    var m=eio(cl(raw,.89,.97)), land=Math.sin(Math.PI*cl(raw,.965,.995));
+    var bw=bag.offsetWidth, bh=bag.offsetHeight, sc=1+((bench.offsetWidth*.36)/bw-1)*m;
+    var tx=(bench.offsetLeft+bench.offsetWidth*.38)-(bag.offsetLeft+bw/2), ty=(bench.offsetTop+bench.offsetHeight*.55)-(bag.offsetTop+bh);
+    var ox=tx*m, oy=ty*m - Math.sin(Math.PI*m)*innerHeight*.12;
+    bag.style.transformOrigin='50% 100%';
+    bag.style.transform='translate3d('+ox.toFixed(1)+'px,'+(oy+(1-b)*innerHeight*.3).toFixed(1)+'px,0) rotate('+(Math.sin(Math.PI*m)*-5).toFixed(2)+'deg) scale('+(sc*(1+Math.sin(Math.PI*shut)*.025)*(1+land*.02)).toFixed(4)+','+(sc*(1+Math.sin(Math.PI*shut)*.025)*(1-land*.04)).toFixed(4)+')';
     tags.classList.toggle('on',p>.6&&p<.74);
   }
   function q(){ if(!raf) raf=requestAnimationFrame(f); }
