@@ -3668,6 +3668,14 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 @media(max-width:899px){#kit{height:500vh!important}#kit .kit-end{left:25px;right:25px;bottom:12vh;font-size:30px}#kit .kit-court svg{height:auto;position:absolute;top:50%;translate:0 -42%;width:170%;left:-35%}}
 @media (prefers-reduced-motion:reduce){#kit .kit-court{display:none}#kit .kit-end{opacity:1;translate:0 0;position:relative;left:auto;bottom:auto;padding:0 25px 60px}}
 </style>
+<style id="v311">
+/* v311: teren i Stefanova figura iz On court scene, ali iz drugog ugla -- on ceka servis na osnovnoj liniji */
+#kit .kit-court{background:#b4582f!important}
+#kit .kit-court img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;max-width:none;transform-origin:56% 62%;will-change:transform}
+#kit .kit-court .kc-m{display:none}
+#kit .kit-court::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,10,6,.35) 0%,rgba(20,10,6,0) 30%,rgba(20,10,6,0) 70%,rgba(20,10,6,.45) 100%)}
+@media(max-width:899px){#kit .kit-court .kc-d{display:none}#kit .kit-court .kc-m{display:block;object-position:50% 60%}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/contact#webpage","url":"https://www.stefkabasaj.com/contact","name":"Contact | Stefan Kabasaj — Coaching & Hitting Partner","description":"Get in touch with Stefan Kabasaj about private coaching, hitting partner work, tournament travel (ATP / ITF), college tennis or media.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://www.stefkabasaj.com/contact"}]}}</script>
 </head>
 <body class="lock">
@@ -3876,22 +3884,8 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
       <span class="d1 b" data-es="de partido" data-fr="de match">Kit</span><span class="d2 b" aria-hidden="true" data-es="de partido" data-fr="de match">Kit</span>
     </h2>
     <div class="kit-court" aria-hidden="true">
-      <svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <linearGradient id="kcClay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a94e2b"/><stop offset=".55" stop-color="#bd5d33"/><stop offset="1" stop-color="#c76a3c"/></linearGradient>
-          <radialGradient id="kcVig" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>
-          <filter id="kcGrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .16  0 0 0 0 .08  0 0 0 .22 0"/></filter>
-        </defs>
-                        <g fill="none" stroke="#f3ece0" stroke-opacity=".86" stroke-width="3" stroke-linejoin="round">
-          <path d="M330 120 L670 120 L900 600 L100 600 Z"/>
-          <path d="M364 120 L292 600 M636 120 L708 600"/>
-          <path d="M313 250 L687 250 M246 470 L754 470"/>
-          <path d="M500 250 L500 470"/>
-          <path d="M500 120 L500 130 M500 600 L500 588"/>
-        </g>
-        <path d="M268 340 L732 340" stroke="#1b1b1b" stroke-opacity=".55" stroke-width="5"/>
-        <path d="M268 336 L732 336" stroke="#f3ece0" stroke-opacity=".9" stroke-width="2.5"/>
-              </svg>
+      <img class="kc-d" data-img="CT1" width="1920" height="907" decoding="async" alt="">
+      <img class="kc-m" data-img="CT2" width="780" height="1153" decoding="async" alt="">
     </div>
     <div class="kit" id="heroKit">
     <div class="kit-box">
@@ -4739,6 +4733,8 @@ var KB1 = 'img/KB1-42160a34.webp';
 var KS1 = 'img/KS1-4ef867ff.webp';
 var KH1 = 'img/KH1-cf0b2aa9.webp';
 var KP1 = 'img/KP1-fc1457c8.webp';
+var CT1 = 'img/CT1-5bf0a49d.webp';
+var CT2 = 'img/CT2-81a87488.webp';
 var PL1 = 'img/PL1-e6b5fdce.webp';
 var G17 = 'img/G17-cad2c3b9.webp';
 var PP_OT = 'img/PP_OT-bda2dff3.webp';
@@ -4768,7 +4764,7 @@ var SH1 = 'img/SH1-74f4879c.webp';
 var SH2 = 'img/SH2-e0a8d003.webp';
 var IMGS = {SH3:SH3, SH1:SH1, SH2:SH2, FH2:FH2, MC1:MC1, FR1:FR1, N1:N1,N2:N2,N3:N3,N4:N4,N5:N5,PR1:PR1, PR2:PR2, PR3:PR3, VA1:VA1, VA2:VA2, PH3:PH3, 
   SV1:SV1, BL1:BL1, ST1:ST1, NT1:NT1, NY1:NY1, NY2:NY2, TQ1:TQ1, CL1:CL1, CL3:CL3, BW1:BW1,
-  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1};
+  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, CT1:CT1, CT2:CT2};
 window.__IMGS = IMGS;
 // gde je lice na svakoj fotografiji (udeo sirine i visine)
 // [x, y] = gde je glava u slici; treci broj = uvecanje kad je lik sitan u kadru
@@ -8321,6 +8317,8 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     var shut=cl(p,.97,1), go=red?0:eio(cl(raw,.86,.96));
     bag.style.transform='translate3d('+(-go*80).toFixed(2)+'vw,'+((1-b)*30).toFixed(2)+'vh,0) rotate('+(-go*6).toFixed(2)+'deg) scale('+(1+Math.sin(Math.PI*shut)*.025).toFixed(3)+')';
     if(court) court.style.clipPath='inset(0 0 0 '+((1-go)*100).toFixed(2)+'%)';
+    if(court){ var zz=1.1-.1*eio(cl(raw,.86,1)); var ims=court.querySelectorAll('img'); for(var z=0;z<ims.length;z++) ims[z].style.transform='scale('+zz.toFixed(4)+')'; }
+    if(go>0) for(var h=0;h<it.length;h++) it[h].style.opacity=(parseFloat(it[h].style.opacity||0)*(1-go)*(go<.15?1:0)).toFixed(3);
     if(endT) endT.classList.toggle('on',raw>.95);
     tags.classList.toggle('on',p>.6&&p<.74);
   }
