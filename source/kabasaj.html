@@ -1691,7 +1691,7 @@ html{background:#154179}
   background-image:linear-gradient(rgba(2,34,76,.045) 1px,transparent 1px),
     linear-gradient(90deg,rgba(2,34,76,.045) 1px,transparent 1px),
     linear-gradient(180deg,rgba(255,253,240,0),rgba(2,34,76,.12));
-  background-size:16px 16px,16px 16px,100% 100%}
+  background-size:var(--G,16px) var(--G,16px),var(--G,16px) var(--G,16px),100% 100%}
 #page-contact .ct-foot .cf-nav{gap:0}
 #page-contact .ct-foot .cf-nav a{color:#2F6FE4;font-size:calc(var(--u)*1.75);line-height:1.08;letter-spacing:-.03em}
 #page-contact .ct-foot .cf-nav a.on,#page-contact .ct-foot .cf-nav a:hover{color:var(--ink)}
@@ -3252,7 +3252,7 @@ body.subpg header .logo{opacity:1!important;transform:none!important;pointer-eve
 body #page-on #oc-status, body #page-on #oc-words, body #page-on #oc-gallery, body #page-off #off-oncourt{
   background-color:#1F3B6C!important;
   background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(180deg,#223F74 0%,#1D3765 100%)!important;
-  background-size:16px 16px,16px 16px,auto!important}
+  background-size:var(--G,16px) var(--G,16px),var(--G,16px) var(--G,16px),auto!important;background-position:var(--gx,0px) var(--gy,0px),var(--gx,0px) var(--gy,0px),0 0!important}
 </style>
 <style id="v250">
 /* v250: jedna ista svetlija plava svuda -- i na pocetnim ekranima (umesto tamnoplave) */
@@ -3292,7 +3292,7 @@ body{background:#1F3B6C!important}
 /* uvecani prikaz */
 .gxl{position:fixed;inset:0;z-index:10001;background:#101010;opacity:0;visibility:hidden;transition:opacity .45s cubic-bezier(.4,0,0,1),visibility 0s .45s;color:#FFFDF0}
 .gxl.on{opacity:1;visibility:visible;transition:opacity .45s cubic-bezier(.4,0,0,1)}
-.gxl::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px);background-size:16px 16px}
+.gxl::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px);background-size:var(--G,16px) var(--G,16px)}
 .gxl-vp{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .gxl-vp::-webkit-scrollbar{display:none}
 .gxl-s{flex:none;width:100vw;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:84px clamp(16px,6vw,120px) 110px}
@@ -3319,7 +3319,7 @@ html.gxl-lock,html.gxl-lock body{overflow:hidden!important}
 /* v252: niz fotografija lagano klizi sam; "sve fotografije" je sada pregled preko celog ekrana (mreza), bez razvlacenja strane */
 .gxa{position:fixed;inset:0;z-index:9990;background:#101010;color:#FFFDF0;opacity:0;visibility:hidden;transition:opacity .45s cubic-bezier(.4,0,0,1),visibility 0s .45s}
 .gxa.on{opacity:1;visibility:visible;transition:opacity .45s cubic-bezier(.4,0,0,1)}
-.gxa::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px);background-size:16px 16px}
+.gxa::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,253,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.05) 1px,transparent 1px);background-size:var(--G,16px) var(--G,16px)}
 .gxa-top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,3vw,40px);
   background:linear-gradient(#101010 55%,rgba(16,16,16,0))}
 .gxa-h{font-family:var(--display,inherit);font-weight:600;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.01em;text-transform:uppercase;line-height:1}
