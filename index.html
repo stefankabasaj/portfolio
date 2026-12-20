@@ -3613,13 +3613,12 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 </style>
 <style id="v301">
 /* v301-v303: oprema ispod Off court dela -- pada na svoje mesto, slozena u obliku igraca, sa reketom u ruci */
-#kit{height:480vh;padding:0;position:relative}
-#kit .kit-bag{position:absolute;left:-10%;top:80%;width:120%;max-width:none;height:auto;z-index:10;opacity:0;will-change:transform,opacity}
+#kit{height:360vh;padding:0;position:relative}
 #kit .kit-pin{position:sticky;top:0;height:100svh;overflow:hidden}
 #kit .kit-head{position:absolute;left:65px;top:190px;margin:0;z-index:2;font-size:96px!important;line-height:.9!important;letter-spacing:-.03em!important}
 #kit .kit{position:absolute;inset:0;pointer-events:none}
 #kit .kit-box{position:absolute;left:64%;top:8vh;height:min(76vh,720px);aspect-ratio:.5;translate:-50% 0}
-#kit .kit-glow{position:absolute;left:-90%;right:-90%;top:-12%;bottom:-20%;opacity:0;
+#kit .kit-glow{display:none!important;position:absolute;left:-90%;right:-90%;top:-12%;bottom:-20%;opacity:0;
   background:radial-gradient(42% 44% at 50% 50%,rgba(255,250,235,.15),rgba(255,250,235,.06) 42%,rgba(255,250,235,0) 70%),radial-gradient(30% 6% at 50% 104%,rgba(255,250,235,.07),rgba(255,250,235,0) 100%)}
 #kit .kit-i{position:absolute;display:block;height:auto;max-width:none;opacity:0;will-change:transform,opacity,filter;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4))}
 #kit .k-cap{left:38%;top:3%;width:24%;z-index:3}
@@ -3649,7 +3648,7 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 #kit .g-racket{--x:118%;top:80%}
 #kit .kit-tags.on .g-shirt{transition-delay:.08s}#kit .kit-tags.on .g-shorts{transition-delay:.16s}#kit .kit-tags.on .g-socks{transition-delay:.24s}
 #kit .kit-tags.on .g-shoes{transition-delay:.32s}#kit .kit-tags.on .g-band{transition-delay:.12s}#kit .kit-tags.on .g-racket{transition-delay:.2s}
-@media(max-width:899px){#kit{height:420vh}#kit .kit-head{left:25px;top:96px;font-size:46.8px!important}
+@media(max-width:899px){#kit{height:320vh}#kit .kit-head{left:25px;top:96px;font-size:46.8px!important}
   #kit .kit-box{left:44%;top:25vh;height:min(62vh,500px)}#kit .kit-tags{display:none}}
 @media (prefers-reduced-motion:reduce){#kit{height:auto;min-height:100svh}#kit .kit-pin{position:relative}#kit .kit-i,#kit .kit-glow{opacity:1}#kit .kit-tag{opacity:.9;translate:0 0}}
 </style>
@@ -3871,7 +3870,6 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
       <img class="kit-i k-socks" data-img="KS1" width="272" height="560" decoding="async" alt="White Adidas tennis socks">
       <img class="kit-i k-shoes" data-img="KH1" width="900" height="681" decoding="async" alt="Stefan Kabasaj's worn Adidas tennis shoes">
       <img class="kit-i k-racket" data-img="RK1" width="1600" height="596" decoding="async" alt="Stefan Kabasaj's Yonex racket">
-      <img class="kit-bag" data-img="BG1" width="1400" height="697" decoding="async" alt="Stefan Kabasaj's Yonex bag">
       <div class="kit-tags" aria-hidden="true">
         <span class="kit-tag g-cap"><em data-es="Gorra" data-fr="Casquette">Cap</em><i></i></span>
         <span class="kit-tag g-shirt"><em data-es="Camiseta" data-fr="Maillot">Shirt</em><i></i></span>
@@ -8251,53 +8249,26 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 })();
 </script>
 <script>
-/* v306: oprema se slozi u igraca, pa sve uleti u torbu kao pravo pakovanje -- luk, pad unutra, torba se ugne pri svakom padu, drska reketa viri sa kraja torbe */
+/* v304: oprema ispod Off court dela -- mirno pojavljivanje: blagi spust, iz mutnog u ostro */
 (function(){
   var wrap=document.getElementById('kit'), kit=document.getElementById('heroKit'); if(!wrap||!kit) return;
-  var it=[].slice.call(kit.querySelectorAll('.kit-i')), glow=kit.querySelector('.kit-glow'), tags=kit.querySelector('.kit-tags'), bag=kit.querySelector('.kit-bag');
+  var it=[].slice.call(kit.querySelectorAll('.kit-i')), glow=kit.querySelector('.kit-glow'), tags=kit.querySelector('.kit-tags');
   var R1=[0,1.5,8,-1,-1.5,2,-76], R0=[-3,2,6,-2,-2,2,-8];
-  var PK=[5,4,3,2,1,0,6];               /* redosled: patike, carape, sorc, znojnik, majica, kacket, reket */
-  var SC=[.36,.36,.5,.36,.4,.34,.62];   /* velicina pri ulasku u torbu */
-  var SPIN=[-30,40,25,-35,20,-25,-10];
-  var XO=[-.16,.12,.2,-.08,.06,-.2,.1];  /* gde u torbi pada (udeo sirine torbe od sredine) */
   var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function cl(x,a,b){return Math.max(0,Math.min(1,(x-a)/(b-a)))}
   function ez(t){return 1-Math.pow(1-t,4)}
-  function eo(t){return 1-Math.pow(1-t,2)}
-  var SH=' drop-shadow(0 14px 18px rgba(0,0,0,.4))', raf=0, T0=.785, DT=.024, DUR=.058;
+  var SH=' drop-shadow(0 14px 18px rgba(0,0,0,.4))', raf=0;
   function f(){ raf=0;
     var H=wrap.offsetHeight-innerHeight; if(H<=0||wrap.offsetParent===null) return;
-    var p=red?.7:cl(-wrap.getBoundingClientRect().top,0,H);
-    glow.style.opacity=ez(cl(p,.02,.3)).toFixed(3);
-    var b=ez(cl(p,.72,.79));
-    var bw=bag.offsetWidth, bh=bag.offsetHeight, bx=bag.offsetLeft+bw*.5, top=bag.offsetTop;
-    var sq=0;
+    var p=cl(-wrap.getBoundingClientRect().top,0,H);
+    glow.style.opacity=(red?1:ez(cl(p,.02,.35))).toFixed(3);
     for(var i=0;i<it.length;i++){
-      var el=it[i], a=cl(p,.04+i*.065,.18+i*.065), e=ez(a), s=el.style, st=T0+PK[i]*DT;
-      var k=cl(p,st,st+DUR);
-      sq=Math.max(sq, Math.sin(Math.PI*cl(p,st+DUR*.92,st+DUR+.014)));
-      if(k>0){
-        var cx=el.offsetLeft+el.offsetWidth/2, cy=el.offsetTop+el.offsetHeight/2;
-        var tx=bx+XO[i]*bw, mouth=top+bh*.2, inside=top+bh*(i===6?.56:.78);
-        var k1=cl(k,0,.62), k2=cl(k,.62,1), x, y;
-        x=cx+(tx-cx)*eo(k1);
-        if(k2<=0){ var ya=mouth-bh*.55; y=cy+(ya-cy)*eo(k1) - Math.sin(Math.PI*k1)*bh*.35; }
-        else { y=(mouth-bh*.55)+((inside)-(mouth-bh*.55))*(k2*k2); }
-        var sct=i===6?bw*1.02/el.offsetWidth:SC[i], sc=1+(sct-1)*eo(k1);
-        var rot=i===6 ? R1[i]+(-4-R1[i])*eo(k1) : R1[i]+SPIN[i]*eo(k1)*(1-k2*.4);
-        s.opacity=(i===6?1:1-cl(k2,.8,1)).toFixed(3);
-        s.transform='translate3d('+(x-cx).toFixed(1)+'px,'+(y-cy).toFixed(1)+'px,0) rotate('+rot.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
-        s.filter=SH;
-      } else {
-        s.opacity=Math.min(1,a*1.8).toFixed(3);
-        s.transform='translate3d(0,'+((1-e)*-5).toFixed(2)+'vh,0) rotate('+(R1[i]+(1-e)*R0[i]).toFixed(2)+'deg) scale('+(1+(1-e)*.05).toFixed(3)+')';
-        s.filter=a>=1?'':'blur('+((1-e)*10).toFixed(2)+'px)'+SH;
-      }
+      var a=red?1:cl(p,.05+i*.08,.21+i*.08), e=ez(a), s=it[i].style;
+      s.opacity=Math.min(1,a*1.8).toFixed(3);
+      s.transform='translate3d(0,'+((1-e)*-5).toFixed(2)+'vh,0) rotate('+(R1[i]+(1-e)*R0[i]).toFixed(2)+'deg) scale('+(1+(1-e)*.05).toFixed(3)+')';
+      s.filter=a>=1?'':'blur('+((1-e)*10).toFixed(2)+'px)'+SH;
     }
-    bag.style.opacity=b.toFixed(3);
-    bag.style.transformOrigin='50% 100%';
-    bag.style.transform='translate3d(0,'+((1-b)*30).toFixed(2)+'vh,0) scale('+(1+sq*.018).toFixed(4)+','+(1-sq*.035).toFixed(4)+')';
-    tags.classList.toggle('on',p>.6&&p<.72);
+    tags.classList.toggle('on',red||p>.74);
   }
   function q(){ if(!raf) raf=requestAnimationFrame(f); }
   addEventListener('scroll',q,{passive:true}); addEventListener('resize',q); q();
