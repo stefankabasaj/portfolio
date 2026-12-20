@@ -3655,6 +3655,19 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 </style>
 
 
+<style id="v310">
+/* v310: kad se torba spakuje, ode ulevo, a iza nje se otvori teren od sljake */
+#kit{height:580vh!important}
+#kit .kit-court{position:absolute;inset:0;z-index:0;clip-path:inset(0 0 0 100%);will-change:clip-path;background:radial-gradient(120% 90% at 50% 55%,#c4643a 0%,#b5572f 55%,#7f3a1d 100%)}
+#kit .kit-court svg{width:100%;height:100%;display:block}
+#kit .kit-head{z-index:3}
+#kit .kit{z-index:1}
+#kit .kit-end{position:absolute;left:65px;bottom:12vh;margin:0;z-index:3;max-width:520px;color:#fffdf0;opacity:0;translate:0 14px;transition:opacity .7s,translate .7s;
+  font-weight:700;font-size:clamp(28px,3.4vw,48px);line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+#kit .kit-end.on{opacity:1;translate:0 0}
+@media(max-width:899px){#kit{height:500vh!important}#kit .kit-end{left:25px;right:25px;bottom:12vh;font-size:30px}#kit .kit-court svg{height:auto;position:absolute;top:50%;translate:0 -42%;width:170%;left:-35%}}
+@media (prefers-reduced-motion:reduce){#kit .kit-court{display:none}#kit .kit-end{opacity:1;translate:0 0;position:relative;left:auto;bottom:auto;padding:0 25px 60px}}
+</style>
 </head>
 <body class="lock">
 <a class="skip" href="#profile" data-es="Saltar al contenido" data-fr="Aller au contenu">Skip to content</a>
@@ -3861,6 +3874,24 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
       <span class="d1" data-es="Equipación" data-fr="Tenue">Match day</span><span class="d2" aria-hidden="true" data-es="Equipación" data-fr="Tenue">Match day</span><br>
       <span class="d1 b" data-es="de partido" data-fr="de match">Kit</span><span class="d2 b" aria-hidden="true" data-es="de partido" data-fr="de match">Kit</span>
     </h2>
+    <div class="kit-court" aria-hidden="true">
+      <svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="kcClay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a94e2b"/><stop offset=".55" stop-color="#bd5d33"/><stop offset="1" stop-color="#c76a3c"/></linearGradient>
+          <radialGradient id="kcVig" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>
+          <filter id="kcGrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .16  0 0 0 0 .08  0 0 0 .22 0"/></filter>
+        </defs>
+                        <g fill="none" stroke="#f3ece0" stroke-opacity=".86" stroke-width="3" stroke-linejoin="round">
+          <path d="M330 120 L670 120 L900 600 L100 600 Z"/>
+          <path d="M364 120 L292 600 M636 120 L708 600"/>
+          <path d="M313 250 L687 250 M246 470 L754 470"/>
+          <path d="M500 250 L500 470"/>
+          <path d="M500 120 L500 130 M500 600 L500 588"/>
+        </g>
+        <path d="M268 340 L732 340" stroke="#1b1b1b" stroke-opacity=".55" stroke-width="5"/>
+        <path d="M268 336 L732 336" stroke="#f3ece0" stroke-opacity=".9" stroke-width="2.5"/>
+              </svg>
+    </div>
     <div class="kit" id="heroKit">
     <div class="kit-box">
       <i class="kit-glow" aria-hidden="true"></i>
@@ -3882,6 +3913,7 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
         <span class="kit-tag r g-racket"><i></i><em data-es="Yonex, cordaje amarillo" data-fr="Yonex, cordage jaune">Yonex, yellow strings</em></span>
       </div>
     </div>
+    <p class="kit-end" data-es="Listo para el próximo partido." data-fr="Prêt pour le prochain match.">Packed for the next match.</p>
   </div>
 </section>
 
@@ -8254,7 +8286,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 /* v305: oprema se slozi u igraca, pa sve upadne u torbu */
 (function(){
   var wrap=document.getElementById('kit'), kit=document.getElementById('heroKit'); if(!wrap||!kit) return;
-  var it=[].slice.call(kit.querySelectorAll('.kit-i')), glow=kit.querySelector('.kit-glow'), tags=kit.querySelector('.kit-tags'), bag=kit.querySelector('.kit-bag');
+  var it=[].slice.call(kit.querySelectorAll('.kit-i')), glow=kit.querySelector('.kit-glow'), tags=kit.querySelector('.kit-tags'), bag=kit.querySelector('.kit-bag'), court=wrap.querySelector('.kit-court'), endT=wrap.querySelector('.kit-end');
   var R1=[0,1.5,8,-1,-1.5,2,-76], R0=[-3,2,6,-2,-2,2,-8];
   var PK=[5,4,3,2,1,0,6];               /* redosled pakovanja: patike, carape, sorc, znojnik, majica, kacket, reket */
   var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8264,7 +8296,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
   var SH=' drop-shadow(0 14px 18px rgba(0,0,0,.4))', raf=0;
   function f(){ raf=0;
     var H=wrap.offsetHeight-innerHeight; if(H<=0||wrap.offsetParent===null) return;
-    var p=red?.7:cl(-wrap.getBoundingClientRect().top,0,H);
+    var raw=red?.7:cl(-wrap.getBoundingClientRect().top,0,H), p=cl(raw,0,.83);
     glow.style.opacity=ez(cl(p,.02,.3)).toFixed(3);
     var b=ez(cl(p,.73,.8));
     bag.style.opacity=b.toFixed(3);
@@ -8285,7 +8317,10 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
         s.filter=a>=1?'':'blur('+((1-e)*10).toFixed(2)+'px)'+SH;
       }
     }
-    var shut=cl(p,.97,1); bag.style.transform+=' scale('+(1+Math.sin(Math.PI*shut)*.025).toFixed(3)+')';
+    var shut=cl(p,.97,1), go=red?0:eio(cl(raw,.86,.96));
+    bag.style.transform='translate3d('+(-go*80).toFixed(2)+'vw,'+((1-b)*30).toFixed(2)+'vh,0) rotate('+(-go*6).toFixed(2)+'deg) scale('+(1+Math.sin(Math.PI*shut)*.025).toFixed(3)+')';
+    if(court) court.style.clipPath='inset(0 0 0 '+((1-go)*100).toFixed(2)+'%)';
+    if(endT) endT.classList.toggle('on',raw>.95);
     tags.classList.toggle('on',p>.6&&p<.74);
   }
   function q(){ if(!raf) raf=requestAnimationFrame(f); }
