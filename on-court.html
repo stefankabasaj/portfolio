@@ -3611,6 +3611,48 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 @media(min-width:900px){#off-studio .st-cam{top:58%!important;width:min(32vw,520px)!important}#off-studio .cam-print{top:4%!important}}
 @media(max-width:899px){#off-studio .st-cam{top:23.5%!important}#off-studio .cam-svg{transform:scale(.7)!important;transform-origin:50% 62%!important}#off-studio .cam-print{top:12%!important;width:30%!important}}
 </style>
+<style id="v301">
+/* v301-v303: oprema ispod Off court dela -- pada na svoje mesto, slozena u obliku igraca, sa reketom u ruci */
+#kit{height:480vh;padding:0;position:relative}
+#kit .kit-bag{position:absolute;left:-10%;top:80%;width:120%;max-width:none;height:auto;z-index:10;opacity:0;will-change:transform,opacity}
+#kit .kit-pin{position:sticky;top:0;height:100svh;overflow:hidden}
+#kit .kit-head{position:absolute;left:65px;top:190px;margin:0;z-index:2;font-size:96px!important;line-height:.9!important;letter-spacing:-.03em!important}
+#kit .kit{position:absolute;inset:0;pointer-events:none}
+#kit .kit-box{position:absolute;left:64%;top:8vh;height:min(76vh,720px);aspect-ratio:.5;translate:-50% 0}
+#kit .kit-glow{display:none!important;position:absolute;left:-90%;right:-90%;top:-12%;bottom:-20%;opacity:0;
+  background:radial-gradient(42% 44% at 50% 50%,rgba(255,250,235,.15),rgba(255,250,235,.06) 42%,rgba(255,250,235,0) 70%),radial-gradient(30% 6% at 50% 104%,rgba(255,250,235,.07),rgba(255,250,235,0) 100%)}
+#kit .kit-i{position:absolute;display:block;height:auto;max-width:none;opacity:0;will-change:transform,opacity,filter;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4))}
+#kit .k-cap{left:38%;top:3%;width:24%;z-index:3}
+#kit .k-shirt{left:16%;top:14%;width:68%;z-index:3}
+#kit .k-band{left:85%;top:31%;width:14%;z-index:4}
+#kit .k-shorts{left:23%;top:47.5%;width:54%;z-index:2}
+#kit .k-socks{left:39%;top:70%;width:22%;z-index:1}
+#kit .k-shoes{left:27%;top:88%;width:46%;z-index:2}
+#kit .k-racket{left:62%;top:54.4%;width:92%;z-index:5;transform-origin:50% 50%}
+#kit .kit-tags{position:absolute;inset:0}
+#kit .kit-tag{position:absolute;display:flex;align-items:center;gap:12px;white-space:nowrap;opacity:0;translate:0 6px;transition:opacity .6s,translate .6s;
+  font:500 11px/1 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.12em;text-transform:uppercase;color:#f3f1e8}
+#kit .kit-tag i{position:relative;display:block;width:64px;height:1px;background:linear-gradient(90deg,rgba(243,241,232,.15),rgba(243,241,232,.55))}
+#kit .kit-tag i::after{content:"";position:absolute;right:-3px;top:-2.5px;width:6px;height:6px;border-radius:50%;background:#e6f04a;box-shadow:0 0 0 3px rgba(230,240,74,.16)}
+#kit .kit-tag.r i{background:linear-gradient(90deg,rgba(243,241,232,.55),rgba(243,241,232,.15))}
+#kit .kit-tag.r i::after{right:auto;left:-3px}
+#kit .kit-tag em{font-style:normal}
+#kit .kit-tag:not(.r){right:calc(100% - var(--x));flex-direction:row}
+#kit .kit-tag.r{left:var(--x)}
+#kit .kit-tags.on .kit-tag{opacity:.9;translate:0 0}
+#kit .g-cap{--x:39%;top:9%}
+#kit .g-shirt{--x:20%;top:24%}
+#kit .g-shorts{--x:26%;top:58%}
+#kit .g-socks{--x:41%;top:80%}
+#kit .g-shoes{--x:30%;top:97%}
+#kit .g-band{--x:99%;top:35%}
+#kit .g-racket{--x:118%;top:80%}
+#kit .kit-tags.on .g-shirt{transition-delay:.08s}#kit .kit-tags.on .g-shorts{transition-delay:.16s}#kit .kit-tags.on .g-socks{transition-delay:.24s}
+#kit .kit-tags.on .g-shoes{transition-delay:.32s}#kit .kit-tags.on .g-band{transition-delay:.12s}#kit .kit-tags.on .g-racket{transition-delay:.2s}
+@media(max-width:899px){#kit{height:420vh}#kit .kit-head{left:25px;top:96px;font-size:46.8px!important}
+  #kit .kit-box{left:44%;top:25vh;height:min(62vh,500px)}#kit .kit-tags{display:none}}
+@media (prefers-reduced-motion:reduce){#kit{height:auto;min-height:100svh}#kit .kit-pin{position:relative}#kit .kit-i,#kit .kit-glow{opacity:1}#kit .kit-tag{opacity:.9;translate:0 0}}
+</style>
 
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/on-court#webpage","url":"https://www.stefkabasaj.com/on-court","name":"On Court — Results, College Tennis & Coaching | Stefan Kabasaj","description":"Stefan Kabasaj on court: junior results in Serbia, NCAA Division I college tennis in the US, and the players he coaches and travels with on tour.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"On Court","item":"https://www.stefkabasaj.com/on-court"}]}}</script>
@@ -3809,6 +3851,37 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
     <div class="brack dark-brack glass">
       <p data-es="La vida fuera de los partidos: las fotos que hago de viaje, las cosas que construyo y los jugadores con los que trabajo." data-fr="La vie loin des matchs&#160;: les photos que je prends en route, ce que je construis et les joueurs avec qui je travaille.">Life away from matches &#8212; the photos I take on the road, the things I build, and the players I work with.</p>
       <a class="disc" href="#off" data-es="Descubre más" data-fr="En savoir plus">Discover more</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OPREMA ===================== -->
+<section class="sec dark kit-sec" id="kit" aria-label="Match day kit">
+  <div class="kit-pin">
+    <h2 class="dbl-head kit-head">
+      <span class="d1" data-es="Equipación" data-fr="Tenue">Match day</span><span class="d2" aria-hidden="true" data-es="Equipación" data-fr="Tenue">Match day</span><br>
+      <span class="d1 b" data-es="de partido" data-fr="de match">Kit</span><span class="d2 b" aria-hidden="true" data-es="de partido" data-fr="de match">Kit</span>
+    </h2>
+    <div class="kit" id="heroKit">
+    <div class="kit-box">
+      <i class="kit-glow" aria-hidden="true"></i>
+      <img class="kit-i k-cap" data-img="KC1" width="528" height="600" decoding="async" alt="White Adidas cap">
+      <img class="kit-i k-shirt" data-img="KT1" width="797" height="900" decoding="async" alt="Blue striped Adidas tennis shirt">
+      <img class="kit-i k-band" data-img="KB1" width="250" height="360" decoding="async" alt="White Adidas wristband">
+      <img class="kit-i k-shorts" data-img="KP1" width="700" height="648" decoding="async" alt="White Adidas tennis shorts">
+      <img class="kit-i k-socks" data-img="KS1" width="272" height="560" decoding="async" alt="White Adidas tennis socks">
+      <img class="kit-i k-shoes" data-img="KH1" width="900" height="681" decoding="async" alt="Stefan Kabasaj's worn Adidas tennis shoes">
+      <img class="kit-i k-racket" data-img="RK1" width="1600" height="596" decoding="async" alt="Stefan Kabasaj's Yonex racket">
+      <img class="kit-bag" data-img="BG1" width="1400" height="697" decoding="async" alt="Stefan Kabasaj's Yonex bag">
+      <div class="kit-tags" aria-hidden="true">
+        <span class="kit-tag g-cap"><em data-es="Gorra" data-fr="Casquette">Cap</em><i></i></span>
+        <span class="kit-tag g-shirt"><em data-es="Camiseta" data-fr="Maillot">Shirt</em><i></i></span>
+        <span class="kit-tag g-shorts"><em data-es="Pantalón corto" data-fr="Short">Shorts</em><i></i></span>
+        <span class="kit-tag g-socks"><em data-es="Calcetines" data-fr="Chaussettes">Socks</em><i></i></span>
+        <span class="kit-tag g-shoes"><em data-es="Zapatillas" data-fr="Chaussures">Shoes</em><i></i></span>
+        <span class="kit-tag r g-band"><i></i><em data-es="Muñequera" data-fr="Poignet">Wristband</em></span>
+        <span class="kit-tag r g-racket"><i></i><em data-es="Yonex, cordaje amarillo" data-fr="Yonex, cordage jaune">Yonex, yellow strings</em></span>
+      </div>
     </div>
   </div>
 </section>
@@ -4628,6 +4701,12 @@ var BG1 = 'img/BG1-6f2b2ed2.webp';
 var WB1 = 'img/WB1-fa66c209.webp';
 var LP1 = 'img/LP1-b091bef5.webp';
 var TW1 = 'img/TW1-da433f03.webp';
+var KC1 = 'img/KC1-4957398e.webp';
+var KT1 = 'img/KT1-c88bf147.webp';
+var KB1 = 'img/KB1-42160a34.webp';
+var KS1 = 'img/KS1-4ef867ff.webp';
+var KH1 = 'img/KH1-cf0b2aa9.webp';
+var KP1 = 'img/KP1-fc1457c8.webp';
 var PL1 = 'img/PL1-e6b5fdce.webp';
 var G17 = 'img/G17-cad2c3b9.webp';
 var PP_OT = 'img/PP_OT-bda2dff3.webp';
@@ -4657,7 +4736,7 @@ var SH1 = 'img/SH1-74f4879c.webp';
 var SH2 = 'img/SH2-e0a8d003.webp';
 var IMGS = {SH3:SH3, SH1:SH1, SH2:SH2, FH2:FH2, MC1:MC1, FR1:FR1, N1:N1,N2:N2,N3:N3,N4:N4,N5:N5,PR1:PR1, PR2:PR2, PR3:PR3, VA1:VA1, VA2:VA2, PH3:PH3, 
   SV1:SV1, BL1:BL1, ST1:ST1, NT1:NT1, NY1:NY1, NY2:NY2, TQ1:TQ1, CL1:CL1, CL3:CL3, BW1:BW1,
-  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1};
+  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1};
 window.__IMGS = IMGS;
 // gde je lice na svakoj fotografiji (udeo sirine i visine)
 // [x, y] = gde je glava u slici; treci broj = uvecanje kad je lik sitan u kadru
@@ -8170,6 +8249,48 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     cap2.classList.toggle('on', p>.8);
   }
   raf=requestAnimationFrame(f);
+})();
+</script>
+<script>
+/* v305: oprema se slozi u igraca, pa sve upadne u torbu */
+(function(){
+  var wrap=document.getElementById('kit'), kit=document.getElementById('heroKit'); if(!wrap||!kit) return;
+  var it=[].slice.call(kit.querySelectorAll('.kit-i')), glow=kit.querySelector('.kit-glow'), tags=kit.querySelector('.kit-tags'), bag=kit.querySelector('.kit-bag');
+  var R1=[0,1.5,8,-1,-1.5,2,-76], R0=[-3,2,6,-2,-2,2,-8];
+  var PK=[5,4,3,2,1,0,6];               /* redosled pakovanja: patike, carape, sorc, znojnik, majica, kacket, reket */
+  var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cl(x,a,b){return Math.max(0,Math.min(1,(x-a)/(b-a)))}
+  function ez(t){return 1-Math.pow(1-t,4)}
+  function eio(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  var SH=' drop-shadow(0 14px 18px rgba(0,0,0,.4))', raf=0;
+  function f(){ raf=0;
+    var H=wrap.offsetHeight-innerHeight; if(H<=0||wrap.offsetParent===null) return;
+    var p=red?.7:cl(-wrap.getBoundingClientRect().top,0,H);
+    glow.style.opacity=ez(cl(p,.02,.3)).toFixed(3);
+    var b=ez(cl(p,.73,.8));
+    bag.style.opacity=b.toFixed(3);
+    bag.style.transform='translate3d(0,'+((1-b)*30).toFixed(2)+'vh,0)';
+    var bx=bag.offsetLeft+bag.offsetWidth*.5, by=bag.offsetTop+bag.offsetHeight*.3;
+    for(var i=0;i<it.length;i++){
+      var el=it[i], a=cl(p,.04+i*.065,.18+i*.065), e=ez(a), s=el.style;
+      var k=eio(cl(p,.78+PK[i]*.022,.85+PK[i]*.022));
+      if(k>0){
+        var cx=el.offsetLeft+el.offsetWidth/2, cy=el.offsetTop+el.offsetHeight/2;
+        var dx=(bx-cx)*k, dy=(by-cy)*k - Math.sin(Math.PI*k)*innerHeight*.07;
+        s.opacity=(1-cl(k,.75,1)).toFixed(3);
+        s.transform='translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,0) rotate('+(R1[i]+k*(i===6?-14:24)).toFixed(2)+'deg) scale('+(1-.72*k).toFixed(3)+')';
+        s.filter=SH;
+      } else {
+        s.opacity=Math.min(1,a*1.8).toFixed(3);
+        s.transform='translate3d(0,'+((1-e)*-5).toFixed(2)+'vh,0) rotate('+(R1[i]+(1-e)*R0[i]).toFixed(2)+'deg) scale('+(1+(1-e)*.05).toFixed(3)+')';
+        s.filter=a>=1?'':'blur('+((1-e)*10).toFixed(2)+'px)'+SH;
+      }
+    }
+    var shut=cl(p,.97,1); bag.style.transform+=' scale('+(1+Math.sin(Math.PI*shut)*.025).toFixed(3)+')';
+    tags.classList.toggle('on',p>.6&&p<.74);
+  }
+  function q(){ if(!raf) raf=requestAnimationFrame(f); }
+  addEventListener('scroll',q,{passive:true}); addEventListener('resize',q); q();
 })();
 </script>
 
