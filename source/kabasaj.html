@@ -3682,34 +3682,6 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 #kit .kit{z-index:1}
 @media(max-width:899px){#kit .kit-bench{width:94vw!important;left:calc(50% - 41vw)!important;top:66%!important}}
 </style>
-<style id="v324">
-#collab .cv-list{margin-top:56px;border-top:1px solid rgba(2,34,76,.22);position:relative}
-#collab .cv-row{position:relative;border-bottom:1px solid rgba(2,34,76,.22);padding:22px 0 24px}
-#collab .cv-tag{display:block;font-family:var(--mono);font-size:12px;line-height:12px;letter-spacing:.015em;text-transform:uppercase;color:var(--ink);opacity:.62;margin-bottom:12px}
-#collab .cv-name{display:block;font-weight:700;text-transform:uppercase;letter-spacing:-.03em;line-height:.9;font-size:44px;color:var(--ink);transition:color .5s cubic-bezier(.4,0,0,1),opacity .5s cubic-bezier(.4,0,0,1),transform .6s cubic-bezier(.4,0,0,1)}
-#collab .cv-ph{margin:18px 0 0;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#E8E6DC}
-#collab .cv-ph img{width:100%;height:100%;object-fit:cover;display:block}
-.js-reveal #collab .cv-ph{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.65,0,.15,1)}
-.js-reveal #collab .cv-ph img{transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.7,.1,1)}
-.js-reveal #collab .cv-row.in .cv-ph{clip-path:inset(0)}
-.js-reveal #collab .cv-row.in .cv-ph img{transform:scale(1.001)}
-#collab .cv-float{display:none}
-@media(min-width:900px){
- #collab .cv-list{margin-top:80px}
- #collab .cv-row{display:grid;grid-template-columns:1fr 3fr;align-items:center;padding:34px 0 30px;cursor:default}
- #collab .cv-tag{margin:0}
- #collab .cv-name{font-size:calc(88 * var(--ru,1px))}
- #collab .cv-ph{display:none}
- #collab .cv-list.hov .cv-row:not(.on) .cv-name{opacity:.22}
- #collab .cv-row.on .cv-name{color:#056BEB;transform:translateX(18px)}
- #collab .cv-float{display:block;position:absolute;left:0;top:0;width:260px;aspect-ratio:4/5;border-radius:6px;overflow:hidden;pointer-events:none;z-index:3;
-   clip-path:inset(100% 0 0 0);transition:clip-path .7s cubic-bezier(.65,0,.15,1);will-change:transform}
- #collab .cv-float.on{clip-path:inset(0)}
- #collab .cv-float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .45s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
- #collab .cv-float img.on{opacity:1;transform:none}
-}
-@media(prefers-reduced-motion:reduce){.js-reveal #collab .cv-ph{clip-path:none}.js-reveal #collab .cv-ph img{transform:none}}
-</style>
 </head>
 <body class="lock">
 <a class="skip" href="#profile" data-es="Saltar al contenido" data-fr="Aller au contenu">Skip to content</a>
@@ -3996,11 +3968,11 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
       </div>
       <h2 class="cb-head"><span class="c1" data-es="Capítulos" data-fr="Chapitres">Career</span><span class="c2" data-es="de carrera" data-fr="de carrière">Chapters</span></h2>
     </div>
-    <div class="cv-list">
-      <div class="cv-row" data-k="N1" data-pos="50% 30%"><span class="cv-tag" data-es="NCAA División I" data-fr="NCAA Division I">NCAA Division I</span><b class="cv-name">Sacramento State</b><figure class="cv-ph"><img data-img="N1" alt="" decoding="async" style="object-position:50% 30%"></figure></div>
-      <div class="cv-row" data-k="NF1" data-pos="50% 32%"><span class="cv-tag" data-es="Empresa y TI" data-fr="Commerce et TI">Business &amp; IT</span><b class="cv-name">University of Memphis</b><figure class="cv-ph"><img data-img="NF1" alt="" decoding="async" style="object-position:50% 32%"></figure></div>
-      <div class="cv-row" data-k="P2" data-pos="55% 28%"><span class="cv-tag" data-es="Entrenador en gira" data-fr="Coaching sur le circuit">Tour coaching</span><b class="cv-name">ATP Challenger</b><figure class="cv-ph"><img data-img="P2" alt="" decoding="async" style="object-position:55% 28%"></figure></div>
-      <div class="cv-row" data-k="G6" data-pos="50% 30%"><span class="cv-tag" data-es="Jugadores top 100" data-fr="Joueurs top 100">Top-100 players</span><b class="cv-name">ITF Juniors</b><figure class="cv-ph"><img data-img="G6" alt="" decoding="async" style="object-position:50% 30%"></figure></div>
+    <div class="cb-grid">
+      <div class="cb-card"><span class="cb-tag" data-es="NCAA División I" data-fr="NCAA Division I">NCAA Division I</span><img class="cb-logo" data-logo="LGS" decoding="async" alt="Sacramento State"></div>
+      <div class="cb-card"><span class="cb-tag" data-es="Empresa y TI" data-fr="Commerce et TI">Business &amp; IT</span><img class="cb-logo" data-logo="LGM" decoding="async" alt="University of Memphis"></div>
+      <div class="cb-card"><span class="cb-tag" data-es="Entrenador en gira" data-fr="Coaching sur le circuit">Tour coaching</span><b class="cb-word">ATP<br>Challenger</b></div>
+      <div class="cb-card"><span class="cb-tag" data-es="Jugadores top 100" data-fr="Joueurs top 100">Top-100 players</span><b class="cb-word">ITF<br>Juniors</b></div>
     </div>
   </div>
 </section>
@@ -9273,48 +9245,6 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
   function q(){ if(!raf) raf=requestAnimationFrame(chk); }
   addEventListener('scroll',q,{passive:true}); addEventListener('resize',q); addEventListener('hashchange',function(){ setTimeout(q,300); });
   setInterval(q,600); q();
-})();
-</script>
-<script>
-(function(){
-  function imgs(){ return window.__IMGS || {}; }
-  /* telefon: zavesa + zum dok skrolujes, kao kod Igora */
-  function chk(){
-    var h = innerHeight;
-    document.querySelectorAll('#collab .cv-row:not(.in)').forEach(function(r){
-      var ph = r.querySelector('.cv-ph'); if (!ph || !ph.offsetParent) return;
-      if (ph.getBoundingClientRect().top < h * .88) r.classList.add('in');
-    });
-  }
-  addEventListener('scroll', chk, {passive:true}); addEventListener('resize', chk); addEventListener('hashchange', function(){ setTimeout(chk, 60); });
-  setInterval(chk, 600);
-  /* racunar: fotografija prati kursor preko reda */
-  var fl = null, list = null, tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-  function setup(){
-    var l = document.querySelector('#collab .cv-list');
-    if (!l || l === list) return; list = l;
-    if (!matchMedia('(hover: hover) and (min-width: 900px)').matches) return;
-    fl = document.createElement('div'); fl.className = 'cv-float'; fl.setAttribute('aria-hidden','true');
-    l.querySelectorAll('.cv-row').forEach(function(r){
-      var im = document.createElement('img'); im.alt = ''; im.decoding = 'async';
-      var src = imgs()[r.dataset.k]; if (src) im.src = src;
-      im.style.objectPosition = r.dataset.pos || '50% 30%'; im.dataset.k = r.dataset.k; fl.appendChild(im);
-      r.addEventListener('mouseenter', function(){
-        l.querySelectorAll('.cv-row.on').forEach(function(o){ o.classList.remove('on'); }); r.classList.add('on');
-        l.classList.add('hov'); fl.classList.add('on');
-        fl.querySelectorAll('img').forEach(function(i){ i.classList.toggle('on', i.dataset.k === r.dataset.k); });
-      });
-    });
-    l.appendChild(fl);
-    l.addEventListener('mouseleave', function(){ l.classList.remove('hov'); fl.classList.remove('on'); l.querySelectorAll('.cv-row.on').forEach(function(o){ o.classList.remove('on'); }); });
-    l.addEventListener('mousemove', function(e){
-      var b = l.getBoundingClientRect(); tx = e.clientX - b.left - fl.offsetWidth * .5 + 140; ty = e.clientY - b.top - fl.offsetHeight * .5;
-      if (!raf) raf = requestAnimationFrame(step);
-    });
-  }
-  function step(){ x += (tx - x) * .14; y += (ty - y) * .14; fl.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + ((tx - x) * .02).toFixed(2) + 'deg)';
-    raf = (Math.abs(tx - x) + Math.abs(ty - y) > .3) ? requestAnimationFrame(step) : 0; }
-  setup(); setInterval(setup, 800);
 })();
 </script>
 </body>
