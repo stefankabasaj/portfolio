@@ -3684,6 +3684,48 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
   filter:drop-shadow(0 2px 6px rgba(0,0,0,.45)) drop-shadow(0 0 1px rgba(0,0,0,.35))!important}
 @media(max-width:899px){.pp .pp-logos{right:14px;bottom:16px;gap:10px}.pp .pp-logos img{height:30px;max-width:66px}.co-pp .pp .pp-logos{flex-direction:column;align-items:flex-end;gap:12px;right:14px;bottom:18px}.co-pp .pp .pp-logos img{height:28px}}
 </style>
+<style id="v329">
+.co-bio{cursor:pointer}
+.co-bio:focus-visible{outline:2px solid #E9F75A;outline-offset:3px}
+.co-more{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;line-height:12px;letter-spacing:.015em;text-transform:uppercase;color:#E9F75A;border-bottom:1px solid currentColor;padding-bottom:3px}
+.bio{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;visibility:hidden;pointer-events:none}
+.bio.on{visibility:visible;pointer-events:auto}
+.bio-bg{position:absolute;inset:0;background:rgba(8,9,12,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .5s cubic-bezier(.4,0,0,1)}
+.bio.on .bio-bg{opacity:1}
+.bio-panel{position:relative;width:min(1040px,92vw);max-height:88svh;overflow:auto;overscroll-behavior:contain;background:#151515;color:#FFFDF0;
+  border:1px solid rgba(255,253,240,.16);border-radius:6px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  clip-path:inset(100% 0 0 0 round 6px);transform:translateY(24px);transition:clip-path .8s cubic-bezier(.65,0,.15,1),transform .8s cubic-bezier(.65,0,.15,1)}
+.bio.on .bio-panel{clip-path:inset(0 0 0 0 round 6px);transform:none}
+.bio-x{position:absolute;top:14px;right:14px;z-index:2;font-family:var(--mono);font-size:12px;letter-spacing:.015em;text-transform:uppercase;color:#FFFDF0;
+  background:rgba(21,21,21,.72);border:1px solid rgba(255,253,240,.25);border-radius:6px;padding:10px 14px;cursor:pointer}
+.bio-x:hover{background:#E9F75A;color:#151515;border-color:#E9F75A}
+.bio-ph{margin:0;overflow:hidden;background:#E8E8EA}
+.bio-ph img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s cubic-bezier(.2,.7,.1,1) .15s}
+.bio.on .bio-ph img{transform:none}
+.bio-ph1 img{object-position:50% 20%}
+.bio-body{padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column}
+.bio-tag{margin:0 0 14px;align-self:flex-start;font-family:var(--mono);font-size:12px;line-height:12px;letter-spacing:.015em;text-transform:uppercase;color:#151515;background:#E9F75A;padding:6px 8px;border-radius:4px}
+.bio-h{margin:0;font-weight:700;letter-spacing:-.03em;line-height:.95;font-size:clamp(40px,4.4vw,64px)}
+.bio-p{margin:18px 0 0;font-size:17px;line-height:1.5;color:rgba(255,253,240,.78);max-width:34em}
+.bio-lbl{margin:30px 0 12px;font-family:var(--mono);font-size:12px;line-height:12px;letter-spacing:.015em;text-transform:uppercase;color:rgba(255,253,240,.55)}
+.bio-uni{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,253,240,.14)}
+.bio-uni li{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,253,240,.14);font-weight:700;font-size:17px}
+.bio-uni img{height:34px;width:64px;object-fit:contain;flex:none}
+.bio-ph2{margin-top:28px;border-radius:6px;aspect-ratio:791/727}
+@media(min-width:900px){.bio-ph1{min-height:100%}}
+@media(max-width:899px){
+ .bio{place-items:end center}
+ .bio-panel{width:100vw;max-height:92svh;grid-template-columns:1fr;border-radius:6px 6px 0 0;border-bottom:0;clip-path:inset(100% 0 0 0 round 6px 6px 0 0)}
+ .bio.on .bio-panel{clip-path:inset(0 0 0 0 round 6px 6px 0 0)}
+ .bio-ph1{aspect-ratio:4/5}
+ .bio-ph1 img{object-position:50% 12%}
+ .bio-body{padding:26px 22px 34px}
+ .bio-h{font-size:44px}
+ .bio-p{font-size:16px}
+}
+html.bio-lock,html.bio-lock body{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.bio-panel,.bio-ph img,.bio-bg{transition:none}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/off-court#webpage","url":"https://www.stefkabasaj.com/off-court","name":"Off Court — Photography & Projects | Stefan Kabasaj","description":"Stefan Kabasaj off court: a look beyond the results, the photographs, projects and places behind the tennis player.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"Off Court","item":"https://www.stefkabasaj.com/off-court"}]}}</script>
 </head>
 <body class="lock">
@@ -4104,9 +4146,10 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
       <p data-es="Sesiones claras, exigentes y prácticas, centradas en los fundamentos, el físico y la dureza en partido." data-fr="Des séances claires, exigeantes et concrètes, centrées sur les fondamentaux, le physique et la solidité en match.">Clear, demanding, practical sessions &#8212; built around fundamentals, fitness and match toughness.</p>
     </div>
     <div class="coach-grid">
-      <article class="co-card co-pp">
+      <article class="co-card co-pp co-bio" data-bio="ik" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="bio-ik">
         <div class="pp"><img decoding="async" data-img="PP_IK" alt="Igor Kolarić" style="object-position:50% 18%"><div class="pp-logos"><img data-img="LGHAW" alt="University of Hawaii" decoding="async"><img data-img="LGTOL" alt="University of Toledo" decoding="async"><img data-img="LGILS" alt="Illinois State University" decoding="async"></div><div class="pp-cap"><p class="co-role" data-es="Sparring y entrenador" data-fr="Sparring-partner et entraîneur">Hitting partner &amp; coach</p><h3 class="co-name">Igor Kolari&#263;</h3></div></div>
         <p class="co-note" data-es="Sparring y entrenador: entrenando juntos y acompañándolo a los torneos." data-fr="Sparring-partner et entraîneur&#160;: entraînements communs et déplacements en tournoi avec lui.">Hitting partner and coach &#8212; training together and travelling with him to tournaments.</p>
+        <span class="co-more" data-es="Sobre Igor" data-fr="À propos d&#39;Igor">About Igor</span>
       </article>
       <article class="co-card co-pp">
         <div class="pp"><img decoding="async" data-img="PP_CG" alt="Carlos Gimeno Valero" style="object-position:50% 14%"><div class="pp-cap"><p class="co-role" data-es="Circuito ATP Challenger" data-fr="Circuit ATP Challenger">ATP Challenger Tour</p><h3 class="co-name">Carlos Gimeno Valero</h3></div></div>
@@ -4745,6 +4788,8 @@ var LGILS = 'img/LGILS-acf4d964.webp';
 var LGSJU = 'img/LGSJU-9ec93e84.webp';
 var LGTUS = 'img/LGTUS-1e857508.webp';
 var LGHAW = 'img/LGHAW-2675f260.webp';
+var IK1 = 'img/IK1-f6bfd8ab.webp';
+var IK2 = 'img/IK2-73521d83.webp';
 var PL1 = 'img/PL1-e6b5fdce.webp';
 var G17 = 'img/G17-cad2c3b9.webp';
 var PP_OT = 'img/PP_OT-bda2dff3.webp';
@@ -4774,7 +4819,7 @@ var SH1 = 'img/SH1-74f4879c.webp';
 var SH2 = 'img/SH2-e0a8d003.webp';
 var IMGS = {SH3:SH3, SH1:SH1, SH2:SH2, FH2:FH2, MC1:MC1, FR1:FR1, N1:N1,N2:N2,N3:N3,N4:N4,N5:N5,PR1:PR1, PR2:PR2, PR3:PR3, VA1:VA1, VA2:VA2, PH3:PH3, 
   SV1:SV1, BL1:BL1, ST1:ST1, NT1:NT1, NY1:NY1, NY2:NY2, TQ1:TQ1, CL1:CL1, CL3:CL3, BW1:BW1,
-  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, BN1:BN1, KCL:KCL, LGTOL:LGTOL, LGILS:LGILS, LGSJU:LGSJU, LGTUS:LGTUS, LGHAW:LGHAW};
+  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, BN1:BN1, KCL:KCL, LGTOL:LGTOL, LGILS:LGILS, LGSJU:LGSJU, LGTUS:LGTUS, LGHAW:LGHAW, IK1:IK1, IK2:IK2};
 window.__IMGS = IMGS;
 // gde je lice na svakoj fotografiji (udeo sirine i visine)
 // [x, y] = gde je glava u slici; treci broj = uvecanje kad je lik sitan u kadru
@@ -8351,6 +8396,54 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
   function q(){ if(!raf) raf=requestAnimationFrame(chk); }
   addEventListener('scroll',q,{passive:true}); addEventListener('resize',q); addEventListener('hashchange',function(){ setTimeout(q,300); });
   setInterval(q,600); q();
+})();
+</script>
+<div class="bio" id="bio-ik" role="dialog" aria-modal="true" aria-labelledby="bio-ik-h" aria-hidden="true">
+  <div class="bio-bg" data-close></div>
+  <div class="bio-panel">
+    <button class="bio-x" type="button" data-close data-es="Cerrar" data-fr="Fermer">Close</button>
+    <figure class="bio-ph bio-ph1"><img data-img="IK1" alt="Igor Kolarić" decoding="async"></figure>
+    <div class="bio-body">
+      <p class="bio-tag" data-es="Sparring y entrenador" data-fr="Sparring-partner et entraîneur">Hitting partner &amp; coach</p>
+      <h3 class="bio-h" id="bio-ik-h">Igor Kolari&#263;</h3>
+      <p class="bio-p" data-es="Sparring y entrenador: entrenando juntos y acompañándolo a los torneos." data-fr="Sparring-partner et entraîneur&#160;: entraînements communs et déplacements en tournoi avec lui.">Hitting partner and coach &#8212; training together and travelling with him to tournaments.</p>
+      <p class="bio-lbl" data-es="Universidades" data-fr="Universités">Universities</p>
+      <ul class="bio-uni">
+        <li><img data-img="LGHAW" alt="" decoding="async"><span>University of Hawaii</span></li>
+        <li><img data-img="LGTOL" alt="" decoding="async"><span>University of Toledo</span></li>
+        <li><img data-img="LGILS" alt="" decoding="async"><span>Illinois State University</span></li>
+      </ul>
+      <figure class="bio-ph bio-ph2"><img data-img="IK2" alt="Igor Kolarić" decoding="async"></figure>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var last = null;
+  function lock(on){ var L = window.lenis; if (L && L.stop){ on ? L.stop() : L.start(); } document.documentElement.classList.toggle('bio-lock', on); }
+  function open(id, from){
+    var m = document.getElementById('bio-' + id); if (!m) return;
+    var IM = window.__IMGS || {};
+    m.querySelectorAll('img[data-img]').forEach(function(i){ if (!i.getAttribute('src') && IM[i.dataset.img]) i.src = IM[i.dataset.img]; });
+    last = from || null; m.classList.add('on'); m.setAttribute('aria-hidden','false'); lock(true);
+    var p = m.querySelector('.bio-panel'); if (p) p.scrollTop = 0;
+    var x = m.querySelector('.bio-x'); if (x) setTimeout(function(){ x.focus({preventScroll:true}); }, 60);
+  }
+  function close(){
+    var m = document.querySelector('.bio.on'); if (!m) return;
+    m.classList.remove('on'); m.setAttribute('aria-hidden','true'); lock(false);
+    if (last && last.focus) last.focus({preventScroll:true}); last = null;
+  }
+  document.addEventListener('click', function(e){
+    if (e.target.closest('.bio [data-close]')) { e.preventDefault(); close(); return; }
+    var c = e.target.closest('[data-bio]'); if (c) { e.preventDefault(); open(c.dataset.bio, c); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') close();
+    var c = e.target.closest && e.target.closest('[data-bio]');
+    if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(c.dataset.bio, c); }
+  });
+  addEventListener('hashchange', close);
 })();
 </script>
 </body>
