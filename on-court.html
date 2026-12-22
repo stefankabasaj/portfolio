@@ -3752,6 +3752,32 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 html.bio-lock,html.bio-lock body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.bio-panel,.bio-media img,.bio-ph2 img,.bio-bg,.bio .rv{transition:none}}
 </style>
+<style id="v331">
+.bio-stats{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,253,240,.16);border-bottom:1px solid rgba(255,253,240,.16)}
+.bio-stats li{padding:20px 16px 18px 0;display:flex;flex-direction:column;gap:10px}
+.bio-stats li+li{padding-left:16px;border-left:1px solid rgba(255,253,240,.16)}
+.bio-stats b{font-weight:700;letter-spacing:-.03em;line-height:.9;font-size:clamp(34px,3.2vw,48px);color:#E9F75A}
+.bio-stats span{font-family:var(--mono);font-size:11px;line-height:1.35;letter-spacing:.015em;text-transform:uppercase;color:rgba(255,253,240,.62)}
+.bio-sec{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:26px 0;border-bottom:1px solid rgba(255,253,240,.12)}
+.bio-sec:first-of-type{margin-top:8px}
+.bio-sec h4{margin:4px 0 0;font-family:var(--mono);font-weight:400;font-size:12px;line-height:1.3;letter-spacing:.015em;text-transform:uppercase;color:#E9F75A}
+.bio-sec p{margin:0;font-size:16px;line-height:1.6;color:rgba(255,253,240,.8)}
+.bio-end{margin:28px 0 0;font-weight:700;font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:-.02em;color:#FFFDF0;max-width:28em}
+@media(max-width:899px){
+ .bio-stats li{padding:16px 10px 14px 0}.bio-stats li+li{padding-left:10px}
+ .bio-stats b{font-size:30px}.bio-stats span{font-size:10px}
+ .bio-sec{grid-template-columns:1fr;gap:10px;padding:22px 0}
+ .bio-sec p{font-size:15px}
+ .bio-end{font-size:20px}
+}
+</style>
+<style id="v331b">
+@media(min-width:900px){
+ .bio-body{position:static;padding-top:120px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 74px,#000 128px);mask-image:linear-gradient(to bottom,transparent 0,transparent 74px,#000 128px)}
+ .bio-x{position:absolute;top:24px;right:24px;float:none}
+ .bio-h{margin-top:0}
+}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/on-court#webpage","url":"https://www.stefkabasaj.com/on-court","name":"On Court — Results, College Tennis & Coaching | Stefan Kabasaj","description":"Stefan Kabasaj on court: junior results in Serbia, NCAA Division I college tennis in the US, and the players he coaches and travels with on tour.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"On Court","item":"https://www.stefkabasaj.com/on-court"}]}}</script>
 </head>
 <body class="lock">
@@ -8427,13 +8453,23 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 <div class="bio" id="bio-ik" role="dialog" aria-modal="true" aria-labelledby="bio-ik-h" aria-hidden="true">
   <div class="bio-bg" data-close></div>
   <div class="bio-panel">
+  <button class="bio-x" type="button" data-close aria-label="Close"><span data-es="Cerrar" data-fr="Fermer">Close</span><i aria-hidden="true"></i></button>
     <figure class="bio-media"><img data-img="IK1" alt="Igor Kolarić" decoding="async">
       <figcaption class="bio-cap"><span class="bio-tag" data-es="Sparring y entrenador" data-fr="Sparring-partner et entraîneur">Hitting partner &amp; coach</span></figcaption>
     </figure>
     <div class="bio-body">
-      <button class="bio-x" type="button" data-close aria-label="Close"><span data-es="Cerrar" data-fr="Fermer">Close</span><i aria-hidden="true"></i></button>
       <h3 class="bio-h rv" id="bio-ik-h"><span class="h1">Igor</span><span class="h2">Kolari&#263;</span><span class="hg" aria-hidden="true"><span class="h1">Igor</span><span class="h2">Kolari&#263;</span></span></h3>
       <div class="bio-brack rv"><p data-es="Sparring y entrenador: entrenando juntos y acompañándolo a los torneos." data-fr="Sparring-partner et entraîneur&#160;: entraînements communs et déplacements en tournoi avec lui.">Hitting partner and coach &#8212; training together and travelling with him to tournaments.</p></div>
+      <ul class="bio-stats rv">
+        <li><b data-es="Nº 2" data-fr="Nº 2">No. 2</b><span data-es="Ranking alemán sub-18" data-fr="Classement allemand U18">German U18 ranking</span></li>
+        <li><b data-es="13.21" data-fr="13.21">13.21</b><span data-es="UTR máximo" data-fr="Meilleur UTR">Career-high UTR</span></li>
+        <li><b data-es="2018" data-fr="2018">2018</b><span data-es="Jugador del año de la Summit League" data-fr="Joueur de l’année de la Summit League">Summit League Player of the Year</span></li>
+      </ul>
+      <section class="bio-sec rv"><h4 data-es="Etapa júnior" data-fr="Carrière junior">Junior career</h4><p data-es="Igor Kolarić fue uno de los júniors más prometedores de Alemania en su generación, junto al futuro finalista de Grand Slam Alexander Zverev. Llegó al n.º 2 del ranking alemán sub-18 y al n.º 10 nacional, consolidándose como uno de los grandes talentos jóvenes del país, con un potencial notable para una carrera profesional." data-fr="Igor Kolarić a été l’un des juniors les plus prometteurs d’Allemagne de sa génération, aux côtés du futur finaliste de Grand Chelem Alexander Zverev. Il a atteint la 2e place du classement allemand U18 et la 10e place nationale, s’imposant comme l’un des principaux jeunes talents du pays, avec un réel potentiel pour une carrière professionnelle.">Igor Kolarić was one of the most promising junior tennis players in Germany during his generation, alongside future Grand Slam finalist Alexander Zverev. He reached No. 2 in the German U18 rankings and No. 10 nationally, establishing himself as one of the country’s leading young talents with significant potential for a professional career.</p></section>
+      <section class="bio-sec rv"><h4 data-es="Internacional" data-fr="International">International</h4><p data-es="Kolarić representó al equipo nacional júnior de Serbia, ganó títulos internacionales de Tennis Europe en individuales y dobles y alcanzó un UTR máximo de 13.21. También fue sparring del ex n.º 26 del mundo ATP Filip Krajinović." data-fr="Kolarić a représenté l’équipe nationale junior de Serbie, remporté des titres internationaux Tennis Europe en simple et en double, et atteint un meilleur UTR de 13.21. Il a également été sparring-partner de l’ancien n° 26 mondial ATP Filip Krajinović.">Kolarić represented the Serbian Junior National Team, captured international Tennis Europe titles in both singles and doubles, and achieved a career-high UTR of 13.21. He also served as a hitting partner for former ATP world No. 26 Filip Krajinović.</p></section>
+      <section class="bio-sec rv"><h4 data-es="Tenis universitario" data-fr="Tennis universitaire">College tennis</h4><p data-es="Continuó su carrera en Estados Unidos, compitiendo en la NCAA División I con la University of Hawaii y la Illinois State University. Jugando principalmente como n.º 1 de Illinois State, fue elegido Jugador del Año y Novato del Año de la Summit League en 2018." data-fr="Il a poursuivi sa carrière aux États-Unis, en NCAA Division I, avec la University of Hawaii et l’Illinois State University. Jouant principalement en n° 1 pour Illinois State, il a été élu Joueur de l’année et Révélation de l’année de la Summit League en 2018.">He continued his playing career in the United States, competing at the NCAA Division I level for the University of Hawaii and Illinois State University. Playing primarily at the No. 1 position for Illinois State, he earned Summit League Player of the Year and Newcomer of the Year honors in 2018.</p></section>
+      <section class="bio-sec rv"><h4 data-es="Entrenador" data-fr="Entraîneur">Coaching</h4><p data-es="Tras su etapa universitaria, Kolarić pasó a entrenar: fue entrenador principal en el Bloomington Tennis Center y director de tenis en dos clubes de Alemania antes de unirse al cuerpo técnico del equipo masculino de la University of Toledo." data-fr="Après sa carrière universitaire, Kolarić s’est tourné vers l’entraînement : entraîneur principal au Bloomington Tennis Center, puis directeur du tennis dans deux clubs en Allemagne, avant de rejoindre le staff de l’équipe masculine de la University of Toledo.">Following his collegiate career, Kolarić transitioned into coaching, serving as head coach at Bloomington Tennis Center and tennis director at two clubs in Germany before joining the University of Toledo men’s tennis coaching staff.</p></section>
+      <p class="bio-end rv" data-es="Sus logros como júnior, su experiencia internacional y su éxito universitario reflejan el gran talento y potencial que mostró desde muy joven." data-fr="Ses résultats chez les juniors, son expérience internationale et sa réussite universitaire reflètent le talent et le potentiel considérables qu’il a montrés très tôt.">His junior achievements, international experience, and collegiate success reflect the considerable talent and potential he demonstrated from an early age.</p>
       <p class="bio-lbl rv" data-es="Universidades" data-fr="Universités">Universities</p>
       <ul class="bio-uni rv">
         <li><span class="bt"><img data-img="LGHAW" alt="" decoding="async"></span><span class="bn">University of Hawaii</span></li>
