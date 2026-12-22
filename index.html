@@ -3829,6 +3829,13 @@ html.bio-lock,html.bio-lock body{overflow:hidden}
  .bio-x{background:rgba(236,234,222,.9)!important}
 }
 </style>
+<style id="v334">
+.bio-gal{columns:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bio-gal figure{margin:0!important;aspect-ratio:4/5}
+.bio-gal figure.w{grid-column:span 2;aspect-ratio:16/10}
+.bio-gal img{height:100%!important;object-fit:cover}
+@media(max-width:899px){.bio-gal{gap:8px}}
+</style>
 </head>
 <body class="lock">
 <a class="skip" href="#profile" data-es="Saltar al contenido" data-fr="Aller au contenu">Skip to content</a>
@@ -4900,6 +4907,9 @@ var CG3 = 'img/CG3-09d5fdad.webp';
 var CG4 = 'img/CG4-fcee4c45.webp';
 var CG5 = 'img/CG5-1007aaa7.webp';
 var CG6 = 'img/CG6-99a7588b.webp';
+var CG7 = 'img/CG7-2dfb6fad.webp';
+var CG8 = 'img/CG8-96a6eb64.webp';
+var CG9 = 'img/CG9-a146b574.webp';
 var PL1 = 'img/PL1-e6b5fdce.webp';
 var G17 = 'img/G17-cad2c3b9.webp';
 var PP_OT = 'img/PP_OT-bda2dff3.webp';
@@ -4929,7 +4939,7 @@ var SH1 = 'img/SH1-74f4879c.webp';
 var SH2 = 'img/SH2-e0a8d003.webp';
 var IMGS = {SH3:SH3, SH1:SH1, SH2:SH2, FH2:FH2, MC1:MC1, FR1:FR1, N1:N1,N2:N2,N3:N3,N4:N4,N5:N5,PR1:PR1, PR2:PR2, PR3:PR3, VA1:VA1, VA2:VA2, PH3:PH3, 
   SV1:SV1, BL1:BL1, ST1:ST1, NT1:NT1, NY1:NY1, NY2:NY2, TQ1:TQ1, CL1:CL1, CL3:CL3, BW1:BW1,
-  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, BN1:BN1, KCL:KCL, LGTOL:LGTOL, LGILS:LGILS, LGSJU:LGSJU, LGTUS:LGTUS, LGHAW:LGHAW, IK1:IK1, IK2:IK2, CGH:CGH, CG1:CG1, CG2:CG2, CG3:CG3, CG4:CG4, CG5:CG5, CG6:CG6};
+  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, BN1:BN1, KCL:KCL, LGTOL:LGTOL, LGILS:LGILS, LGSJU:LGSJU, LGTUS:LGTUS, LGHAW:LGHAW, IK1:IK1, IK2:IK2, CGH:CGH, CG1:CG1, CG2:CG2, CG3:CG3, CG4:CG4, CG5:CG5, CG6:CG6, CG7:CG7, CG8:CG8, CG9:CG9};
 window.__IMGS = IMGS;
 // gde je lice na svakoj fotografiji (udeo sirine i visine)
 // [x, y] = gde je glava u slici; treci broj = uvecanje kad je lik sitan u kadru
@@ -8528,7 +8538,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
       <section class="bio-sec rv"><h4 data-es="Títulos" data-fr="Titres">Titles</h4><p data-es="Entre el ATP Challenger y el ITF World Tennis Tour suma siete títulos individuales profesionales, en tierra batida y pista dura, en España, Portugal y Turquía." data-fr="Sur l’ATP Challenger et l’ITF World Tennis Tour, il compte sept titres professionnels en simple, sur terre battue et sur dur, en Espagne, au Portugal et en Turquie.">Across the ATP Challenger and ITF World Tennis Tour he has won seven professional singles titles, on clay and hard courts, in Spain, Portugal and Turkey.</p></section>
       <p class="bio-end rv" data-es="Finalista júnior de Wimbledon, campeón ATP Challenger y uno de los talentos españoles más brillantes de su generación." data-fr="Finaliste junior à Wimbledon, vainqueur d’un ATP Challenger et l’un des talents espagnols les plus brillants de sa génération.">A Wimbledon junior finalist, an ATP Challenger champion and one of the brightest Spanish talents of his generation.</p>
       <p class="bio-lbl rv" data-es="Galería" data-fr="Galerie">Gallery</p>
-      <div class="bio-gal rv"><figure><img data-img="CG1" alt="Carlos Gimeno Valero" decoding="async"></figure><figure><img data-img="CG2" alt="Carlos Gimeno Valero" decoding="async"></figure><figure><img data-img="CG3" alt="Carlos Gimeno Valero" decoding="async"></figure><figure><img data-img="CG4" alt="Carlos Gimeno Valero" decoding="async"></figure><figure><img data-img="CG5" alt="Carlos Gimeno Valero" decoding="async"></figure><figure><img data-img="CG6" alt="Carlos Gimeno Valero" decoding="async"></figure></div>
+      <div class="bio-gal rv"><figure class="w"><img data-img="CG9" alt="Carlos Gimeno Valero" decoding="async" style="object-position:50% 30%"></figure><figure><img data-img="CG1" alt="Carlos Gimeno Valero" decoding="async" style="object-position:50% 25%"></figure><figure><img data-img="CG8" alt="Carlos Gimeno Valero" decoding="async" style="object-position:60% 30%"></figure><figure class="w"><img data-img="CG7" alt="Carlos Gimeno Valero" decoding="async" style="object-position:50% 35%"></figure><figure><img data-img="CG3" alt="Carlos Gimeno Valero" decoding="async" style="object-position:55% 30%"></figure><figure><img data-img="CG5" alt="Carlos Gimeno Valero" decoding="async" style="object-position:45% 30%"></figure><figure class="w"><img data-img="CG4" alt="Carlos Gimeno Valero" decoding="async" style="object-position:50% 40%"></figure><figure><img data-img="CG2" alt="Carlos Gimeno Valero" decoding="async" style="object-position:55% 30%"></figure><figure><img data-img="CG6" alt="Carlos Gimeno Valero" decoding="async" style="object-position:60% 30%"></figure></div>
     </div>
   </div>
 </div>
