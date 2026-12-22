@@ -3778,6 +3778,15 @@ html.bio-lock,html.bio-lock body{overflow:hidden}
  .bio-h{margin-top:0}
 }
 </style>
+<style id="v332">
+.bio-gal{columns:2;column-gap:12px}
+.bio-gal figure{margin:0 0 12px;break-inside:avoid;border-radius:6px;overflow:hidden;background:#222}
+.bio-gal img{display:block;width:100%;height:auto;transform:scale(1.06);transition:transform 1.4s cubic-bezier(.2,.7,.1,1) .5s}
+.bio.on .bio-gal img{transform:scale(1.001)}
+#bio-cgv .bio-h{font-size:clamp(46px,5.2vw,84px)}
+.bio-stats b{white-space:nowrap}#bio-cgv .bio-stats b{font-size:clamp(30px,2.7vw,42px)}
+@media(max-width:899px){#bio-cgv .bio-h{font-size:46px}.bio-gal{column-gap:8px}.bio-gal figure{margin-bottom:8px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/on-court#webpage","url":"https://www.stefkabasaj.com/on-court","name":"On Court — Results, College Tennis & Coaching | Stefan Kabasaj","description":"Stefan Kabasaj on court: junior results in Serbia, NCAA Division I college tennis in the US, and the players he coaches and travels with on tour.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"On Court","item":"https://www.stefkabasaj.com/on-court"}]}}</script>
 </head>
 <body class="lock">
@@ -4203,9 +4212,10 @@ html.bio-lock,html.bio-lock body{overflow:hidden}
         <p class="co-note" data-es="Sparring y entrenador: entrenando juntos y acompañándolo a los torneos." data-fr="Sparring-partner et entraîneur&#160;: entraînements communs et déplacements en tournoi avec lui.">Hitting partner and coach &#8212; training together and travelling with him to tournaments.</p>
         <span class="co-more" data-es="Sobre Igor" data-fr="À propos d&#39;Igor">About Igor</span>
       </article>
-      <article class="co-card co-pp">
+      <article class="co-card co-pp co-bio" data-bio="cgv" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="bio-cgv">
         <div class="pp"><img decoding="async" data-img="PP_CG" alt="Carlos Gimeno Valero" style="object-position:50% 14%"><div class="pp-cap"><p class="co-role" data-es="Circuito ATP Challenger" data-fr="Circuit ATP Challenger">ATP Challenger Tour</p><h3 class="co-name">Carlos Gimeno Valero</h3></div></div>
         <p class="co-note" data-es="Entrenador de viaje en torneos Challenger." data-fr="Entraîneur en déplacement sur le circuit Challenger.">Travelling coach at Challenger level.</p>
+        <span class="co-more" data-es="Sobre Carlos" data-fr="À propos de Carlos">About Carlos</span>
       </article>
       <article class="co-card">
         <p class="co-role" data-es="Júniors ITF" data-fr="Juniors ITF">ITF juniors</p>
@@ -4842,6 +4852,13 @@ var LGTUS = 'img/LGTUS-1e857508.webp';
 var LGHAW = 'img/LGHAW-2675f260.webp';
 var IK1 = 'img/IK1-f6bfd8ab.webp';
 var IK2 = 'img/IK2-73521d83.webp';
+var CGH = 'img/CGH-b14fc61f.webp';
+var CG1 = 'img/CG1-d327eed0.webp';
+var CG2 = 'img/CG2-e3cad702.webp';
+var CG3 = 'img/CG3-09d5fdad.webp';
+var CG4 = 'img/CG4-fcee4c45.webp';
+var CG5 = 'img/CG5-1007aaa7.webp';
+var CG6 = 'img/CG6-99a7588b.webp';
 var PL1 = 'img/PL1-e6b5fdce.webp';
 var G17 = 'img/G17-cad2c3b9.webp';
 var PP_OT = 'img/PP_OT-bda2dff3.webp';
@@ -4871,7 +4888,7 @@ var SH1 = 'img/SH1-74f4879c.webp';
 var SH2 = 'img/SH2-e0a8d003.webp';
 var IMGS = {SH3:SH3, SH1:SH1, SH2:SH2, FH2:FH2, MC1:MC1, FR1:FR1, N1:N1,N2:N2,N3:N3,N4:N4,N5:N5,PR1:PR1, PR2:PR2, PR3:PR3, VA1:VA1, VA2:VA2, PH3:PH3, 
   SV1:SV1, BL1:BL1, ST1:ST1, NT1:NT1, NY1:NY1, NY2:NY2, TQ1:TQ1, CL1:CL1, CL3:CL3, BW1:BW1,
-  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, BN1:BN1, KCL:KCL, LGTOL:LGTOL, LGILS:LGILS, LGSJU:LGSJU, LGTUS:LGTUS, LGHAW:LGHAW, IK1:IK1, IK2:IK2};
+  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, BN1:BN1, KCL:KCL, LGTOL:LGTOL, LGILS:LGILS, LGSJU:LGSJU, LGTUS:LGTUS, LGHAW:LGHAW, IK1:IK1, IK2:IK2, CGH:CGH, CG1:CG1, CG2:CG2, CG3:CG3, CG4:CG4, CG5:CG5, CG6:CG6};
 window.__IMGS = IMGS;
 // gde je lice na svakoj fotografiji (udeo sirine i visine)
 // [x, y] = gde je glava u slici; treci broj = uvecanje kad je lik sitan u kadru
@@ -8450,6 +8467,30 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
   setInterval(q,600); q();
 })();
 </script>
+<div class="bio" id="bio-cgv" role="dialog" aria-modal="true" aria-labelledby="bio-cgv-h" aria-hidden="true">
+  <div class="bio-bg" data-close></div>
+  <div class="bio-panel">
+    <button class="bio-x" type="button" data-close aria-label="Close"><span data-es="Cerrar" data-fr="Fermer">Close</span><i aria-hidden="true"></i></button>
+    <figure class="bio-media"><img data-img="CGH" alt="Carlos Gimeno Valero" decoding="async" style="object-position:50% 16%">
+      <figcaption class="bio-cap"><span class="bio-tag" data-es="Circuito ATP Challenger" data-fr="Circuit ATP Challenger">ATP Challenger Tour</span></figcaption>
+    </figure>
+    <div class="bio-body">
+      <h3 class="bio-h rv" id="bio-cgv-h"><span class="h1">Carlos</span><span class="h2">Gimeno Valero</span><span class="hg" aria-hidden="true"><span class="h1">Carlos</span><span class="h2">Gimeno Valero</span></span></h3>
+      <div class="bio-brack rv"><p data-es="Entrenador de viaje en torneos Challenger." data-fr="Entraîneur en déplacement sur le circuit Challenger.">Travelling coach at Challenger level.</p></div>
+      <ul class="bio-stats rv">
+        <li><b data-es="2019" data-fr="2019">2019</b><span data-es="Finalista júnior de Wimbledon" data-fr="Finaliste junior à Wimbledon">Wimbledon boys’ singles finalist</span></li>
+        <li><b data-es="Nº 12" data-fr="Nº 12">No. 12</b><span data-es="Ranking mundial júnior ITF" data-fr="Classement mondial junior ITF">ITF junior world ranking</span></li>
+        <li><b data-es="Nº 260" data-fr="Nº 260">No. 260</b><span data-es="Mejor ranking ATP" data-fr="Meilleur classement ATP">Career-high ATP ranking</span></li>
+      </ul>
+      <section class="bio-sec rv"><h4 data-es="Etapa júnior" data-fr="Carrière junior">Junior career</h4><p data-es="Nacido en Valencia en 2001, Carlos Gimeno Valero fue uno de los mayores talentos del tenis español de su generación, junto a Carlos Alcaraz. Como júnior llegó al n.º 12 del ranking mundial ITF y en 2019, sin ser cabeza de serie y sin haber jugado nunca antes un partido sobre hierba, alcanzó la final individual júnior de Wimbledon, el quinto español de la historia en lograrlo. Remontó un set en contra tres veces por el camino. En el mismo cuadro, Alcaraz llegó a cuartos de final." data-fr="Né à Valence en 2001, Carlos Gimeno Valero a été l’un des plus grands talents du tennis espagnol de sa génération, aux côtés de Carlos Alcaraz. En junior, il a atteint la 12e place du classement mondial ITF et, en 2019, non classé et sans avoir jamais joué un match sur gazon, il s’est hissé en finale du simple garçons de Wimbledon, cinquième Espagnol de l’histoire à y parvenir. Il a remonté un set de retard à trois reprises en chemin. Dans le même tableau, Alcaraz a atteint les quarts de finale.">Born in Valencia in 2001, Carlos Gimeno Valero was one of the biggest talents in Spanish tennis of his generation, alongside Carlos Alcaraz. As a junior he reached No. 12 in the ITF world rankings, and in 2019, unseeded and without ever having played a match on grass before, he reached the boys’ singles final at Wimbledon, only the fifth Spaniard ever to do so. He came back from a set down three times along the way. In the same draw, Alcaraz reached the quarterfinals.</p></section>
+      <section class="bio-sec rv"><h4 data-es="Carrera profesional" data-fr="Carrière professionnelle">Professional career</h4><p data-es="Se hizo profesional en 2019 y entrenó en la academia de Juan Carlos Ferrero. En marzo de 2021, siendo el n.º 400 y con una invitación, ganó su primer título ATP Challenger en Gran Canaria, en un torneo en el que Alcaraz era el primer cabeza de serie. En agosto de 2021 alcanzó su mejor ranking ATP, el n.º 260, y en 2022 debutó en un cuadro principal del ATP Tour en el Masters 1000 de Madrid, también con invitación." data-fr="Il est passé professionnel en 2019 et s’est entraîné à l’académie de Juan Carlos Ferrero. En mars 2021, 400e mondial et invité, il a remporté son premier titre ATP Challenger à Gran Canaria, dans un tournoi dont Alcaraz était tête de série n° 1. En août 2021, il a atteint son meilleur classement ATP, 260e, et en 2022 il a fait ses débuts dans un tableau principal de l’ATP Tour au Masters 1000 de Madrid, sur invitation.">He turned professional in 2019 and trained at the Juan Carlos Ferrero academy in Spain. In March 2021, ranked No. 400 and playing on a wildcard, he won his first ATP Challenger title in Gran Canaria, at an event where Alcaraz was the top seed. In August 2021 he reached a career-high ATP ranking of No. 260, and in 2022 he made his ATP Tour main-draw debut at the Masters 1000 in Madrid as a wildcard.</p></section>
+      <section class="bio-sec rv"><h4 data-es="Títulos" data-fr="Titres">Titles</h4><p data-es="Entre el ATP Challenger y el ITF World Tennis Tour suma siete títulos individuales profesionales, en tierra batida y pista dura, en España, Portugal y Turquía." data-fr="Sur l’ATP Challenger et l’ITF World Tennis Tour, il compte sept titres professionnels en simple, sur terre battue et sur dur, en Espagne, au Portugal et en Turquie.">Across the ATP Challenger and ITF World Tennis Tour he has won seven professional singles titles, on clay and hard courts, in Spain, Portugal and Turkey.</p></section>
+      <p class="bio-end rv" data-es="Finalista júnior de Wimbledon, campeón ATP Challenger y uno de los talentos españoles más brillantes de su generación." data-fr="Finaliste junior à Wimbledon, vainqueur d’un ATP Challenger et l’un des talents espagnols les plus brillants de sa génération.">A Wimbledon junior finalist, an ATP Challenger champion and one of the brightest Spanish talents of his generation.</p>
+      <p class="bio-lbl rv" data-es="Galería" data-fr="Galerie">Gallery</p>
+      <div class="bio-gal rv"><figure><img data-img="CG1" alt="Carlos Gimeno Valero" decoding="async"></figure><figure><img data-img="CG2" alt="Carlos Gimeno Valero" decoding="async"></figure><figure><img data-img="CG3" alt="Carlos Gimeno Valero" decoding="async"></figure><figure><img data-img="CG4" alt="Carlos Gimeno Valero" decoding="async"></figure><figure><img data-img="CG5" alt="Carlos Gimeno Valero" decoding="async"></figure><figure><img data-img="CG6" alt="Carlos Gimeno Valero" decoding="async"></figure></div>
+    </div>
+  </div>
+</div>
 <div class="bio" id="bio-ik" role="dialog" aria-modal="true" aria-labelledby="bio-ik-h" aria-hidden="true">
   <div class="bio-bg" data-close></div>
   <div class="bio-panel">
