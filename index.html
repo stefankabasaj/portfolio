@@ -3677,6 +3677,13 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 #kit .kit{z-index:1}
 @media(max-width:899px){#kit .kit-bench{width:94vw!important;left:calc(50% - 41vw)!important;top:66%!important}}
 </style>
+<style id="v326">
+.pp{position:relative}
+.pp .pp-logos{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:6px;
+  background:rgba(255,253,240,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(2,34,76,.18);pointer-events:none}
+.pp .pp-logos img{display:block;height:34px;width:auto;max-width:78px;object-fit:contain;position:static!important;transform:none!important;opacity:1!important;filter:none!important}
+@media(max-width:899px){.pp .pp-logos{top:10px;right:10px;gap:6px;padding:6px 8px}.pp .pp-logos img{height:28px;max-width:64px}}
+</style>
 </head>
 <body class="lock">
 <a class="skip" href="#profile" data-es="Saltar al contenido" data-fr="Aller au contenu">Skip to content</a>
@@ -4097,7 +4104,7 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
     </div>
     <div class="coach-grid">
       <article class="co-card co-pp">
-        <div class="pp"><img decoding="async" data-img="PP_IK" alt="Igor Kolarić" style="object-position:50% 18%"><div class="pp-cap"><p class="co-role" data-es="Sparring y entrenador" data-fr="Sparring-partner et entraîneur">Hitting partner &amp; coach</p><h3 class="co-name">Igor Kolari&#263;</h3></div></div>
+        <div class="pp"><img decoding="async" data-img="PP_IK" alt="Igor Kolarić" style="object-position:50% 18%"><div class="pp-logos"><img data-img="LGHAW" alt="University of Hawaii" decoding="async"><img data-img="LGTOL" alt="University of Toledo" decoding="async"><img data-img="LGILS" alt="Illinois State University" decoding="async"></div><div class="pp-cap"><p class="co-role" data-es="Sparring y entrenador" data-fr="Sparring-partner et entraîneur">Hitting partner &amp; coach</p><h3 class="co-name">Igor Kolari&#263;</h3></div></div>
         <p class="co-note" data-es="Sparring y entrenador: entrenando juntos y acompañándolo a los torneos." data-fr="Sparring-partner et entraîneur&#160;: entraînements communs et déplacements en tournoi avec lui.">Hitting partner and coach &#8212; training together and travelling with him to tournaments.</p>
       </article>
       <article class="co-card co-pp">
@@ -4134,12 +4141,12 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
     </h2>
     <div class="tm-grid">
       <figure class="tm-card tm-pp" lang="en">
-        <div class="pp"><img decoding="async" data-img="PP_NS" alt="Nemanja Subanovic" style="object-position:50% 14%"></div>
+        <div class="pp"><img decoding="async" data-img="PP_NS" alt="Nemanja Subanovic" style="object-position:50% 14%"><div class="pp-logos"><img data-img="LGTUS" alt="Tusculum University" decoding="async"></div></div>
         <div class="tm-body"><blockquote>Working with Stefan helped me significantly improve my game, especially my forehand, which became a key weapon in winning college matches. Stefan has exceptional technical knowledge, and his biggest strength is his forehand, which he knows how to transfer and adapt to different playing styles. His coaching is clear, detail-oriented, and immediately applicable on court.</blockquote>
         <figcaption><div class="tm-who"><b>Nemanja Subanovic</b><span data-es="Exjugador ATP &#183; Graduado de Tusculum University" data-fr="Ancien joueur ATP &#183; Diplômé de Tusculum University">Former ATP player &#183; Tusculum University graduate</span></div></figcaption></div>
       </figure>
       <figure class="tm-card tm-pp tm-rev" lang="en">
-        <div class="pp"><img decoding="async" data-img="PP_OT" alt="Ognjen Trejgut" style="object-position:58% 0%"></div>
+        <div class="pp"><img decoding="async" data-img="PP_OT" alt="Ognjen Trejgut" style="object-position:58% 0%"><div class="pp-logos"><img data-img="LGSJU" alt="St. John's University" decoding="async"></div></div>
         <div class="tm-body"><blockquote>Stefan is an extremely dedicated and detail-oriented coach. His ability to break down technique and translate it into match results is outstanding. Training with him raised my level of confidence, consistency, and overall competitiveness at the Division I level.</blockquote>
         <figcaption><div class="tm-who"><b>Ognjen Trejgut</b><span data-es="St. John&#39;s University &#183; NCAA División I &#183; Campeón Big East (2019)" data-fr="St. John&#39;s University &#183; NCAA Division I &#183; Champion Big East (2019)">St. John&#39;s University &#183; NCAA Division I &#183; Big East Champion (2019)</span></div></figcaption></div>
       </figure>
@@ -4732,6 +4739,11 @@ var KH1 = 'img/KH1-cf0b2aa9.webp';
 var KP1 = 'img/KP1-fc1457c8.webp';
 var BN1 = 'img/BN1-8a6bb251.webp';
 var KCL = 'img/KCL-11c69855.webp';
+var LGTOL = 'img/LGTOL-62f0c0b3.webp';
+var LGILS = 'img/LGILS-acf4d964.webp';
+var LGSJU = 'img/LGSJU-9ec93e84.webp';
+var LGTUS = 'img/LGTUS-1e857508.webp';
+var LGHAW = 'img/LGHAW-2675f260.webp';
 var PL1 = 'img/PL1-e6b5fdce.webp';
 var G17 = 'img/G17-cad2c3b9.webp';
 var PP_OT = 'img/PP_OT-bda2dff3.webp';
@@ -4761,7 +4773,7 @@ var SH1 = 'img/SH1-74f4879c.webp';
 var SH2 = 'img/SH2-e0a8d003.webp';
 var IMGS = {SH3:SH3, SH1:SH1, SH2:SH2, FH2:FH2, MC1:MC1, FR1:FR1, N1:N1,N2:N2,N3:N3,N4:N4,N5:N5,PR1:PR1, PR2:PR2, PR3:PR3, VA1:VA1, VA2:VA2, PH3:PH3, 
   SV1:SV1, BL1:BL1, ST1:ST1, NT1:NT1, NY1:NY1, NY2:NY2, TQ1:TQ1, CL1:CL1, CL3:CL3, BW1:BW1,
-  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, BN1:BN1, KCL:KCL};
+  SK1:SK1, HB1:HB1, GU1:GU1, TR1:TR1, TR2:TR2, TR3:TR3, G1:G1, G2:G2, G3:G3, G4:G4, G5:G5, G6:G6, G7:G7, G8:G8, G9:G9, G10:G10, G11:G11, G12:G12, G13:G13, G14:G14, G15:G15, G16:G16, G17:G17, PP_OT:PP_OT, PP_IK:PP_IK, PP_CG:PP_CG, NF1:NF1, NB1:NB1, PL1:PL1, PP_NS:PP_NS, P1:P1, P2:P2, P3:P3, P4:P4, P5:P5, P6:P6, P7:P7, P8:P8, P9:P9, P10:P10, RB1:RB1, RS1:RS1, RM1:RM1, PB1:PB1, PB2:PB2, PB3:PB3, NC1:NC1, RK1:RK1, BG1:BG1, WB1:WB1, LP1:LP1, TW1:TW1, KC1:KC1, KT1:KT1, KB1:KB1, KS1:KS1, KH1:KH1, KP1:KP1, BN1:BN1, KCL:KCL, LGTOL:LGTOL, LGILS:LGILS, LGSJU:LGSJU, LGTUS:LGTUS, LGHAW:LGHAW};
 window.__IMGS = IMGS;
 // gde je lice na svakoj fotografiji (udeo sirine i visine)
 // [x, y] = gde je glava u slici; treci broj = uvecanje kad je lik sitan u kadru
