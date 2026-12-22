@@ -3687,44 +3687,70 @@ header::before,html.hdr-sc header::before{display:none!important;backdrop-filter
 <style id="v329">
 .co-bio{cursor:pointer}
 .co-bio:focus-visible{outline:2px solid #E9F75A;outline-offset:3px}
-.co-more{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;line-height:12px;letter-spacing:.015em;text-transform:uppercase;color:#E9F75A;border-bottom:1px solid currentColor;padding-bottom:3px}
-.bio{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;visibility:hidden;pointer-events:none}
-.bio.on{visibility:visible;pointer-events:auto}
-.bio-bg{position:absolute;inset:0;background:rgba(8,9,12,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .5s cubic-bezier(.4,0,0,1)}
+.co-more{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--mono);font-size:12px;line-height:12px;letter-spacing:.015em;text-transform:uppercase;color:#E9F75A;border-bottom:1px solid currentColor;padding-bottom:4px}
+.co-more::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bio{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;visibility:hidden;pointer-events:none;transition:visibility 0s linear .8s}
+.bio.on{visibility:visible;pointer-events:auto;transition:none}
+.bio-bg{position:absolute;inset:0;background:rgba(6,7,10,.74);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .6s cubic-bezier(.4,0,0,1)}
 .bio.on .bio-bg{opacity:1}
-.bio-panel{position:relative;width:min(1040px,92vw);max-height:88svh;overflow:auto;overscroll-behavior:contain;background:#151515;color:#FFFDF0;
-  border:1px solid rgba(255,253,240,.16);border-radius:6px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  clip-path:inset(100% 0 0 0 round 6px);transform:translateY(24px);transition:clip-path .8s cubic-bezier(.65,0,.15,1),transform .8s cubic-bezier(.65,0,.15,1)}
-.bio.on .bio-panel{clip-path:inset(0 0 0 0 round 6px);transform:none}
-.bio-x{position:absolute;top:14px;right:14px;z-index:2;font-family:var(--mono);font-size:12px;letter-spacing:.015em;text-transform:uppercase;color:#FFFDF0;
-  background:rgba(21,21,21,.72);border:1px solid rgba(255,253,240,.25);border-radius:6px;padding:10px 14px;cursor:pointer}
+.bio-panel{position:relative;width:min(1120px,92vw);height:min(760px,88svh);overflow:hidden;color:#FFFDF0;
+  background-color:#141414;background-image:linear-gradient(rgba(255,253,240,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,240,.045) 1px,transparent 1px);background-size:var(--G,16px) var(--G,16px);
+  border:1px solid rgba(255,253,240,.16);border-radius:6px;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  clip-path:inset(100% 0 0 0 round 6px);transition:clip-path .9s cubic-bezier(.65,0,.15,1)}
+.bio.on .bio-panel{clip-path:inset(0 0 0 0 round 6px)}
+.bio-media{position:relative;margin:0;overflow:hidden;background:#E9E9EB}
+.bio-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.7,.1,1) .1s}
+.bio.on .bio-media img{transform:scale(1.001)}
+.bio-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,12,.62),rgba(10,10,12,0) 38%);pointer-events:none}
+.bio-cap{position:absolute;left:24px;bottom:24px;z-index:2}
+.bio-tag{display:inline-block;font-family:var(--mono);font-size:12px;line-height:12px;letter-spacing:.015em;text-transform:uppercase;color:#151515;background:#E9F75A;padding:7px 9px 6px;border-radius:4px}
+.bio-body{position:relative;overflow:auto;overscroll-behavior:contain;padding:clamp(30px,3.4vw,52px) clamp(26px,3.4vw,52px) 52px;scrollbar-width:thin}
+.bio-x{position:sticky;top:0;float:right;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:22px;width:150px;height:44px;padding:0 16px;
+  font:700 14px/1 var(--disp,inherit);letter-spacing:.00875em;text-transform:uppercase;color:#FFFDF0;cursor:pointer;
+  background:rgba(255,253,240,.12);border:1px solid rgba(255,253,240,.25);border-radius:6px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .4s,color .4s,border-color .4s}
+.bio-x i{position:relative;width:12px;height:12px}
+.bio-x i::before,.bio-x i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:#E9F75A;border-radius:2px;transform:rotate(45deg);transition:background .4s}
+.bio-x i::after{transform:rotate(-45deg)}
 .bio-x:hover{background:#E9F75A;color:#151515;border-color:#E9F75A}
-.bio-ph{margin:0;overflow:hidden;background:#E8E8EA}
-.bio-ph img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s cubic-bezier(.2,.7,.1,1) .15s}
-.bio.on .bio-ph img{transform:none}
-.bio-ph1 img{object-position:50% 20%}
-.bio-body{padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column}
-.bio-tag{margin:0 0 14px;align-self:flex-start;font-family:var(--mono);font-size:12px;line-height:12px;letter-spacing:.015em;text-transform:uppercase;color:#151515;background:#E9F75A;padding:6px 8px;border-radius:4px}
-.bio-h{margin:0;font-weight:700;letter-spacing:-.03em;line-height:.95;font-size:clamp(40px,4.4vw,64px)}
-.bio-p{margin:18px 0 0;font-size:17px;line-height:1.5;color:rgba(255,253,240,.78);max-width:34em}
-.bio-lbl{margin:30px 0 12px;font-family:var(--mono);font-size:12px;line-height:12px;letter-spacing:.015em;text-transform:uppercase;color:rgba(255,253,240,.55)}
-.bio-uni{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,253,240,.14)}
-.bio-uni li{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,253,240,.14);font-weight:700;font-size:17px}
-.bio-uni img{height:34px;width:64px;object-fit:contain;flex:none}
-.bio-ph2{margin-top:28px;border-radius:6px;aspect-ratio:791/727}
-@media(min-width:900px){.bio-ph1{min-height:100%}}
+.bio-x:hover i::before,.bio-x:hover i::after{background:#151515}
+.bio-h{position:relative;clear:both;margin:46px 0 0;font-weight:700;text-transform:uppercase;letter-spacing:-.04em;line-height:.88;font-size:clamp(52px,6.2vw,96px)}
+.bio-h>.h1,.bio-h>.h2{display:block;position:relative;z-index:1}
+.bio-h .h2{padding-left:.62em}
+.bio-h .hg{position:absolute;left:0;top:0;color:rgba(255,253,240,.12);transform:translate(.05em,.065em);pointer-events:none}
+.bio-h .hg .h1,.bio-h .hg .h2{display:block}
+.bio-brack{margin-top:38px;border:1px solid rgba(255,253,240,.16);border-bottom:0;border-radius:6px 6px 0 0;padding:28px 28px 34px}
+.bio-brack p{margin:0;font-size:18px;line-height:1.5;color:rgba(255,253,240,.82);max-width:30em}
+.bio-lbl{margin:34px 0 14px;font-family:var(--mono);font-size:12px;line-height:12px;letter-spacing:.015em;text-transform:uppercase;color:rgba(255,253,240,.55)}
+.bio-uni{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bio-uni li{display:flex;flex-direction:column;gap:10px}
+.bio-uni .bt{display:grid;place-items:center;aspect-ratio:1.35;border-radius:6px;background:#EFEDE3;border:1px solid rgba(255,253,240,.25);transition:transform .5s cubic-bezier(.4,0,0,1)}
+.bio-uni li:hover .bt{transform:translateY(-3px)}
+.bio-uni img{width:68%;height:62%;object-fit:contain}
+.bio-uni .bn{font-family:var(--mono);font-size:11px;line-height:1.35;letter-spacing:.015em;text-transform:uppercase;color:rgba(255,253,240,.72)}
+.bio-ph2{margin:34px 0 0;border-radius:6px;overflow:hidden;aspect-ratio:791/727;background:#ddd}
+.bio-ph2 img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 1.6s cubic-bezier(.2,.7,.1,1) .5s}
+.bio.on .bio-ph2 img{transform:scale(1.001)}
+.bio .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.4,0,0,1),transform 1s cubic-bezier(.4,0,0,1)}
+.bio.on .rv{opacity:1;transform:none}
+.bio.on .rv:nth-child(2){transition-delay:.25s}.bio.on .rv:nth-child(3){transition-delay:.35s}.bio.on .rv:nth-child(4){transition-delay:.45s}
+.bio.on .rv:nth-child(5){transition-delay:.52s}.bio.on .rv:nth-child(6){transition-delay:.6s}
 @media(max-width:899px){
  .bio{place-items:end center}
- .bio-panel{width:100vw;max-height:92svh;grid-template-columns:1fr;border-radius:6px 6px 0 0;border-bottom:0;clip-path:inset(100% 0 0 0 round 6px 6px 0 0)}
+ .bio-panel{width:100vw;height:auto;max-height:94svh;display:block;overflow:auto;overscroll-behavior:contain;border-radius:6px 6px 0 0;border-bottom:0;clip-path:inset(100% 0 0 0 round 6px 6px 0 0)}
  .bio.on .bio-panel{clip-path:inset(0 0 0 0 round 6px 6px 0 0)}
- .bio-ph1{aspect-ratio:4/5}
- .bio-ph1 img{object-position:50% 12%}
- .bio-body{padding:26px 22px 34px}
- .bio-h{font-size:44px}
- .bio-p{font-size:16px}
+ .bio-media{height:62svh;min-height:380px}
+ .bio-media img{object-position:50% 10%}
+ .bio-cap{left:20px;bottom:20px}
+ .bio-body{position:static;overflow:visible;padding:0 20px 40px}
+ .bio-x{position:absolute;top:16px;right:16px;float:none;width:132px;margin:0;background:rgba(20,20,20,.58)}
+ .bio-h{margin-top:30px;font-size:58px}
+ .bio-brack{margin-top:28px;padding:22px 20px 28px}
+ .bio-brack p{font-size:16px}
+ .bio-uni{gap:8px}
+ .bio-uni .bn{font-size:10px}
 }
 html.bio-lock,html.bio-lock body{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.bio-panel,.bio-ph img,.bio-bg{transition:none}}
+@media(prefers-reduced-motion:reduce){.bio-panel,.bio-media img,.bio-ph2 img,.bio-bg,.bio .rv{transition:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/off-court#webpage","url":"https://www.stefkabasaj.com/off-court","name":"Off Court — Photography & Projects | Stefan Kabasaj","description":"Stefan Kabasaj off court: a look beyond the results, the photographs, projects and places behind the tennis player.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"Off Court","item":"https://www.stefkabasaj.com/off-court"}]}}</script>
 </head>
@@ -8401,19 +8427,20 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
 <div class="bio" id="bio-ik" role="dialog" aria-modal="true" aria-labelledby="bio-ik-h" aria-hidden="true">
   <div class="bio-bg" data-close></div>
   <div class="bio-panel">
-    <button class="bio-x" type="button" data-close data-es="Cerrar" data-fr="Fermer">Close</button>
-    <figure class="bio-ph bio-ph1"><img data-img="IK1" alt="Igor Kolarić" decoding="async"></figure>
+    <figure class="bio-media"><img data-img="IK1" alt="Igor Kolarić" decoding="async">
+      <figcaption class="bio-cap"><span class="bio-tag" data-es="Sparring y entrenador" data-fr="Sparring-partner et entraîneur">Hitting partner &amp; coach</span></figcaption>
+    </figure>
     <div class="bio-body">
-      <p class="bio-tag" data-es="Sparring y entrenador" data-fr="Sparring-partner et entraîneur">Hitting partner &amp; coach</p>
-      <h3 class="bio-h" id="bio-ik-h">Igor Kolari&#263;</h3>
-      <p class="bio-p" data-es="Sparring y entrenador: entrenando juntos y acompañándolo a los torneos." data-fr="Sparring-partner et entraîneur&#160;: entraînements communs et déplacements en tournoi avec lui.">Hitting partner and coach &#8212; training together and travelling with him to tournaments.</p>
-      <p class="bio-lbl" data-es="Universidades" data-fr="Universités">Universities</p>
-      <ul class="bio-uni">
-        <li><img data-img="LGHAW" alt="" decoding="async"><span>University of Hawaii</span></li>
-        <li><img data-img="LGTOL" alt="" decoding="async"><span>University of Toledo</span></li>
-        <li><img data-img="LGILS" alt="" decoding="async"><span>Illinois State University</span></li>
+      <button class="bio-x" type="button" data-close aria-label="Close"><span data-es="Cerrar" data-fr="Fermer">Close</span><i aria-hidden="true"></i></button>
+      <h3 class="bio-h rv" id="bio-ik-h"><span class="h1">Igor</span><span class="h2">Kolari&#263;</span><span class="hg" aria-hidden="true"><span class="h1">Igor</span><span class="h2">Kolari&#263;</span></span></h3>
+      <div class="bio-brack rv"><p data-es="Sparring y entrenador: entrenando juntos y acompañándolo a los torneos." data-fr="Sparring-partner et entraîneur&#160;: entraînements communs et déplacements en tournoi avec lui.">Hitting partner and coach &#8212; training together and travelling with him to tournaments.</p></div>
+      <p class="bio-lbl rv" data-es="Universidades" data-fr="Universités">Universities</p>
+      <ul class="bio-uni rv">
+        <li><span class="bt"><img data-img="LGHAW" alt="" decoding="async"></span><span class="bn">University of Hawaii</span></li>
+        <li><span class="bt"><img data-img="LGTOL" alt="" decoding="async"></span><span class="bn">University of Toledo</span></li>
+        <li><span class="bt"><img data-img="LGILS" alt="" decoding="async"></span><span class="bn">Illinois State University</span></li>
       </ul>
-      <figure class="bio-ph bio-ph2"><img data-img="IK2" alt="Igor Kolarić" decoding="async"></figure>
+      <figure class="bio-ph2 rv"><img data-img="IK2" alt="Igor Kolarić" decoding="async"></figure>
     </div>
   </div>
 </div>
@@ -8426,7 +8453,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     var IM = window.__IMGS || {};
     m.querySelectorAll('img[data-img]').forEach(function(i){ if (!i.getAttribute('src') && IM[i.dataset.img]) i.src = IM[i.dataset.img]; });
     last = from || null; m.classList.add('on'); m.setAttribute('aria-hidden','false'); lock(true);
-    var p = m.querySelector('.bio-panel'); if (p) p.scrollTop = 0;
+    m.querySelectorAll('.bio-panel,.bio-body').forEach(function(p){ p.scrollTop = 0; });
     var x = m.querySelector('.bio-x'); if (x) setTimeout(function(){ x.focus({preventScroll:true}); }, 60);
   }
   function close(){
