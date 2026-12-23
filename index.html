@@ -1529,7 +1529,7 @@ main > section{scroll-margin-top:clamp(78px,13vw,130px)}
 }
 
 /* ---- prelaz na On Court / Off Court: isti kao uvod na pocetku ---- */
-#trans.full{clip-path:none;opacity:0;transition:opacity .35s ease,transform 1s cubic-bezier(.76,0,.24,1),border-radius .45s}
+#trans.full{clip-path:none;opacity:0;transition:opacity .35s ease,transform .9s cubic-bezier(.76,0,.24,1),border-radius .4s}
 #trans.full.in{opacity:1}
 #trans.full.shrink{transform:scale(.93);border-radius:24px}
 #trans.full.lift{transform:scale(.93) translateY(-110%)}
@@ -5841,8 +5841,8 @@ function transEnd(){
         trans.classList.remove('reset');
         tFill.setAttribute('width', 0); tPct.textContent = '0';
         transBusy = false;
-      }, 1100);
-    }, 400);
+      }, 1000);
+    }, 340);
     return;
   }
   trans.classList.remove('in');
@@ -5874,7 +5874,7 @@ function transitionTo(label, midway, full){
   if (transWatch) clearTimeout(transWatch);
   transWatch = setTimeout(function(){ transWatch = null; transEnd(); }, full ? 9000 : 4000);
 
-  var t0 = performance.now(), DUR = full ? 3200 : 900, v = 0, HOPS = full ? 4 : 3, CAP = full ? 3900 : 1500;
+  var t0 = performance.now(), DUR = full ? 2500 : 900, v = 0, HOPS = full ? 4 : 3, CAP = full ? 3100 : 1500;
   (function run(now){
     var k = Math.min((now - t0) / DUR, 1);
     var e = k < .5 ? 2.2*k*k*k : 1 - Math.pow(1 - k, 2.1);
@@ -5889,7 +5889,7 @@ function transitionTo(label, midway, full){
     if (shown < 100){ requestAnimationFrame(run); return; }
     // dok je zastrto — promeni sadržaj, pa otkrij
     transCommit();
-    setTimeout(transEnd, full ? 340 : 260);
+    setTimeout(transEnd, full ? 280 : 260);
   })(performance.now());
 }
 
