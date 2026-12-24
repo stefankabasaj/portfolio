@@ -3950,6 +3950,10 @@ html.bio-lock,html.bio-lock body{overflow:hidden}
  .co-stats b{font-size:22px}.co-stats span{font-size:9px;letter-spacing:.04em}
 }
 </style>
+<style id="v345">
+/* v345: galerija u about prozorima se sama polako pomera */
+.bio-reel.auto .bio-gal{scroll-snap-type:none!important;scroll-behavior:auto!important}
+</style>
 </head>
 <body class="lock">
 <a class="skip" href="#profile" data-es="Saltar al contenido" data-fr="Aller au contenu">Skip to content</a>
@@ -9678,6 +9682,42 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
     var x = document.querySelector('.bio.on .bio-x'); if (x) x.click();
     e.preventDefault();
     setTimeout(function(){ var m = document.querySelector('.menu-list a[href="#contact"]'); if (m) m.click(); else location.hash = '#contact'; }, 380);
+  });
+})();
+</script>
+<script id="v345js">
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SPEED = 38; /* piksela u sekundi */
+  document.querySelectorAll('.bio .bio-reel').forEach(function(reel){
+    var g = reel.querySelector('.bio-gal'); if (!g) return;
+    var orig = [].slice.call(g.children);
+    orig.forEach(function(f){ var c = f.cloneNode(true); c.setAttribute('aria-hidden','true'); c.classList.add('bio-clone'); g.appendChild(c); });
+    reel.classList.add('auto');
+    var modal = reel.closest('.bio'), hold = 0, last = 0, pos = 0, raf = 0, hover = false;
+    function half(){ var f = orig[orig.length-1]; return f ? (f.offsetLeft + f.offsetWidth + parseFloat(getComputedStyle(g).columnGap || 12)) - orig[0].offsetLeft : 0; }
+    function fill(){ var IM = window.__IMGS || {}; g.querySelectorAll('img[data-img]').forEach(function(i){ if (!i.getAttribute('src') && IM[i.dataset.img]) i.src = IM[i.dataset.img]; }); }
+    function tick(t){
+      raf = 0;
+      if (!modal.classList.contains('on')) { last = 0; return; }
+      var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+      var h = half();
+      if (!hover && t > hold && h > 0) {
+        pos += SPEED * dt;
+        if (pos >= h) pos -= h;
+        g.scrollLeft = pos;
+      } else { pos = g.scrollLeft; if (h > 0 && pos >= h) { pos -= h; g.scrollLeft = pos; } }
+      raf = requestAnimationFrame(tick);
+    }
+    function start(){ if (!raf) { last = 0; pos = g.scrollLeft; raf = requestAnimationFrame(tick); } }
+    function pause(ms){ hold = performance.now() + ms; pos = g.scrollLeft; }
+    g.addEventListener('mouseenter', function(){ hover = true; });
+    g.addEventListener('mouseleave', function(){ hover = false; pos = g.scrollLeft; });
+    g.addEventListener('touchstart', function(){ pause(3500); }, {passive:true});
+    g.addEventListener('wheel', function(){ pause(3500); }, {passive:true});
+    reel.addEventListener('click', function(e){ if (e.target.closest('.bio-prev,.bio-next')) pause(4000); }, true);
+    new MutationObserver(function(){ if (modal.classList.contains('on')) { fill(); g.scrollLeft = 0; pos = 0; hold = performance.now() + 1200; start(); } })
+      .observe(modal, {attributes:true, attributeFilter:['class']});
   });
 })();
 </script>
