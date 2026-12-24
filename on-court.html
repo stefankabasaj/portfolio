@@ -3877,6 +3877,42 @@ html.bio-lock,html.bio-lock body{overflow:hidden}
 .bio-end{border-left-color:#056BEB!important}
 </style>
 <style id="v338">#r1 figure::after{content:"";display:block;height:69px}@media(max-width:899px){#r1 figure::after{height:54px}}</style>
+<style id="v340">
+/* v340: about prozori u jeziku sajta */
+.bio-split .hg{display:none}
+.bio-split{display:block!important}
+.bio-split .l1{display:flex;align-items:center;gap:clamp(14px,1.6vw,24px)}
+.bio-split .l1 i{flex:1 1 auto;min-width:40px;height:3px;background:var(--ink);opacity:.9;transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.65,0,.15,1) .45s}
+.bio.on .bio-split .l1 i{transform:scaleX(1)}
+.bio-split .l1>span{color:#056BEB}
+.bio-split .l2{display:block;text-align:right;padding-left:0!important;color:var(--ink)}
+.bio-sec{grid-template-columns:210px minmax(0,1fr)!important}
+.bio-sec h4{font-family:var(--disp)!important;font-weight:700!important;font-size:22px!important;line-height:1!important;letter-spacing:-.02em!important;text-transform:uppercase;color:var(--ink)!important}
+.bio-sec.cur h4{color:#056BEB!important}
+.bio-reel{margin-top:14px}
+.bio-reel .bio-gal{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.bio-reel .bio-gal::-webkit-scrollbar{display:none}
+.bio-reel .bio-gal figure,.bio-reel .bio-gal figure.w{flex:none;height:clamp(300px,30vw,400px);aspect-ratio:auto!important;width:auto;grid-column:auto!important;scroll-snap-align:start}
+.bio-reel .bio-gal img{height:100%!important;width:auto!important;max-width:none}
+.bio-gfoot{display:flex;justify-content:flex-end;margin-top:14px}
+.bio-arr{display:flex;gap:8px}
+.bio-arr button{width:52px;aspect-ratio:1;border-radius:12px;background:rgba(2,34,76,.06);border:1px solid rgba(2,34,76,.18);color:var(--ink);font-size:16px;cursor:pointer;transition:background .3s,color .3s}
+.bio-arr button:hover{background:var(--ink);color:var(--cream)}
+.bio-cta{margin-top:40px;border:1px solid rgba(2,34,76,.22);border-bottom:0;border-radius:6px 6px 0 0;padding:28px 28px 34px}
+.bio-cta p{margin:0;font-size:18px;line-height:1.45;color:var(--ink);max-width:28em}
+.bio-go{display:inline-block;margin-top:24px;font-family:var(--disp);font-size:14.67px;font-weight:700;letter-spacing:.00875em;line-height:14px;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:5px}
+.bio-go:hover{color:#056BEB;border-color:#056BEB}
+.co-more{font-family:var(--disp)!important;font-size:14.67px!important;font-weight:700!important;letter-spacing:.00875em!important;line-height:14px!important;color:#FFFDF0!important;border-bottom:2px solid var(--yellow)!important;padding-bottom:5px!important;margin-top:22px!important}
+.co-more::after{display:none!important}
+@media(max-width:899px){
+ .bio-sec{grid-template-columns:1fr!important}
+ .bio-sec h4{font-size:19px!important}
+ .bio-reel .bio-gal figure,.bio-reel .bio-gal figure.w{height:300px}
+ .bio-reel .bio-gal{gap:8px;margin-right:-20px;padding-right:20px}
+ .bio-arr button{width:46px}
+ .bio-cta{padding:22px 20px 28px}.bio-cta p{font-size:16px}
+}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/on-court#webpage","url":"https://www.stefkabasaj.com/on-court","name":"On Court — Results, College Tennis & Coaching | Stefan Kabasaj","description":"Stefan Kabasaj on court: junior results in Serbia, NCAA Division I college tennis in the US, and the players he coaches and travels with on tour.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"On Court","item":"https://www.stefkabasaj.com/on-court"}]}}</script>
 </head>
 <body class="lock">
@@ -8568,7 +8604,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
       <figcaption class="bio-cap"><span class="bio-tag" data-es="Circuito ATP Challenger" data-fr="Circuit ATP Challenger">ATP Challenger Tour</span></figcaption>
     </figure>
     <div class="bio-body">
-      <h3 class="bio-h rv" id="bio-cgv-h"><span class="h1">Carlos</span><span class="h2">Gimeno Valero</span><span class="hg" aria-hidden="true"><span class="h1">Carlos</span><span class="h2">Gimeno Valero</span></span></h3>
+      <h3 class="bio-h bio-split rv" id="bio-cgv-h"><span class="l1"><span>Carlos</span><i aria-hidden="true"></i></span><span class="l2">Gimeno Valero</span></h3>
       <div class="bio-brack rv"><p data-es="Entrenador de viaje en torneos Challenger." data-fr="Entraîneur en déplacement sur le circuit Challenger.">Travelling coach at Challenger level.</p></div>
       <ul class="bio-stats rv">
         <li><b data-es="2019" data-fr="2019">2019</b><span data-es="Finalista júnior de Wimbledon" data-fr="Finaliste junior à Wimbledon">Wimbledon boys’ singles finalist</span></li>
@@ -8580,7 +8616,8 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
       <section class="bio-sec rvs" data-ph="CG3"><div class="bio-sk"><h4 data-es="Títulos" data-fr="Titres">Titles</h4><span class="bio-meta" data-es="Challenger · ITF" data-fr="Challenger · ITF">Challenger · ITF</span></div><p data-es="Entre el ATP Challenger y el ITF World Tennis Tour suma siete títulos individuales profesionales, en tierra batida y pista dura, en España, Portugal y Turquía." data-fr="Sur l’ATP Challenger et l’ITF World Tennis Tour, il compte sept titres professionnels en simple, sur terre battue et sur dur, en Espagne, au Portugal et en Turquie.">Across the ATP Challenger and ITF World Tennis Tour he has won seven professional singles titles, on clay and hard courts, in Spain, Portugal and Turkey.</p></section>
       <p class="bio-end rvs" data-es="Finalista júnior de Wimbledon, campeón ATP Challenger y uno de los talentos españoles más brillantes de su generación." data-fr="Finaliste junior à Wimbledon, vainqueur d’un ATP Challenger et l’un des talents espagnols les plus brillants de sa génération.">A Wimbledon junior finalist, an ATP Challenger champion and one of the brightest Spanish talents of his generation.</p>
       <p class="bio-lbl rvs" data-es="Galería" data-fr="Galerie">Gallery</p>
-      <div class="bio-gal rvs"><figure class="w"><img data-img="CG9" alt="Carlos Gimeno Valero" decoding="async" style="object-position:50% 30%"></figure><figure><img data-img="CG1" alt="Carlos Gimeno Valero" decoding="async" style="object-position:50% 25%"></figure><figure><img data-img="CG8" alt="Carlos Gimeno Valero" decoding="async" style="object-position:60% 30%"></figure><figure class="w"><img data-img="CG7" alt="Carlos Gimeno Valero" decoding="async" style="object-position:50% 35%"></figure><figure><img data-img="CG3" alt="Carlos Gimeno Valero" decoding="async" style="object-position:55% 30%"></figure><figure><img data-img="CG5" alt="Carlos Gimeno Valero" decoding="async" style="object-position:45% 30%"></figure><figure class="w"><img data-img="CG4" alt="Carlos Gimeno Valero" decoding="async" style="object-position:50% 40%"></figure><figure><img data-img="CG2" alt="Carlos Gimeno Valero" decoding="async" style="object-position:55% 30%"></figure><figure><img data-img="CG6" alt="Carlos Gimeno Valero" decoding="async" style="object-position:60% 30%"></figure></div>
+      <div class="bio-reel rvs"><div class="bio-gal"><figure class="w"><img data-img="CG9" alt="Carlos Gimeno Valero" decoding="async" style="object-position:50% 30%"></figure><figure><img data-img="CG1" alt="Carlos Gimeno Valero" decoding="async" style="object-position:50% 25%"></figure><figure><img data-img="CG8" alt="Carlos Gimeno Valero" decoding="async" style="object-position:60% 30%"></figure><figure class="w"><img data-img="CG7" alt="Carlos Gimeno Valero" decoding="async" style="object-position:50% 35%"></figure><figure><img data-img="CG3" alt="Carlos Gimeno Valero" decoding="async" style="object-position:55% 30%"></figure><figure><img data-img="CG5" alt="Carlos Gimeno Valero" decoding="async" style="object-position:45% 30%"></figure><figure class="w"><img data-img="CG4" alt="Carlos Gimeno Valero" decoding="async" style="object-position:50% 40%"></figure><figure><img data-img="CG2" alt="Carlos Gimeno Valero" decoding="async" style="object-position:55% 30%"></figure><figure><img data-img="CG6" alt="Carlos Gimeno Valero" decoding="async" style="object-position:60% 30%"></figure></div><div class="bio-gfoot"><div class="bio-arr"><button type="button" class="bio-prev" aria-label="Previous photo">&larr;</button><button type="button" class="bio-next" aria-label="Next photo">&rarr;</button></div></div></div>
+      <div class="bio-cta rvs"><p data-es="Entrenamientos, viajes a torneos o sparring: escríbeme." data-fr="Entraînements, tournois ou sparring&#160;: écrivez-moi.">Training, tournament travel or hitting sessions &#8212; get in touch.</p><a class="bio-go" href="#contact" data-es="Trabajemos juntos" data-fr="Travaillons ensemble">Work together</a></div>
     </div>
   </div>
 </div>
@@ -8592,7 +8629,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
       <figcaption class="bio-cap"><span class="bio-tag" data-es="Sparring y entrenador" data-fr="Sparring-partner et entraîneur">Hitting partner &amp; coach</span></figcaption>
     </figure>
     <div class="bio-body">
-      <h3 class="bio-h rv" id="bio-ik-h"><span class="h1">Igor</span><span class="h2">Kolari&#263;</span><span class="hg" aria-hidden="true"><span class="h1">Igor</span><span class="h2">Kolari&#263;</span></span></h3>
+      <h3 class="bio-h bio-split rv" id="bio-ik-h"><span class="l1"><span>Igor</span><i aria-hidden="true"></i></span><span class="l2">Kolari&#263;</span></h3>
       <div class="bio-brack rv"><p data-es="Sparring y entrenador: entrenando juntos y acompañándolo a los torneos." data-fr="Sparring-partner et entraîneur&#160;: entraînements communs et déplacements en tournoi avec lui.">Hitting partner and coach &#8212; training together and travelling with him to tournaments.</p></div>
       <ul class="bio-stats rv">
         <li><b data-es="Nº 2" data-fr="Nº 2">No. 2</b><span data-es="Ranking alemán sub-18" data-fr="Classement allemand U18">German U18 ranking</span></li>
@@ -8611,6 +8648,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
         <li><span class="bt"><img data-img="LGILS" alt="" decoding="async"></span><span class="bn">Illinois State University</span></li>
       </ul>
       <figure class="bio-ph2 rvs"><img data-img="IK2" alt="Igor Kolarić" decoding="async"></figure>
+      <div class="bio-cta rvs"><p data-es="Entrenamientos, viajes a torneos o sparring: escríbeme." data-fr="Entraînements, tournois ou sparring&#160;: écrivez-moi.">Training, tournament travel or hitting sessions &#8212; get in touch.</p><a class="bio-go" href="#contact" data-es="Trabajemos juntos" data-fr="Travaillons ensemble">Work together</a></div>
     </div>
   </div>
 </div>
@@ -8682,6 +8720,22 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     }).observe(m, {attributes: true, attributeFilter: ['class']});
   });
   addEventListener('resize', function(){ var m = document.querySelector('.bio.on'); if (m) upd(m); });
+})();
+</script>
+<script id="v340js">
+(function(){
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.bio-prev, .bio-next'); if (!b) return;
+    var g = b.closest('.bio-reel').querySelector('.bio-gal'); var f = g.querySelector('figure');
+    var step = f ? f.getBoundingClientRect().width + 12 : g.clientWidth * .8;
+    g.scrollBy({left: b.classList.contains('bio-next') ? step : -step, behavior: 'smooth'});
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('.bio .bio-go'); if (!a) return;
+    var x = document.querySelector('.bio.on .bio-x'); if (x) x.click();
+    e.preventDefault();
+    setTimeout(function(){ var m = document.querySelector('.menu-list a[href="#contact"]'); if (m) m.click(); else location.hash = '#contact'; }, 380);
+  });
 })();
 </script>
 </body>
