@@ -7406,25 +7406,28 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     ctx.strokeStyle = 'rgba(70,24,8,.28)'; ctx.lineWidth = 1.5; ctx.beginPath(); var s1 = 0; sh.forEach(function(P){ var q = proj(P); if (!q){ s1 = 0; return; } s1 ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); s1 = 1; }); ctx.stroke();
     // v170: realnija mreza -- niti prate ugib gornje trake, oko se zgusnjava izbliza, kanapi imaju svetlu ivicu, bocne trake
     var c0 = proj([0, .914, 0]), sc = c0 ? FL / c0[2] : 40;
-    var gy = c0 ? ctx.createLinearGradient(0, c0[1], 0, (proj([0, 0, 0]) || c0)[1]) : null; if (gy){ gy.addColorStop(0, 'rgba(8,20,16,.34)'); gy.addColorStop(1, 'rgba(8,20,16,.16)'); }
+    var gy = c0 ? ctx.createLinearGradient(0, c0[1], 0, (proj([0, 0, 0]) || c0)[1]) : null; if (gy){ gy.addColorStop(0, 'rgba(10,11,10,.42)'); gy.addColorStop(1, 'rgba(10,11,10,.22)'); }
     ctx.fillStyle = gy || 'rgba(10,24,20,.22)'; path(poly([[-X, 0, 0]].concat(pts, [[X, 0, 0]]))); ctx.fill();
-    var step = sc > 260 ? .045 : (sc > 130 ? .06 : (sc > 60 ? .09 : .14)), al = Math.min(.42, .14 + 9 / Math.max(20, sc)) * (step < .05 ? 1 : .9), lw = Math.max(.35, Math.min(.9, sc * .0022));   // v171: sitnije i gusce oko
+    var step = sc > 200 ? .045 : (sc > 110 ? .06 : (sc > 55 ? .09 : .14)), al = Math.min(.82, .3 + sc * .0016) * (step < .05 ? 1 : .92), lw = Math.max(.45, Math.min(1.6, sc * .0034));   /* v348: crna gusta mreza kao na pravom terenu */   // v171: sitnije i gusce oko
     function strandY(x, f){ return .03 + (topY(x) - .063 - .03) * f; }
     function meshPass(col, w, dx, dy){ ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath();
       for (x = -X + .04; x <= X - .04 + 1e-6; x += step){ a = proj([x, .03, 0]); b = proj([x, topY(x) - .063, 0]); if (a && b){ ctx.moveTo(a[0] + dx, a[1] + dy); ctx.lineTo(b[0] + dx, b[1] + dy); } }
       var nf = Math.max(3, Math.round(.86 / step)); for (var k = 1; k < nf; k++){ var f = k / nf, st = 0; for (x = -X; x <= X + 1e-6; x += .2){ var q = proj([x, strandY(x, f), 0]); if (!q){ st = 0; continue; } st ? ctx.lineTo(q[0] + dx, q[1] + dy) : ctx.moveTo(q[0] + dx, q[1] + dy); st = 1; } }
       ctx.stroke(); }
-    meshPass('rgba(10,22,18,' + al + ')', lw, 0, 0);
+    meshPass('rgba(12,13,12,' + al + ')', lw, 0, 0);
+    /* v348: cvorovi na ukrstanju niti, samo izbliza */
+    if (sc > 200){ var kr = Math.max(.6, lw * .95), nfk = Math.max(3, Math.round(.86 / step)); ctx.fillStyle = 'rgba(8,9,8,' + Math.min(.9, al + .1) + ')';
+      for (x = -X + .04; x <= X - .04 + 1e-6; x += step){ for (var kk = 1; kk < nfk; kk++){ var qk = proj([x, strandY(x, kk / nfk), 0]); if (!qk || qk[0] < -4 || qk[0] > W + 4 || qk[1] < -4 || qk[1] > H + 4) continue; ctx.fillRect(qk[0] - kr, qk[1] - kr, kr * 2, kr * 2); } } }
     if (sc > 160) meshPass('rgba(190,205,200,' + Math.min(.12, sc * .00022) + ')', Math.max(.3, lw * .45), -.5, -.5);
     // senka niti na sljaci (svaka druga nit, jedva vidljivo)
     if (sc > 120){ ctx.strokeStyle = 'rgba(70,24,8,.07)'; ctx.lineWidth = 1; ctx.beginPath(); var nf2 = Math.max(3, Math.round(.86 / (step * 2)));
       for (var k2 = 1; k2 < nf2; k2++){ var st2 = 0; for (x = -X; x <= X + 1e-6; x += .4){ var g = proj(toGround([x, strandY(x, k2 / nf2), 0])); if (!g){ st2 = 0; continue; } st2 ? ctx.lineTo(g[0], g[1]) : ctx.moveTo(g[0], g[1]); st2 = 1; } } ctx.stroke(); }
     // bocne trake mreze uz stubove
-    [-X, X].forEach(function(px){ var sg = px < 0 ? 1 : -1, bl = poly([[px, .02, 0], [px + sg * .05, .02, 0], [px + sg * .05, topY(px), 0], [px, topY(px), 0]]); ctx.fillStyle = 'rgba(14,30,24,.85)'; path(bl); ctx.fill(); });
+    [-X, X].forEach(function(px){ var sg = px < 0 ? 1 : -1, bl = poly([[px, .02, 0], [px + sg * .05, .02, 0], [px + sg * .05, topY(px), 0], [px, topY(px), 0]]); ctx.fillStyle = 'rgba(16,17,16,.9)'; path(bl); ctx.fill(); });
     // v149: kontaktna senka gde mreza dodiruje sljaku
     ctx.fillStyle = 'rgba(60,20,8,.3)'; path(poly([[-X, .003, -.06], [X, .003, -.06], [X, .003, .06], [-X, .003, .06]])); ctx.fill();
     // donji kanap
-    ctx.strokeStyle = 'rgba(12,26,22,.7)'; ctx.lineWidth = Math.max(1, sc * .012); ctx.beginPath(); a = proj([-X, .02, 0]); b = proj([X, .02, 0]); if (a && b){ ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(14,15,14,.85)'; ctx.lineWidth = Math.max(1.2, sc * .02); ctx.beginPath(); a = proj([-X, .02, 0]); b = proj([X, .02, 0]); if (a && b){ ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
     // centralna traka (bela, 5 cm)
     var cs = poly([[-.025, 0, 0], [.025, 0, 0], [.025, .914, 0], [-.025, .914, 0]]); ctx.fillStyle = 'rgba(250,248,236,.92)'; path(cs); ctx.fill();
     // gornja traka: prava sirina (~6 cm), osencena odozdo
@@ -7440,15 +7443,39 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     // v149: stepovi na gornjoj traci i kabl kroz traku
     [-.012, -.051].forEach(function(o7){ ctx.strokeStyle = 'rgba(120,120,110,.35)'; ctx.lineWidth = .8; ctx.setLineDash([2, 2]); ctx.beginPath(); var s7 = 0;
       pts.forEach(function(P){ var q = proj([P[0], P[1] + o7, 0]); if (!q){ s7 = 0; return; } s7 ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); s7 = 1; }); ctx.stroke(); }); ctx.setLineDash([]);
+    /* v348: metalne usice na gornjoj traci (uz stubove gusce, dalje retko) */
+    if (sc > 45){ [-6.28, -6.12, -4.8, -3.2, -1.6, 1.6, 3.2, 4.8, 6.12, 6.28].forEach(function(gx){ var q = proj([gx, topY(gx) - .031, .004]); if (!q || q[2] > 40) return; var rr = Math.max(.9, FL / q[2] * .011);
+      ctx.fillStyle = 'rgba(150,152,150,.95)'; ctx.beginPath(); ctx.arc(q[0], q[1], rr * 1.45, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(40,40,38,.95)'; ctx.beginPath(); ctx.arc(q[0], q[1], rr * .75, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,250,.55)'; ctx.beginPath(); ctx.arc(q[0] - rr * .5, q[1] - rr * .55, rr * .35, 0, 7); ctx.fill(); }); }
     // v149: palice za singl (pomocni stubici na 0.914 m van singl linije)
     [-(SW + .914), SW + .914].forEach(function(px){ var a8 = proj([px, 0, 0]), b8 = proj([px, topY(px), 0]); if (!a8 || !b8) return; ctx.strokeStyle = 'rgba(240,238,228,.7)'; ctx.lineWidth = Math.max(1, FL / a8[2] * .02); ctx.beginPath(); ctx.moveTo(a8[0], a8[1]); ctx.lineTo(b8[0], b8[1]); ctx.stroke(); });
-    // stubovi: okrugli tamnozeleni sa kapom i odsjajem
-    [-X - .03, X + .03].forEach(function(px){ a = proj([px, 0, 0]); b = proj([px, 1.08, 0]); if (!a || !b) return; var w = Math.max(2.5, FL / a[2] * .09);
-      var g = ctx.createLinearGradient(a[0] - w / 2, 0, a[0] + w / 2, 0); g.addColorStop(0, '#0E2A20'); g.addColorStop(.35, '#2F5A47'); g.addColorStop(.6, '#1A3D30'); g.addColorStop(1, '#081A13');
-      ctx.strokeStyle = g; ctx.lineWidth = w; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      ctx.fillStyle = '#123327'; ctx.beginPath(); ctx.ellipse(b[0], b[1], w * .62, w * .22, 0, 0, 7); ctx.fill();
-      var wd = proj([px + (px > 0 ? .05 : -.05), .62, 0]); if (wd){ ctx.fillStyle = '#C9CDD2'; ctx.fillRect(wd[0] - w * .35, wd[1] - w * .12, w * .7, w * .24); ctx.fillStyle = '#0A1A13'; ctx.fillRect(wd[0] - w * .1, wd[1] - w * .5, w * .2, w * .5); }   // rucka za zatezanje
-      var gs = toGround([px, 1.08, 0]), q2 = proj(gs); if (q2){ ctx.strokeStyle = 'rgba(70,24,8,.25)'; ctx.lineWidth = w * .8; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(q2[0], q2[1]); ctx.stroke(); } });
+    /* v348: drveni cetvrtasti stubovi (svetlo drvo, godovi, zaobljene ivice), metalna rucka za zatezanje */
+    [-X - .06, X + .06].forEach(function(px){
+      var hs = .055, H8 = 1.07, cn = [[px - hs, px + hs], [-hs, hs]];
+      var gs = toGround([px, H8, 0]), q2 = proj(gs), a0 = proj([px, 0, 0]); if (!a0) return;
+      if (q2){ ctx.strokeStyle = 'rgba(70,24,8,.28)'; ctx.lineWidth = Math.max(2, FL / a0[2] * .11); ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(q2[0], q2[1]); ctx.stroke(); }
+      var faces = [[[px - hs, -hs], [px + hs, -hs], [0, -1]], [[px + hs, -hs], [px + hs, hs], [1, 0]], [[px + hs, hs], [px - hs, hs], [0, 1]], [[px - hs, hs], [px - hs, -hs], [-1, 0]]];
+      faces.forEach(function(F, fi){ var mx = (F[0][0] + F[1][0]) / 2, mz = (F[0][1] + F[1][1]) / 2, vx = C[0] - mx, vz = C[2] - mz; if (vx * F[2][0] + vz * F[2][1] <= 0) return;
+        var pl = poly([[F[0][0], 0, F[0][1]], [F[1][0], 0, F[1][1]], [F[1][0], H8, F[1][1]], [F[0][0], H8, F[0][1]]]); if (pl.length < 3) return;
+        var lit = Math.max(0, -(F[2][0] * LD[0] + F[2][1] * LD[2])), k = .72 + .38 * lit;
+        var A = proj([F[0][0], .5, F[0][1]]), B = proj([F[1][0], .5, F[1][1]]);
+        var g = A && B ? ctx.createLinearGradient(A[0], A[1], B[0], B[1]) : null;
+        function wc(m){ return 'rgb(' + Math.round(186 * k * m) + ',' + Math.round(120 * k * m) + ',' + Math.round(66 * k * m) + ')'; }
+        if (g){ g.addColorStop(0, wc(.86)); g.addColorStop(.18, wc(1.04)); g.addColorStop(.55, wc(.96)); g.addColorStop(.85, wc(1.02)); g.addColorStop(1, wc(.8)); }
+        ctx.fillStyle = g || wc(1); path(pl); ctx.fill();
+        var sc2 = FL / Math.max(.5, (A || a0)[2]);
+        if (sc2 > 30){ ctx.lineWidth = Math.max(.5, sc2 * .0018);
+          [.16, .3, .47, .62, .79, .9].forEach(function(t, gi){ var x1 = F[0][0] + (F[1][0] - F[0][0]) * t, z1 = F[0][1] + (F[1][1] - F[0][1]) * t, w1 = Math.sin(gi * 2.3) * .004;
+            var q1 = proj([x1 + w1, .01, z1]), q3 = proj([x1 - w1, H8 - .01, z1]); if (!q1 || !q3) return;
+            ctx.strokeStyle = gi % 2 ? 'rgba(120,64,26,.35)' : 'rgba(236,190,140,.22)'; ctx.beginPath(); ctx.moveTo(q1[0], q1[1]); ctx.quadraticCurveTo((q1[0] + q3[0]) / 2 + sc2 * w1 * 2, (q1[1] + q3[1]) / 2, q3[0], q3[1]); ctx.stroke(); }); }
+        var e1 = proj([F[0][0], 0, F[0][1]]), e2 = proj([F[0][0], H8, F[0][1]]); if (e1 && e2 && fi % 2 === 0){ ctx.strokeStyle = 'rgba(255,226,186,.28)'; ctx.lineWidth = Math.max(.6, sc2 * .003); ctx.beginPath(); ctx.moveTo(e1[0], e1[1]); ctx.lineTo(e2[0], e2[1]); ctx.stroke(); }
+      });
+      var top = poly([[px - hs, H8, -hs], [px + hs, H8, -hs], [px + hs, H8, hs], [px - hs, H8, hs]]); if (top.length > 2 && C[1] > H8){ ctx.fillStyle = 'rgb(214,160,104)'; path(top); ctx.fill(); ctx.strokeStyle = 'rgba(120,64,26,.4)'; ctx.lineWidth = 1; ctx.stroke(); }
+      var sd = px > 0 ? 1 : -1, hz = C[2] > 0 ? hs + .004 : -hs - .004, r1 = proj([px + sd * .005, .78, hz]), r2 = proj([px + sd * .005, .66, hz]);
+      if (r1 && r2){ var ww = Math.max(1, FL / r1[2] * .016); ctx.strokeStyle = '#8F9496'; ctx.lineWidth = ww; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(r1[0], r1[1]); ctx.lineTo(r2[0], r2[1]); ctx.stroke();
+        ctx.fillStyle = '#5E6366'; ctx.beginPath(); ctx.arc(r1[0], r1[1], ww * 1.3, 0, 7); ctx.fill(); ctx.fillStyle = '#C3C7C9'; ctx.beginPath(); ctx.arc(r2[0], r2[1], ww * 1.1, 0, 7); ctx.fill(); ctx.lineCap = 'butt'; }
+      var cb = proj([px - sd * .01, topY(px) - .03, 0]), cc = proj([px - sd * hs, topY(px) - .03, 0]); if (cb && cc){ ctx.strokeStyle = 'rgba(70,74,76,.8)'; ctx.lineWidth = Math.max(.8, FL / cb[2] * .008); ctx.beginPath(); ctx.moveTo(cb[0], cb[1]); ctx.lineTo(cc[0], cc[1]); ctx.stroke(); }
+    });
   }
 
   /* v156: sudijska stolica pored stuba mreze (sopstveni crtez: cevasti ram, merdevine, platforma, sediste, nadstresnica) */
