@@ -16,6 +16,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        id: checkout
         with:
           persist-credentials: false
       - name: Validate published site
@@ -25,6 +26,7 @@ jobs:
       - name: Enforce static performance budgets
         run: python3 tools/performance_budget.py
       - name: Verify reproducible image assets
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         run: python3 tools/check_build.py
 
   browser:
