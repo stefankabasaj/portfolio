@@ -3949,6 +3949,20 @@ html.bio-lock,html.bio-lock body{overflow:hidden}
 /* v345: galerija u about prozorima se sama polako pomera */
 .bio-reel.auto .bio-gal{scroll-snap-type:none!important;scroll-behavior:auto!important}
 </style>
+<style id="v346">
+/* v346: galerija -- samostalno kretanje, fokus na fotografiji, kursor View/Drag */
+#oc-gallery .gx-in img{transition:opacity .6s cubic-bezier(.4,0,0,1),transform .9s cubic-bezier(.4,0,0,1),filter .6s cubic-bezier(.4,0,0,1)!important}
+@media(hover:hover) and (min-width:900px){
+ #oc-gallery .gx-vp:hover .gx-s:not(:hover) .gx-in img.ld{filter:brightness(.55) saturate(.6)}
+ #oc-gallery .gx-vp:hover .gx-s:not(:hover) figcaption{color:rgba(255,253,240,.35)}
+ #oc-gallery .gx-s:hover figcaption::before{transform:scaleX(1)}
+ #oc-gallery .gx-vp.gx-cur,#oc-gallery .gx-vp.gx-cur .gx-in{cursor:none}
+}
+.gx-cursor{position:fixed;left:0;top:0;z-index:9000;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;pointer-events:none;
+  display:grid;place-items:center;background:rgba(255,253,240,.92);color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  transform:translate3d(-200px,-200px,0) scale(0);transition:transform .45s cubic-bezier(.2,.7,.1,1) 0s;will-change:transform;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gx-cursor.on{transition:none}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.stefkabasaj.com/contact#webpage","url":"https://www.stefkabasaj.com/contact","name":"Contact | Stefan Kabasaj — Coaching & Hitting Partner","description":"Get in touch with Stefan Kabasaj about private coaching, hitting partner work, tournament travel (ATP / ITF), college tennis or media.","inLanguage":"en","isPartOf":{"@id":"https://www.stefkabasaj.com/#website"},"about":{"@id":"https://www.stefkabasaj.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stefan Kabasaj","item":"https://www.stefkabasaj.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://www.stefkabasaj.com/contact"}]}}</script>
 </head>
 <body class="lock">
@@ -8813,6 +8827,51 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     new MutationObserver(function(){ if (modal.classList.contains('on')) { fill(); g.scrollLeft = 0; pos = 0; hold = performance.now() + 1200; start(); } })
       .observe(modal, {attributes:true, attributeFilter:['class']});
   });
+})();
+</script>
+<script id="v346js">
+(function(){
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)').matches;
+  var vp = null, hold = 0, raf = 0, last = 0, pos = 0, hover = false, back = false, vis = false, io = null;
+  var SPEED = 26;
+  function bind(){
+    var v = document.querySelector('#oc-gallery .gx-vp');
+    if (!v || v === vp) return; vp = v; pos = vp.scrollLeft;
+    vp.addEventListener('mouseenter', function(){ hover = true; });
+    vp.addEventListener('mouseleave', function(){ hover = false; pos = vp.scrollLeft; });
+    ['pointerdown','touchstart','wheel','keydown'].forEach(function(ev){ vp.addEventListener(ev, function(){ hold = performance.now() + 4000; }, {passive:true}); });
+    var foot = document.querySelector('#oc-gallery .gx-foot');
+    if (foot) foot.addEventListener('click', function(){ hold = performance.now() + 5000; }, true);
+    if (io) io.disconnect();
+    io = new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis) { hold = Math.max(hold, performance.now() + 1500); start(); } }, {threshold:.35});
+    io.observe(vp);
+    if (FINE) cursor();
+  }
+  function start(){ if (!raf && !RM) { last = 0; pos = vp.scrollLeft; raf = requestAnimationFrame(tick); } }
+  function tick(t){
+    raf = 0; if (!vp || !vis || !document.contains(vp)) return;
+    var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+    var max = vp.scrollWidth - vp.clientWidth;
+    if (hover || t < hold || document.querySelector('.gxl.on, .gxa.on, .bio.on')) { pos = vp.scrollLeft; }
+    else if (back) { if (vp.scrollLeft <= 2) { back = false; pos = 0; } }
+    else { pos += SPEED * dt; if (pos >= max - 1) { back = true; vp.scrollTo({left:0, behavior:'smooth'}); hold = t + 1800; } else vp.scrollLeft = pos; }
+    raf = requestAnimationFrame(tick);
+  }
+  var cur = null, cx = -200, cy = -200, tx = -200, ty = -200, craf = 0, shown = false;
+  function cursor(){
+    if (!cur) { cur = document.createElement('div'); cur.className = 'gx-cursor'; cur.setAttribute('aria-hidden','true'); document.body.appendChild(cur); }
+    vp.classList.add('gx-cur');
+    function label(){ var lang = (document.documentElement.lang || 'en').slice(0,2);
+      var drag = vp.classList.contains('drag'); var t = drag ? {en:'Drag',es:'Arrastra',fr:'Glisser'} : {en:'View',es:'Ver',fr:'Voir'};
+      cur.textContent = t[lang] || t.en; }
+    vp.addEventListener('mousemove', function(e){ tx = e.clientX; ty = e.clientY; if (!shown) { cx = tx; cy = ty; shown = true; cur.classList.add('on'); } label(); if (!craf) craf = requestAnimationFrame(move); });
+    vp.addEventListener('mouseleave', function(){ shown = false; cur.classList.remove('on'); cur.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) scale(0)'; });
+    function move(){ craf = 0; if (!shown) return; cx += (tx - cx) * .22; cy += (ty - cy) * .22;
+      cur.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) scale(' + (vp.classList.contains('drag') ? .8 : 1) + ')';
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > .3) craf = requestAnimationFrame(move); }
+  }
+  bind(); setInterval(bind, 800);
 })();
 </script>
 </body>
