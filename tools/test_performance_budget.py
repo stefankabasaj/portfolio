@@ -1,7 +1,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from performance_budget import largest_images, measure, violations
+from performance_budget import image_reference_report, largest_images, measure, violations
 
 class BudgetTests(unittest.TestCase):
     def test_payload_measurement(self):
@@ -32,3 +32,22 @@ class BudgetTests(unittest.TestCase):
                 {"path": "img/a.webp", "bytes": 5},
                 {"path": "img/b.webp", "bytes": 5},
             ])
+
+    def test_reference_report_keeps_all_images_in_budget(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_bytes(b"<img src='/img/a.webp?v=1'>")
+            (root / "img").mkdir()
+            (root / "img/a.webp").write_bytes(b"123")
+            (root / "img/b.webp").write_bytes(b"12345")
+            (root / "img/c.webp").write_bytes(b"12345")
+            report = image_reference_report(root, limit=1)
+            self.assertEqual(report["literal_html_reference_count"], 1)
+            self.assertEqual(report["literal_html_reference_bytes"], 3)
+            self.assertEqual(report["not_literally_referenced_count"], 2)
+            self.assertEqual(report["not_literally_referenced_bytes"], 10)
+            self.assertEqual(report["largest_review_candidates"], [
+                {"path": "img/b.webp", "bytes": 5},
+            ])
+            self.assertEqual(measure(root)["image_total_bytes"], 13)
+            self.assertTrue(violations(measure(root), {"image_total_bytes": 12}))
