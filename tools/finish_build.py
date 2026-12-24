@@ -12,6 +12,9 @@ IMG_SRC = re.compile(r'(<img\b[^>]*?)\ssrc="((?:img|static)/[^"]+)"')
 
 
 def finalize(html):
+    # The personal name is the page's H1; section titles are H2.
+    html = re.sub(r'<h1 class="stack-head sp-hero">([\s\S]*?)</h1>',
+                  r'<h2 class="stack-head sp-hero">\1</h2>', html)
     a = html.find('<div id="page-on" hidden>')
     c = html.find('<div id="page-contact" hidden>')
     b = html.find("<script", c) if c > 0 else -1
