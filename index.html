@@ -7726,6 +7726,67 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     .then(later(function(D){ KabRig.prep(D[1]); return D; }))
     .then(later(setupF3)).catch(function(){ /* ostaje 2D verzija */ });
 
+  /* v347: sljaka kao prava podloga -- WebGL shader u perspektivi kamere (zrno, vlaga, cetka, utabano, reljef); 2D tragovi i linije idu preko */
+  var GGL = null;
+  function groundGL(){
+    if (GGL === false) return false;
+    if (!GGL){
+      try {
+        var cv = document.createElement('canvas'), gl = cv.getContext('webgl', {alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: false});
+        if (!gl || !gl.getExtension('OES_standard_derivatives')) { GGL = false; return false; }
+        /* uS: x = FL, y = SX, z = SY, w = W/2 ; y-osa koristi H/2 preko uH */
+        vs = 'attribute vec2 aP; uniform vec3 uC, uR, uU, uF; uniform vec4 uS; uniform float uHh; varying vec2 vP;' +
+          'void main(){ vP = aP; vec3 d = vec3(aP.x, 0.0, aP.y) - uC; float qx = dot(d, uR), qy = dot(d, uU), qz = dot(d, uF);' +
+          ' float n = 0.25, f = 4000.0; gl_Position = vec4((qx * uS.x + uS.y * qz) / uS.w, (qy * uS.x - uS.z * qz) / uHh, (qz * (f + n) - 2.0 * f * n) / (f - n), qz); }';
+        var fs = '#extension GL_OES_standard_derivatives : enable\nprecision highp float; varying vec2 vP; uniform vec3 uC, uL; uniform float uHL;' +
+          'float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }' +
+          'float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x), mix(h(i + vec2(0.0, 1.0)), h(i + 1.0), f.x), f.y); }' +
+          'float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++){ s += a * n(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; } return s; }' +
+          'void main(){ vec2 p = vP; float px = max(fwidth(p.x), fwidth(p.y)); float dist = length(uC.xz - p);' +
+          ' float big = fbm(p * 0.16), mid = fbm(p * 1.1 + 7.0);' +
+          ' vec3 col = vec3(0.722, 0.408, 0.247) * (0.88 + 0.2 * big);' +
+          ' col = mix(col, vec3(0.80, 0.49, 0.31), smoothstep(0.55, 0.82, mid) * 0.38);' +
+          ' col = mix(col, vec3(0.55, 0.28, 0.16), smoothstep(0.58, 0.86, 1.0 - mid) * 0.26);' +
+          /* cetka posle odrzavanja: blage trake popreko terena */
+          ' float fadeM = 1.0 - smoothstep(0.03, 0.12, px);' +
+          ' float st = sin(p.y * 5.4 + n(p * 0.5) * 2.6) * 0.5 + 0.5; col *= 1.0 - 0.05 * st * fadeM;' +
+          /* utabano iza osnovnih linija */
+          ' float bz = min(abs(p.y - uHL - 0.9), abs(p.y + uHL + 0.9)); float comp = (1.0 - smoothstep(0.4, 2.6, bz)) * (1.0 - smoothstep(2.2, 5.0, abs(p.x)));' +
+          ' col = mix(col, col * vec3(0.9, 0.85, 0.82), comp * 0.55);' +
+          /* reljef: normala iz suma, svetlo sunca */
+          ' float fadeR = 1.0 - smoothstep(0.006, 0.04, px); float e = 0.015;' +
+          ' float hx = n(p * 11.0 + vec2(e, 0.0)) + 0.5 * n(p * 23.0 + vec2(e, 0.0)) - n(p * 11.0 - vec2(e, 0.0)) - 0.5 * n(p * 23.0 - vec2(e, 0.0)), hz = n(p * 11.0 + vec2(0.0, e)) + 0.5 * n(p * 23.0 + vec2(0.0, e)) - n(p * 11.0 - vec2(0.0, e)) - 0.5 * n(p * 23.0 - vec2(0.0, e));' +
+          ' vec3 N = normalize(vec3(-hx * 3.0, 1.0, -hz * 3.0)); col *= 1.0 + (dot(N, -uL) - 0.9) * 0.9 * fadeR;' +
+          /* zrno: sitne tamne i svetle cestice, nestaju u daljini da ne trepere */
+          ' float fadeG = 1.0 - smoothstep(0.004, 0.022, px); vec2 gc = floor(p * 70.0); float g1 = h(gc), g2 = h(gc + 31.7);' +
+          ' col *= 1.0 + (n(p * 140.0) - 0.5) * 0.22 * fadeG;' +
+          ' col = mix(col, vec3(0.90, 0.68, 0.50), step(0.99, g1) * fadeG * 0.38); col = mix(col, vec3(0.40, 0.18, 0.09), step(0.988, g2) * fadeG * 0.4);' +
+          /* daljina: tamnije ka horizontu, kao ranije */
+          ' col *= mix(1.07, 0.78, smoothstep(4.0, 70.0, dist));' +
+          ' gl_FragColor = vec4(col, 1.0); }';
+        function sh(t, s){ var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; }
+        var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw 'link';
+        var N = 24, S = 1600, pts = [];
+        for (var iz = 0; iz < N; iz++) for (var ix = 0; ix < N; ix++){
+          var x0 = -S + 2 * S * ix / N, x1 = -S + 2 * S * (ix + 1) / N, z0 = -S + 2 * S * iz / N, z1 = -S + 2 * S * (iz + 1) / N;
+          pts.push(x0, z0, x1, z0, x1, z1, x0, z0, x1, z1, x0, z1); }
+        var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
+        var U = {}; ['uC', 'uR', 'uU', 'uF', 'uS', 'uHh', 'uL', 'uHL'].forEach(function(k){ U[k] = gl.getUniformLocation(pr, k); });
+        GGL = {cv: cv, gl: gl, pr: pr, buf: buf, U: U, A: gl.getAttribLocation(pr, 'aP'), n: pts.length / 2, w: 0, h: 0};
+        cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); GGL = false; });
+      } catch (err) { GGL = false; return false; }
+    }
+    var G = GGL, gl = G.gl, r = Math.min(DPR, 1.5), w = Math.max(1, Math.round(W * r)), hh = Math.max(1, Math.round(H * r));
+    if (G.w !== w || G.h !== hh){ G.cv.width = w; G.cv.height = hh; G.w = w; G.h = hh; }
+    gl.viewport(0, 0, w, hh); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(G.pr); gl.bindBuffer(gl.ARRAY_BUFFER, G.buf); gl.enableVertexAttribArray(G.A); gl.vertexAttribPointer(G.A, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform3f(G.U.uC, C[0], C[1], C[2]); gl.uniform3f(G.U.uR, Rv[0], Rv[1], Rv[2]); gl.uniform3f(G.U.uU, Uv[0], Uv[1], Uv[2]); gl.uniform3f(G.U.uF, Fv[0], Fv[1], Fv[2]);
+    gl.uniform4f(G.U.uS, FL, SX, SY, W / 2); gl.uniform1f(G.U.uHh, H / 2); gl.uniform3f(G.U.uL, LD[0], LD[1], LD[2]); gl.uniform1f(G.U.uHL, HL);
+    gl.drawArrays(gl.TRIANGLES, 0, G.n);
+    ctx.drawImage(G.cv, 0, 0, W, H);
+    return true;
+  }
   /* ---------- jedan kadar ---------- */
   function norm2(B, F){ var d = norm([B[0] - F[0], 0, B[2] - F[2]]); return [d[0], d[2]]; }
   function frame(p){
@@ -7736,7 +7797,7 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
     var hd = norm([Fv[0], 0, Fv[2]]), hq = [dot(hd, Rv), dot(hd, Uv), dot(hd, Fv)], hy = hq[2] > .02 ? clamp(H / 2 - hq[1] * FL / hq[2] + SY, -H, H) : -H;
     var gr = ctx.createLinearGradient(0, hy, 0, H);
     gr.addColorStop(0, '#8C4A33'); gr.addColorStop(.2, '#A45A39'); gr.addColorStop(.6, '#B8683F'); gr.addColorStop(1, '#C47347');
-    ctx.fillStyle = gr; path(plane); ctx.fill();
+    if (!groundGL()){ ctx.fillStyle = gr; path(plane); ctx.fill(); }
     if (hy > -10 && hy < H){ ctx.fillStyle = '#8C4A33'; ctx.fillRect(0, Math.floor(hy) - 1, W, 6); }   /* v218: cista ivica horizonta (bez ljubicaste trake) */
     for (var i = 0; i < GRAIN.length; i++){
       var G = GRAIN[i], s = proj([G[0], 0, G[1]]); if (!s || s[0] < -4 || s[0] > W + 4 || s[1] < -4 || s[1] > H + 4) continue;
