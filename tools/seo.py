@@ -43,7 +43,7 @@ def enhance(html):
             if data.get("@type") != "Person":
                 return match[0]
             data["description"] = "Tennis player from Novi Sad, Serbia. Former member of Sacramento State's NCAA Division I men's tennis team (2022) and winner of multiple Serbian junior singles tournaments."
-            data["sameAs"] = ["https://hornetsports.com/sports/mens-tennis/roster/stefan-kabasaj/7564"]
+            data["sameAs"] = ["https://hornetsports.com/sports/mens-tennis/roster/stefan-kabasaj/7564","https://www.world.tennis/en/players/stefan-kabasaj/800465483/srb/mt/S/overview/","https://sportsprosconnect.com/profiles/stefankabasaj/","https://www.touchtennis.com/gb/stefan-kabasaj-8180","https://opendorse.com/profile/stefan-kabasaj"]
             data["subjectOf"] = {"@type": "Article", "url": "https://hornetsports.com/news/2021/12/9/12_9_2021_541.aspx"}
             data["subjectOf"]["headline"] = "Men's Tennis Signs Stefan Kabasaj"
             data["subjectOf"]["datePublished"] = "2021-12-09"
