@@ -35,15 +35,40 @@ class SiteChecks(unittest.TestCase):
         cls.head.close()
 
     def test_metadata(self):
-        self.assertEqual(self.head.lang, "en")
-        canonical = self.head.links["canonical"][0]
-        self.assertEqual(urlsplit(canonical).scheme, "https")
-        self.assertEqual(self.head.meta["og:url"], canonical)
-        for key in ("description", "og:title", "og:image", "twitter:card"):
-            self.assertTrue(self.head.meta.get(key), key)
+        origin = "https://www.stefkabasaj.com"
+        pages = {
+            "index.html": origin + "/",
+            "on-court.html": origin + "/on-court",
+            "off-court.html": origin + "/off-court",
+            "contact.html": origin + "/contact",
+        }
+        for filename, canonical in pages.items():
+            with self.subTest(page=filename):
+                head = Head()
+                head.feed((ROOT / filename).read_text(encoding="utf-8"))
+                head.close()
+                self.assertEqual(head.lang, "en")
+                self.assertEqual(head.links.get("canonical"), [canonical])
+                self.assertEqual(head.meta.get("og:url"), canonical)
+                for key in ("description", "og:title", "og:image", "twitter:card"):
+                    self.assertTrue(head.meta.get(key), key)
+                image = urlsplit(head.meta["og:image"])
+                self.assertEqual((image.scheme, image.netloc), ("https", "www.stefkabasaj.com"))
+                self.assertTrue((ROOT / image.path.lstrip("/")).is_file(), image.path)
+
         sitemap = ET.parse(ROOT / "sitemap.xml")
-        self.assertIn(canonical, [n.text for n in sitemap.findall(".//{*}loc")])
-        self.assertIn(canonical.rstrip("/") + "/sitemap.xml", (ROOT / "robots.txt").read_text())
+        page_urls = [n.text for n in sitemap.findall(".//{*}url/{*}loc")]
+        self.assertCountEqual(page_urls, pages.values())
+        for node in sitemap.findall(".//{http://www.google.com/schemas/sitemap-image/1.1}loc"):
+            with self.subTest(image=node.text):
+                image = urlsplit(node.text or "")
+                self.assertEqual((image.scheme, image.netloc), ("https", "www.stefkabasaj.com"))
+                self.assertTrue((ROOT / image.path.lstrip("/")).is_file(), image.path)
+
+        robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+        sitemap_lines = [line.strip() for line in robots.splitlines()
+                         if line.strip().lower().startswith("sitemap:")]
+        self.assertEqual(sitemap_lines, ["Sitemap: " + origin + "/sitemap.xml"])
 
     def test_images_exist(self):
         refs = set(re.findall(r"img/[A-Za-z0-9_-]+-[0-9a-f]{8}\.(?:webp|jpg|png|gif|svg)", self.html))
