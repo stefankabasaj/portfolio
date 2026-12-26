@@ -3976,9 +3976,12 @@ p{text-wrap:pretty}
 <style id="v350">
 /* v350: Gallery -- album na stolu preko celog ekrana */
 #page-gallery{position:relative;z-index:3}
-#page-gallery .ga-enter{position:relative;height:230svh}
+#page-gallery .ga-enter{position:relative;height:210svh}
 #page-gallery .ga-stick{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;background-color:#FFFDF0;background-image:linear-gradient(rgba(2,34,76,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(2,34,76,.075) 1px,transparent 1px);background-size:var(--G,16px) var(--G,16px),var(--G,16px) var(--G,16px)}
-#page-gallery .ga-host{position:absolute;inset:0;display:block;overflow:hidden;background:#070504;clip-path:inset(var(--gi,16%) var(--gj,9%) round var(--gr,22px));will-change:clip-path}
+#page-gallery .ga-host{position:absolute;inset:0;z-index:2;display:block;overflow:hidden;background:#070504;clip-path:inset(var(--gi,44%) var(--gj,34%) round var(--gr,16px));will-change:clip-path}
+#page-gallery .ga-stick > .page-hero{position:absolute;inset:0;margin:0;z-index:1;box-sizing:border-box;height:100%;will-change:opacity,transform}
+#page-gallery .ga-stick > .page-hero > *{position:relative;z-index:3}
+@media(min-width:900px){#page-gallery .ga-stick > .page-hero .page-lede{position:absolute!important;left:auto!important;top:auto!important;right:var(--pad,48px)!important;bottom:13%!important;margin:0!important;max-width:min(320px,24vw)!important}}
 /* bela (krem) pocetna sa kvadraticima */
 body #page-gallery .page-hero{position:relative;isolation:isolate}
 body #page-gallery .page-hero::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;
@@ -4914,13 +4917,15 @@ body.ga-light header .play-pill .eq i{background:#056BEB!important}
 
 <!-- ==================== STRANICA: GALLERY ==================== -->
 <div id="page-gallery" hidden>
+  <div class="ga-enter"><div class="ga-stick">
   <section class="page-hero wrap">
     <h1 class="stack-head sp-hero">
       <span class="sh1" data-es="Foto" data-fr="Album">Photo</span><i class="sp-line" aria-hidden="true"></i>
       <span class="sh2" data-es="Álbum" data-fr="Photo">Album</span>
     </h1>
     <p class="page-lede" data-es="Dos álbumes sobre la mesa: uno de la pista y otro de todo lo que la rodea. Elige uno y pasa las páginas." data-fr="Deux albums sur le bureau&#160;: l&#39;un du court, l&#39;autre de tout ce qui l&#39;entoure. Prends-en un et tourne les pages.">Two albums on the desk &#8212; one from the court, one from everything around it. Pick one up and turn the pages.</p> </section>
-  <div class="ga-enter"><div class="ga-stick"><section id="gallery" class="ga-host" aria-label="Gallery"></section></div></div>
+  <section id="gallery" class="ga-host" aria-label="Gallery"></section>
+  </div></div>
 </div>
 
 <!-- ==================== STRANICA: CONTACT ==================== -->
@@ -10061,11 +10066,12 @@ var GA_HTML = "<div class=\"room\"></div>\n<div class=\"stage\"><div class=\"pos
   function f(){ t = 0; if (pg.hidden){ document.body.classList.remove('ga-light'); return; }
     var vh = innerHeight, r = en.getBoundingClientRect(), total = Math.max(1, en.offsetHeight - vh);
     var p = cl(-r.top / total), e = ease(p), k = 1 - e;
-    host.style.setProperty('--gi', (16 * k).toFixed(2) + '%'); host.style.setProperty('--gj', (9 * k).toFixed(2) + '%');
-    host.style.setProperty('--gr', (22 * k).toFixed(1) + 'px');
+    host.style.setProperty('--gi', (44 * k).toFixed(2) + '%'); host.style.setProperty('--gj', (34 * k).toFixed(2) + '%');
+    host.style.setProperty('--gr', (16 * k).toFixed(1) + 'px');
+    var to = cl(1 - p * 2.6); [].forEach.call(hero.children, function(c){ c.style.opacity = to.toFixed(3); c.style.transform = 'translate3d(0,' + (-p * 90).toFixed(1) + 'px,0)'; });
     host.style.setProperty('--ga-sc', (1 + .3 * k).toFixed(4)); host.style.setProperty('--ga-dim', (.5 * k).toFixed(3));
-    var ui = cl((p - .82) / .16); host.style.setProperty('--ga-ui', ui.toFixed(2)); host.style.pointerEvents = p > .9 ? '' : 'none';
-    var a = hero.getBoundingClientRect(), lt = (a.top <= 40 && a.bottom > 40) || (r.top <= 40 && p < .55);
+    var ui = cl((p - .84) / .14); host.style.setProperty('--ga-ui', ui.toFixed(2)); host.style.pointerEvents = p > .9 ? '' : 'none';
+    var a = hero.getBoundingClientRect(), lt = !pg.hidden && p < .5;
     document.body.classList.toggle('ga-light', lt); }
   addEventListener('scroll', function(){ if (!t) t = requestAnimationFrame(f); }, {passive:true}); addEventListener('resize', f);
   new MutationObserver(function(){ setTimeout(f, 30); }).observe(pg, {attributes:true, attributeFilter:['hidden']});
