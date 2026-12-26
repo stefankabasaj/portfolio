@@ -3962,6 +3962,11 @@ html.bio-lock,html.bio-lock body{overflow:hidden}
   transform:translate3d(-200px,-200px,0) scale(0);transition:transform .45s cubic-bezier(.2,.7,.1,1) 0s;will-change:transform;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .gx-cursor.on{transition:none}
 </style>
+<style id="v349">
+/* v349: zaglavlje se sklanja pri skrolovanju nadole, vraca se pri skrolovanju nagore -- logo vise ne prelazi preko naslova */
+html body header.hdr-off{transform:translate3d(0,calc(-100% - 12px),0)!important}
+p{text-wrap:pretty}
+</style>
 </head>
 <body class="lock">
 <a class="skip" href="#profile" data-es="Saltar al contenido" data-fr="Aller au contenu">Skip to content</a>
@@ -8958,6 +8963,22 @@ window.__STEF_BB = 'static/d59aa27b904eb13ece8e3977e180d728fe108b55.webp';
       if (Math.abs(tx - cx) + Math.abs(ty - cy) > .3) craf = requestAnimationFrame(move); }
   }
   bind(); setInterval(bind, 800);
+})();
+</script>
+<script id="v349js">
+(function(){
+  var h = document.querySelector('header'); if (!h) return;
+  var last = scrollY, acc = 0, off = false;
+  function set(v){ if (v === off) return; off = v; h.classList.toggle('hdr-off', v); }
+  function busy(){ var b = document.getElementById('mbtn'); return (b && b.getAttribute('aria-expanded') === 'true') || document.querySelector('.bio.on, .gxl.on, .gxa.on') || h.matches(':focus-within'); }
+  addEventListener('scroll', function(){
+    var y = scrollY, d = y - last; last = y;
+    if (busy() || y < 120){ acc = 0; set(false); return; }
+    if ((d > 0) !== (acc > 0)) acc = 0; acc += d;
+    if (acc > 24) set(true); else if (acc < -18) set(false);
+  }, {passive: true});
+  addEventListener('hashchange', function(){ acc = 0; set(false); });
+  document.addEventListener('pointermove', function(e){ if (off && e.clientY < 70 && e.pointerType === 'mouse') set(false); }, {passive: true});
 })();
 </script>
 </body>
