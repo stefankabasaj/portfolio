@@ -36,14 +36,17 @@ class SiteChecks(unittest.TestCase):
 
     def test_metadata(self):
         self.assertEqual(self.head.lang, "en")
+        self.assertEqual(self.head.links.get("canonical"), ["https://www.stefkabasaj.com/"])
         canonical = self.head.links["canonical"][0]
-        self.assertEqual(urlsplit(canonical).scheme, "https")
         self.assertEqual(self.head.meta["og:url"], canonical)
         for key in ("description", "og:title", "og:image", "twitter:card"):
             self.assertTrue(self.head.meta.get(key), key)
         sitemap = ET.parse(ROOT / "sitemap.xml")
         self.assertIn(canonical, [n.text for n in sitemap.findall(".//{*}loc")])
-        self.assertIn(canonical.rstrip("/") + "/sitemap.xml", (ROOT / "robots.txt").read_text())
+        robots_lines = (ROOT / "robots.txt").read_text(encoding="utf-8").splitlines()
+        sitemap_directives = [line.split(":", 1)[1].strip() for line in robots_lines
+                              if line.lower().startswith("sitemap:")]
+        self.assertEqual(sitemap_directives, [canonical.rstrip("/") + "/sitemap.xml"])
 
     def test_images_exist(self):
         refs = set(re.findall(r"img/[A-Za-z0-9_-]+-[0-9a-f]{8}\.(?:webp|jpg|png|gif|svg)", self.html))
