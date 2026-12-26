@@ -3354,11 +3354,11 @@ html.gxl-lock,html.gxl-lock body{overflow:hidden!important}
 <style id="v261">
 /* v261: Contact i na telefonu bez fotografije (kao ranije); siva loptica i ovde, skroz u dnu podnozja, lagano se okrece */
 @media (max-width:899px){ #page-contact .ct-visual{display:none!important} #page-contact .lt{padding-top:calc(clamp(130px,30vw,170px) + var(--st,0px))!important} }
-#page-on .cream-foot,#page-off .cream-foot,#page-contact .cream-foot{position:relative;isolation:isolate;overflow:hidden}
+#page-on .cream-foot,#page-off .cream-foot,#page-gallery .cream-foot,#page-contact .cream-foot{position:relative;isolation:isolate;overflow:hidden}
 #page-on .cream-foot > *,#page-off .cream-foot > *,#page-contact .cream-foot > *{position:relative;z-index:1}
-#page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-contact .cream-foot > .cf-ball{position:absolute!important;z-index:0;left:50%;bottom:0;width:min(32vw,460px);aspect-ratio:1;transform:translate(-50%,60%);pointer-events:none;margin:0!important}
-#page-on .cream-foot > .cf-ball canvas,#page-off .cream-foot > .cf-ball canvas,#page-contact .cream-foot > .cf-ball canvas{width:100%;height:100%;display:block}
-@media (max-width:899px){ #page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-contact .cream-foot > .cf-ball{width:78vw;transform:translate(-50%,52%)} #page-on .cream-foot,#page-off .cream-foot,#page-contact .cream-foot{padding-bottom:calc(var(--u,16px)*4 + 30vw)!important} }
+#page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-gallery .cream-foot > .cf-ball,#page-contact .cream-foot > .cf-ball{position:absolute!important;z-index:0;left:50%;bottom:0;width:min(32vw,460px);aspect-ratio:1;transform:translate(-50%,60%);pointer-events:none;margin:0!important}
+#page-on .cream-foot > .cf-ball canvas,#page-off .cream-foot > .cf-ball canvas,#page-gallery .cream-foot > .cf-ball canvas,#page-contact .cream-foot > .cf-ball canvas{width:100%;height:100%;display:block}
+@media (max-width:899px){ #page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-gallery .cream-foot > .cf-ball,#page-contact .cream-foot > .cf-ball{width:78vw;transform:translate(-50%,52%)} #page-on .cream-foot,#page-off .cream-foot,#page-gallery .cream-foot,#page-contact .cream-foot{padding-bottom:calc(var(--u,16px)*4 + 30vw)!important} }
 </style>
 <style id="v260">
 /* v260: Contact na racunaru -- bez fotografije, jedna siroka kolona kao kod njega: ogromno LET'S / TALK, velika polja jedno ispod drugog; podnozje centrirano */
@@ -3461,13 +3461,13 @@ img.iqd{animation:iqIn .75s cubic-bezier(.2,.7,.2,1) both}
 </style>
 <style id="v273">
 /* v273: On court i Off court -- podnozje isto kao na pocetnoj: ista velicina i mesto loptice, na telefonu loptica ispod drustvenih mreza, traka preko nje */
-#page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-contact .cream-foot > .cf-ball{position:absolute!important;z-index:0;left:50%;bottom:0;width:min(46vw,640px)!important;aspect-ratio:1;transform:translate(-50%,30%)!important;pointer-events:none;margin:0!important}
-#page-on .cream-foot::before,#page-off .cream-foot::before,#page-contact .cream-foot::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,rgba(45,45,45,0) 35%,rgba(45,45,45,.22))}
+#page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-gallery .cream-foot > .cf-ball,#page-contact .cream-foot > .cf-ball{position:absolute!important;z-index:0;left:50%;bottom:0;width:min(46vw,640px)!important;aspect-ratio:1;transform:translate(-50%,30%)!important;pointer-events:none;margin:0!important}
+#page-on .cream-foot::before,#page-off .cream-foot::before,#page-gallery .cream-foot::before,#page-contact .cream-foot::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,rgba(45,45,45,0) 35%,rgba(45,45,45,.22))}
 @media (max-width:899px){
-  #page-on .cream-foot,#page-off .cream-foot,#page-contact .cream-foot{padding-bottom:0!important;display:flex!important;flex-direction:column!important}
-  #page-on .cream-foot > .quote,#page-off .cream-foot > .quote,#page-contact .cream-foot > .quote{order:0} #page-on .cream-foot > .cf-nav,#page-off .cream-foot > .cf-nav,#page-contact .cream-foot > .cf-nav{order:1} #page-on .cream-foot > .cf-social,#page-off .cream-foot > .cf-social,#page-contact .cream-foot > .cf-social{order:2}
-  #page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-contact .cream-foot > .cf-ball{order:3;position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;width:60vw!important;margin:26px auto calc(-30vw)!important;flex:0 0 auto;z-index:0}
-  #page-on .cream-foot > .cf-bar,#page-off .cream-foot > .cf-bar,#page-contact .cream-foot > .cf-bar{order:4;margin-top:0!important;position:relative;z-index:2}
+  #page-on .cream-foot,#page-off .cream-foot,#page-gallery .cream-foot,#page-contact .cream-foot{padding-bottom:0!important;display:flex!important;flex-direction:column!important}
+  #page-on .cream-foot > .quote,#page-off .cream-foot > .quote,#page-gallery .cream-foot > .quote,#page-contact .cream-foot > .quote{order:0} #page-on .cream-foot > .cf-nav,#page-off .cream-foot > .cf-nav,#page-gallery .cream-foot > .cf-nav,#page-contact .cream-foot > .cf-nav{order:1} #page-on .cream-foot > .cf-social,#page-off .cream-foot > .cf-social,#page-gallery .cream-foot > .cf-social,#page-contact .cream-foot > .cf-social{order:2}
+  #page-on .cream-foot > .cf-ball,#page-off .cream-foot > .cf-ball,#page-gallery .cream-foot > .cf-ball,#page-contact .cream-foot > .cf-ball{order:3;position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;width:60vw!important;margin:26px auto calc(-30vw)!important;flex:0 0 auto;z-index:0}
+  #page-on .cream-foot > .cf-bar,#page-off .cream-foot > .cf-bar,#page-gallery .cream-foot > .cf-bar,#page-contact .cream-foot > .cf-bar{order:4;margin-top:0!important;position:relative;z-index:2}
 }
 </style>
 <style id="v274">
@@ -3977,6 +3977,18 @@ p{text-wrap:pretty}
 /* v350: Gallery -- album na stolu preko celog ekrana */
 #page-gallery{position:relative;z-index:3}
 #page-gallery .ga-host{position:relative;display:block;height:100svh;min-height:560px;overflow:hidden;background:#070504}
+/* bela (krem) pocetna sa kvadraticima */
+body #page-gallery .page-hero{position:relative;isolation:isolate}
+body #page-gallery .page-hero::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;
+  background-color:#FFFDF0;background-image:linear-gradient(rgba(2,34,76,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(2,34,76,.075) 1px,transparent 1px);background-size:var(--G,16px) var(--G,16px),var(--G,16px) var(--G,16px)}
+body #page-gallery .page-hero .stack-head span{color:#02224C!important}
+body #page-gallery .page-hero .sp-line{background:#02224C!important}
+body #page-gallery .page-hero .page-lede{color:#02224C!important;background:rgba(2,34,76,.045)!important;border-color:rgba(2,34,76,.18)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.ga-light header .logo{color:#02224C!important}
+body.ga-light header .menu-pill,body.ga-light header .play-pill,body.ga-light header .next-match{background:rgba(2,34,76,.06)!important;border-color:rgba(2,34,76,.2)!important;color:#02224C!important}
+body.ga-light header .menu-pill *,body.ga-light header .next-match *{color:#02224C!important}
+body.ga-light header .menu-pill i{background:#056BEB!important}
+body.ga-light header .play-pill .eq i{background:#056BEB!important}
 </style>
 </head>
 <body class="lock">
@@ -4907,6 +4919,24 @@ p{text-wrap:pretty}
     </h1>
     <p class="page-lede" data-es="Dos álbumes sobre la mesa: uno de la pista y otro de todo lo que la rodea. Elige uno y pasa las páginas." data-fr="Deux albums sur le bureau&#160;: l&#39;un du court, l&#39;autre de tout ce qui l&#39;entoure. Prends-en un et tourne les pages.">Two albums on the desk &#8212; one from the court, one from everything around it. Pick one up and turn the pages.</p> </section>
   <section id="gallery" class="ga-host" aria-label="Gallery"></section>
+  <footer class="cream-foot"> 
+    <nav class="cf-nav">
+      <a href="#top" data-es="Inicio" data-fr="Accueil">Home</a>
+      <a href="#on" data-es="En pista" data-fr="Sur le court">On court</a>
+      <a href="#off" data-es="Fuera de pista" data-fr="Hors du court">Off court</a>
+      <a href="#collab" data-es="Carrera" data-fr="Carrière">Career</a>
+      <a href="#contact" data-es="Contacto" data-fr="Contact">Contact</a>
+    </nav>
+    <p class="cf-social"><span data-es="Redes:" data-fr="Réseaux&#160;:">Social:</span>
+      <a href="#contact">X</a><a href="#contact">Instagram</a><a href="#contact">Youtube</a></p>
+    <div class="cf-bar">
+      <a href="#contact" class="cf-cta"><span data-es="Trabajemos juntos" data-fr="Travaillons ensemble">Let&#39;s work together</span> &#8599;</a>
+      <span>&copy; 2026 Stefan Kabasaj</span>
+      <span data-es="Todos los derechos reservados" data-fr="Tous droits réservés">All rights reserved</span>
+      <a href="#privacy" class="cf-legal" data-legal="privacy" data-es="Privacidad" data-fr="Confidentialité">Privacy Policy</a>
+      <a href="#terms" class="cf-legal" data-legal="terms" data-es="Términos" data-fr="Conditions">Terms</a>
+    </div>
+  </footer>
 </div>
 
 <!-- ==================== STRANICA: CONTACT ==================== -->
@@ -9566,7 +9596,7 @@ window.__STEF_BB = 'data:image/webp;base64,UklGRmZtAABXRUJQVlA4WAoAAAAQAAAAfwIAz
 /* v261/v269: ista loptica u podnozju svake strane (On court, Off court, Contact); vrti se malo brze */
 (function(){
   var RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  [].forEach.call(document.querySelectorAll('#page-on .cream-foot, #page-off .cream-foot, #page-contact .cream-foot'), function(foot){
+  [].forEach.call(document.querySelectorAll('#page-on .cream-foot, #page-off .cream-foot,#page-gallery .cream-foot, #page-contact .cream-foot'), function(foot){
     if (foot.querySelector(':scope > .cf-ball')) return;
     var wrap = document.createElement('div'); wrap.className = 'cf-ball'; wrap.setAttribute('aria-hidden', 'true');
     var cv = document.createElement('canvas'); wrap.appendChild(cv); foot.insertBefore(wrap, foot.firstChild);
@@ -10041,6 +10071,12 @@ var GA_HTML = "<div class=\"room\"></div>\n<div class=\"stage\"><div class=\"pos
   i18n();
   new MutationObserver(function(){ if (!PG.hidden){ loadImgs(); requestAnimationFrame(function(){ window.__gaShow && window.__gaShow(); }); } else { window.__gaHide && window.__gaHide(); } }).observe(PG, {attributes:true, attributeFilter:['hidden']});
 })();
+(function(){ var pg = document.getElementById('page-gallery'); if (!pg) return; var hero = pg.querySelector('.page-hero'), foot = pg.querySelector('.cream-foot'), t = 0;
+  function f(){ t = 0; var on = !pg.hidden; var y = 40; var lt = false;
+    if (on){ var a = hero.getBoundingClientRect(), b = foot.getBoundingClientRect(); lt = (a.top <= y && a.bottom > y) || (b.top <= y && b.bottom > y); }
+    document.body.classList.toggle('ga-light', lt); }
+  addEventListener('scroll', function(){ if (!t) t = requestAnimationFrame(f); }, {passive:true}); addEventListener('resize', f);
+  new MutationObserver(function(){ setTimeout(f, 30); }).observe(pg, {attributes:true, attributeFilter:['hidden']}); setInterval(f, 800); f(); })();
 </script>
 </body>
 </html>
