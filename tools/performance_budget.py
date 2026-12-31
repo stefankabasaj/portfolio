@@ -43,10 +43,35 @@ def largest_images(root, limit=10):
             for path in ranked[:limit]]
 
 
+def image_reference_report(root, limit=10):
+    """Report literal HTML references; dynamic references may not be detected."""
+    html = (root / "index.html").read_bytes()
+    files = [path for path in (root / "img").rglob("*") if path.is_file()]
+    mentioned = []
+    candidates = []
+    for path in files:
+        relative = path.relative_to(root).as_posix()
+        entry = {"path": relative, "bytes": path.stat().st_size}
+        if relative.encode("utf-8") in html:
+            mentioned.append(entry)
+        else:
+            candidates.append(entry)
+    candidates.sort(key=lambda item: (-item["bytes"], item["path"]))
+    return {
+        "literal_html_reference_count": len(mentioned),
+        "literal_html_reference_bytes": sum(item["bytes"] for item in mentioned),
+        "not_literally_referenced_count": len(candidates),
+        "not_literally_referenced_bytes": sum(item["bytes"] for item in candidates),
+        "largest_review_candidates": candidates[:limit],
+        "note": "Candidates may be referenced dynamically or by other files; review before deletion.",
+    }
+
+
 def main():
     metrics = measure(ROOT)
     print(json.dumps({"metrics": metrics, "limits": LIMITS,
-                      "largest_images": largest_images(ROOT)}, indent=2))
+                      "largest_images": largest_images(ROOT),
+                      "image_references": image_reference_report(ROOT)}, indent=2))
     failures = violations(metrics)
     if failures:
         raise SystemExit("\n".join(failures))
